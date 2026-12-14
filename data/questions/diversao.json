@@ -1,0 +1,408 @@
+{
+ "id": "diversao",
+ "name": "Diversão e gargalhadas",
+ "icon": "😂",
+ "desc": "Perguntas leves para rir juntos.",
+ "questions": [
+  {
+   "id": "div-001",
+   "text": "Se fôssemos uma dupla de vilões de desenhos animados, qual seria o nosso plano maléfico?"
+  },
+  {
+   "id": "div-002",
+   "text": "Consegues relinchar como um cavalo zangado? Experimenta!"
+  },
+  {
+   "id": "div-003",
+   "text": "Qual seria o nome da nossa banda de música pimba?"
+  },
+  {
+   "id": "div-004",
+   "text": "Se eu fosse um emoji, qual seria?"
+  },
+  {
+   "id": "div-005",
+   "text": "Qual é a palavra mais engraçada que conheces?"
+  },
+  {
+   "id": "div-006",
+   "text": "Se tivesses de dançar para ganhar um prémio, que música escolhias?"
+  },
+  {
+   "id": "div-007",
+   "text": "A que bicho do jardim zoológico se parece a minha risada?"
+  },
+  {
+   "id": "div-008",
+   "text": "Qual foi a tua pior tentativa de parecer descontraído(a)?"
+  },
+  {
+   "id": "div-009",
+   "text": "Se fôssemos concorrentes num programa de culinária, qual seria o nosso desastre?"
+  },
+  {
+   "id": "div-010",
+   "text": "Que dança inventarias para celebrar uma vitória?"
+  },
+  {
+   "id": "div-011",
+   "text": "Se a tua vida tivesse um narrador, que voz teria?"
+  },
+  {
+   "id": "div-012",
+   "text": "Qual é a pior piada que sabes de cor? Conta!"
+  },
+  {
+   "id": "div-013",
+   "text": "Que apelido ridículo me darias numa equipa de futebol?"
+  },
+  {
+   "id": "div-014",
+   "text": "Que legume seria o teu inimigo mortal numa guerra de cozinha?"
+  },
+  {
+   "id": "div-015",
+   "text": "Que coisa fazes quando ninguém está a ver que dava um bom vídeo?"
+  },
+  {
+   "id": "div-016",
+   "text": "Se tivéssemos um programa de rádio, como se chamaria?"
+  },
+  {
+   "id": "div-017",
+   "text": "Qual é a tua cara de quem acabou de ver uma barata?"
+  },
+  {
+   "id": "div-018",
+   "text": "Se os nossos animais de estimação falassem, que fofoca contavam sobre nós?"
+  },
+  {
+   "id": "div-019",
+   "text": "Que super-poder inútil gostavas de ter?"
+  },
+  {
+   "id": "div-020",
+   "text": "Qual foi o maior mico que já pagaste num restaurante?"
+  },
+  {
+   "id": "div-021",
+   "text": "Se fosses um móvel lá de casa, qual serias?"
+  },
+  {
+   "id": "div-022",
+   "text": "Que título daria uma novela sobre a tua semana?"
+  },
+  {
+   "id": "div-023",
+   "text": "Qual é a tua melhor imitação de um apresentador de televisão?"
+  },
+  {
+   "id": "div-024",
+   "text": "Que feriado maluco acrescentavas ao calendário?"
+  },
+  {
+   "id": "div-025",
+   "text": "Que gesto meu te dá vontade de rir sem razão?"
+  },
+  {
+   "id": "div-026",
+   "text": "Qual é o teu passo de dança mais desastrado?"
+  },
+  {
+   "id": "div-027",
+   "text": "Se fôssemos personagens de um jogo de vídeo, que poderes teríamos?"
+  },
+  {
+   "id": "div-028",
+   "text": "Que palavra pronuncias de um jeito que só tu entendes?"
+  },
+  {
+   "id": "div-029",
+   "text": "Se fosses uma sobremesa, que nome terias no menu?"
+  },
+  {
+   "id": "div-030",
+   "text": "Qual seria o slogan da tua campanha para presidente da casa?"
+  },
+  {
+   "id": "div-031",
+   "text": "Qual foi a situação mais caricata em que já adormeceste?"
+  },
+  {
+   "id": "div-032",
+   "text": "Que objeto lá de casa tem mais personalidade?"
+  },
+  {
+   "id": "div-033",
+   "text": "Se pudesses trocar de voz comigo por um dia, o que farias?"
+  },
+  {
+   "id": "div-034",
+   "text": "Qual é a tua expressão preferida para quando algo corre mal?"
+  },
+  {
+   "id": "div-035",
+   "text": "Que concurso de talentos ganharias sem esforço?"
+  },
+  {
+   "id": "div-036",
+   "text": "Que reação de internet resume a tua manhã de hoje?"
+  },
+  {
+   "id": "div-037",
+   "text": "Que mistura de comida maluca tiveste coragem de provar?"
+  },
+  {
+   "id": "div-038",
+   "text": "Se tivesses de vender-me um clipe como se fosse um tesouro, o que dizias?"
+  },
+  {
+   "id": "div-039",
+   "text": "Que música cantas no duche com mais convicção?"
+  },
+  {
+   "id": "div-040",
+   "text": "Qual seria o nome do nosso restaurante se servíssemos só torradas?"
+  },
+  {
+   "id": "div-041",
+   "text": "Que animal achas que eu seria numa outra vida?"
+  },
+  {
+   "id": "div-042",
+   "text": "Qual foi a tua fase de moda mais duvidosa?"
+  },
+  {
+   "id": "div-043",
+   "text": "Se pudesses falar com um objeto durante um dia, qual escolhias?"
+  },
+  {
+   "id": "div-044",
+   "text": "Que regra absurda criarias se mandasses no mundo por uma hora?"
+  },
+  {
+   "id": "div-045",
+   "text": "Qual é a tua técnica secreta para fugir a uma conversa aborrecida?"
+  },
+  {
+   "id": "div-046",
+   "text": "Se fôssemos dois pinguins, como seria o nosso encontro?"
+  },
+  {
+   "id": "div-047",
+   "text": "Que trava-línguas consegues dizer sem errar? Tenta!"
+  },
+  {
+   "id": "div-048",
+   "text": "Qual seria o nome do nosso clube de fãs de sestas?"
+  },
+  {
+   "id": "div-049",
+   "text": "Se fosses um alarme, que toque terias?"
+  },
+  {
+   "id": "div-050",
+   "text": "Que mentira inocente dos adultos levaste a sério durante anos?"
+  },
+  {
+   "id": "div-051",
+   "text": "Que personagem de filme imitavas na infância?"
+  },
+  {
+   "id": "div-052",
+   "text": "Se tivesses um robô assistente, que nome lhe davas?"
+  },
+  {
+   "id": "div-053",
+   "text": "Qual é o barulho mais estranho que já fizeste a espirrar?"
+  },
+  {
+   "id": "div-054",
+   "text": "Em que modalidade de arrumar a casa serias campeão(ã)?"
+  },
+  {
+   "id": "div-055",
+   "text": "Se a tua cama tivesse uma opinião sobre ti, qual seria?"
+  },
+  {
+   "id": "div-056",
+   "text": "Que palavra inventada usamos que mais ninguém percebe?"
+  },
+  {
+   "id": "div-057",
+   "text": "Qual seria a tua entrada triunfal num casamento?"
+  },
+  {
+   "id": "div-058",
+   "text": "Se tivéssemos de fazer um anúncio de pasta de dentes, como seria?"
+  },
+  {
+   "id": "div-059",
+   "text": "Que situação te faz sempre rir mesmo que não devas?"
+  },
+  {
+   "id": "div-060",
+   "text": "Que habilidade esquisita mostrarias numa festa?"
+  },
+  {
+   "id": "div-061",
+   "text": "Se fosses um meteorologista exagerado, como anunciavas um dia de sol?"
+  },
+  {
+   "id": "div-062",
+   "text": "Que canção de criança ainda sabes de cor? Canta um bocadinho!"
+  },
+  {
+   "id": "div-063",
+   "text": "Qual seria o teu nome de lutador de luta livre?"
+  },
+  {
+   "id": "div-064",
+   "text": "Se um extraterrestre aterrasse na nossa sala, como lhe explicavas o sofá?"
+  },
+  {
+   "id": "div-065",
+   "text": "Que vídeo de animais te faz soltar gargalhadas?"
+  },
+  {
+   "id": "div-066",
+   "text": "Que convite absurdo mandarias para uma festa de pijama de adultos?"
+  },
+  {
+   "id": "div-067",
+   "text": "Se pudesses ter um patrocinador pessoal, que marca seria?"
+  },
+  {
+   "id": "div-068",
+   "text": "Que pose fazes sempre nas fotografias?"
+  },
+  {
+   "id": "div-069",
+   "text": "Qual foi a desculpa mais esfarrapada que já deste?"
+  },
+  {
+   "id": "div-070",
+   "text": "Se fôssemos um casal de detetives, quem seria o desastrado?"
+  },
+  {
+   "id": "div-071",
+   "text": "Que palavra estrangeira adoras dizer só pelo som?"
+  },
+  {
+   "id": "div-072",
+   "text": "Qual seria o teu prato no concurso «Pior Chef do Mundo»?"
+  },
+  {
+   "id": "div-073",
+   "text": "Se tivesses de falar com rimas durante um dia, como começavas?"
+  },
+  {
+   "id": "div-074",
+   "text": "Que voz fazes quando falas com animais?"
+  },
+  {
+   "id": "div-075",
+   "text": "Qual foi a última vez que te riste de ti próprio(a)?"
+  },
+  {
+   "id": "div-076",
+   "text": "Se eu fosse uma bebida de café, que nome teria no menu?"
+  },
+  {
+   "id": "div-077",
+   "text": "Que coisa engraçada dizes quando estás com sono?"
+  },
+  {
+   "id": "div-078",
+   "text": "Qual seria a tua especialidade num circo?"
+  },
+  {
+   "id": "div-079",
+   "text": "Se pudesses dar uma ordem a um pombo, qual seria?"
+  },
+  {
+   "id": "div-080",
+   "text": "Que nome daríamos a um peixe dourado se tivéssemos um?"
+  },
+  {
+   "id": "div-081",
+   "text": "Qual é a tua cara de surpresa mais exagerada? Mostra!"
+  },
+  {
+   "id": "div-082",
+   "text": "Se o teu telefone escrevesse a tua biografia, que título lhe dava?"
+  },
+  {
+   "id": "div-083",
+   "text": "Que coisa fazes sempre que te sentes vitorioso(a)?"
+  },
+  {
+   "id": "div-084",
+   "text": "Qual é a tua dança de cozinha enquanto esperas pela água a ferver?"
+  },
+  {
+   "id": "div-085",
+   "text": "Se fôssemos um par de meias, que padrão teríamos?"
+  },
+  {
+   "id": "div-086",
+   "text": "Que palavra te dá vontade de rir em momentos sérios?"
+  },
+  {
+   "id": "div-087",
+   "text": "Qual seria o teu grito de guerra numa batalha de almofadas?"
+  },
+  {
+   "id": "div-088",
+   "text": "Se pudesses encolher qualquer coisa ao tamanho de uma ervilha, o que escolhias?"
+  },
+  {
+   "id": "div-089",
+   "text": "Que filme de terror seria afinal uma comédia connosco lá dentro?"
+  },
+  {
+   "id": "div-090",
+   "text": "Qual seria o tema do teu primeiro vídeo viral?"
+  },
+  {
+   "id": "div-091",
+   "text": "Se tivesses um chapéu mágico, o que saía de lá?"
+  },
+  {
+   "id": "div-092",
+   "text": "Que coisa minha imitarias para me fazer rir?"
+  },
+  {
+   "id": "div-093",
+   "text": "Qual foi a melhor partida inocente que já pregaste a alguém?"
+  },
+  {
+   "id": "div-094",
+   "text": "Se fôssemos uma marca de cereais, que mascote teríamos?"
+  },
+  {
+   "id": "div-095",
+   "text": "Que palavra soa a espirro?"
+  },
+  {
+   "id": "div-096",
+   "text": "Qual seria a regra do jogo mais disparatado inventado por ti?"
+  },
+  {
+   "id": "div-097",
+   "text": "Se o teu cão ou gato imaginário tivesse um emprego, qual seria?"
+  },
+  {
+   "id": "div-098",
+   "text": "Que situação do dia a dia merecia banda sonora dramática?"
+  },
+  {
+   "id": "div-099",
+   "text": "Qual é a cara que fazes quando provas limão? Mostra!"
+  },
+  {
+   "id": "div-100",
+   "text": "Se pudesses entrar num desenho animado por um dia, qual escolhias?"
+  }
+ ]
+}

@@ -1,0 +1,408 @@
+{
+ "id": "sonhos",
+ "name": "Sonhos e desejos",
+ "icon": "🌠",
+ "desc": "Desejos, ambições e sonhos por cumprir.",
+ "questions": [
+  {
+   "id": "son-001",
+   "text": "Que sonho antigo voltaste a ter vontade de cumprir?"
+  },
+  {
+   "id": "son-002",
+   "text": "Se pudesses viver um ano numa profissão completamente diferente, qual escolhias?"
+  },
+  {
+   "id": "son-003",
+   "text": "Que conquista te faria dar pulos de alegria?"
+  },
+  {
+   "id": "son-004",
+   "text": "Que peça de mobília gostavas de montar ou restaurar sozinho(a)?"
+  },
+  {
+   "id": "son-005",
+   "text": "Se uma fada te desse três desejos pequeninos, quais pedias?"
+  },
+  {
+   "id": "son-006",
+   "text": "Que canto do planeta está no topo dos teus «um dia hei de ir»?"
+  },
+  {
+   "id": "son-007",
+   "text": "Que talento gostavas de desenvolver nos próximos anos?"
+  },
+  {
+   "id": "son-008",
+   "text": "Que projeto pessoal te enche de entusiasmo só de pensar?"
+  },
+  {
+   "id": "son-009",
+   "text": "Que experiência radical está na tua lista de desejos?"
+  },
+  {
+   "id": "son-010",
+   "text": "Que sotaque estrangeiro gostavas de dominar na perfeição?"
+  },
+  {
+   "id": "son-011",
+   "text": "Que causa gostavas de ajudar de forma mais ativa?"
+  },
+  {
+   "id": "son-012",
+   "text": "Que casa de sonho imaginas para nós: cidade, campo ou mar?"
+  },
+  {
+   "id": "son-013",
+   "text": "Que prémio gostavas de receber um dia?"
+  },
+  {
+   "id": "son-014",
+   "text": "Com que cientista, artista ou atleta gostavas de passar uma tarde?"
+  },
+  {
+   "id": "son-015",
+   "text": "Que hobby gostavas de transformar em algo maior?"
+  },
+  {
+   "id": "son-016",
+   "text": "Que sonho de criança ainda te faz sorrir?"
+  },
+  {
+   "id": "son-017",
+   "text": "Que dia perfeito sonhas viver daqui a cinco anos?"
+  },
+  {
+   "id": "son-018",
+   "text": "Que título darias à tua autobiografia sonhada?"
+  },
+  {
+   "id": "son-019",
+   "text": "Que desejo pequeno podíamos cumprir já este mês?"
+  },
+  {
+   "id": "son-020",
+   "text": "Que bicho invulgar adotarias se a casa fosse enorme?"
+  },
+  {
+   "id": "son-021",
+   "text": "Que festa gostavas de organizar para celebrar algo muito importante?"
+  },
+  {
+   "id": "son-022",
+   "text": "Que bilhete esgotado gostavas de conseguir por milagre?"
+  },
+  {
+   "id": "son-023",
+   "text": "Que viagem de sonho farias se tivesses um mês inteiro?"
+  },
+  {
+   "id": "son-024",
+   "text": "Que habilidade de cozinha gostavas de dominar?"
+  },
+  {
+   "id": "son-025",
+   "text": "Em que modalidade gostavas de competir num campeonato amador?"
+  },
+  {
+   "id": "son-026",
+   "text": "Que pedido farias a um génio da lâmpada, para nós os dois?"
+  },
+  {
+   "id": "son-027",
+   "text": "Que estilo de vida sonhas ter quando fores mais velho(a)?"
+  },
+  {
+   "id": "son-028",
+   "text": "Que objeto de desejo andas a namorar há tempos?"
+  },
+  {
+   "id": "son-029",
+   "text": "Que pequeno negócio abririas se pudesses?"
+  },
+  {
+   "id": "son-030",
+   "text": "Que sonho já realizaste e como te sentiste?"
+  },
+  {
+   "id": "son-031",
+   "text": "Que coisa farias se não tivesses medo de falhar?"
+  },
+  {
+   "id": "son-032",
+   "text": "Que cume, meta ou travessia gostavas de conquistar com esforço?"
+  },
+  {
+   "id": "son-033",
+   "text": "Que jardim, horta ou espaço verde sonhas ter?"
+  },
+  {
+   "id": "son-034",
+   "text": "Que concerto gostavas de dar, nem que fosse na sala?"
+  },
+  {
+   "id": "son-035",
+   "text": "Que mudança na tua cidade sonhas ver?"
+  },
+  {
+   "id": "son-036",
+   "text": "Que experiência gostavas de oferecer à tua família?"
+  },
+  {
+   "id": "son-037",
+   "text": "Que ambição tua ainda não disseste em voz alta?"
+  },
+  {
+   "id": "son-038",
+   "text": "Que obra de arte gostavas de ter em casa?"
+  },
+  {
+   "id": "son-039",
+   "text": "Que veículo clássico gostavas de restaurar e passear?"
+  },
+  {
+   "id": "son-040",
+   "text": "Que coisa gostavas de aprender a fazer a dois?"
+  },
+  {
+   "id": "son-041",
+   "text": "Que dia de férias ideal sonhas viver sem relógio?"
+  },
+  {
+   "id": "son-042",
+   "text": "Que local sonhas para um pedido especial?"
+  },
+  {
+   "id": "son-043",
+   "text": "Que estilo de casamento ou celebração de amor achas bonito?"
+  },
+  {
+   "id": "son-044",
+   "text": "Que sonho tens para a tua carreira?"
+  },
+  {
+   "id": "son-045",
+   "text": "Que país sonhas conhecer a fundo, não só como turista?"
+  },
+  {
+   "id": "son-046",
+   "text": "Que sonho gostavas de realizar com os teus pais ou irmãos?"
+  },
+  {
+   "id": "son-047",
+   "text": "Que coisa gostavas de inventar para facilitar a vida?"
+  },
+  {
+   "id": "son-048",
+   "text": "Que coleção sonhas começar?"
+  },
+  {
+   "id": "son-049",
+   "text": "Que desfile, procissão ou carnaval estrangeiro querias ver ao vivo?"
+  },
+  {
+   "id": "son-050",
+   "text": "Que sonho tens de que te envergonhas um bocadinho?"
+  },
+  {
+   "id": "son-051",
+   "text": "Que momento épico gostavas de viver ao meu lado?"
+  },
+  {
+   "id": "son-052",
+   "text": "Que tipo de paz interior sonhas alcançar?"
+  },
+  {
+   "id": "son-053",
+   "text": "Que mudança de visual sonhas experimentar?"
+  },
+  {
+   "id": "son-054",
+   "text": "Que voluntariado gostavas de fazer?"
+  },
+  {
+   "id": "son-055",
+   "text": "Que viagem de comboio ou trem lendária sonhas fazer?"
+  },
+  {
+   "id": "son-056",
+   "text": "Que concerto ou evento lendário gostavas de recriar connosco lá?"
+  },
+  {
+   "id": "son-057",
+   "text": "Que sonho gostavas que eu te ajudasse a realizar?"
+  },
+  {
+   "id": "son-058",
+   "text": "Que desejo para o mundo pedirias se fosse atendido?"
+  },
+  {
+   "id": "son-059",
+   "text": "Que paisagem gostavas de ter na janela do quarto?"
+  },
+  {
+   "id": "son-060",
+   "text": "Que dia de celebração sonhas organizar para mim?"
+  },
+  {
+   "id": "son-061",
+   "text": "Que extravagância farias uma única vez sem remorsos?"
+  },
+  {
+   "id": "son-062",
+   "text": "Que tradição de aniversário gostavas de inaugurar?"
+  },
+  {
+   "id": "son-063",
+   "text": "Que objeto gostavas de herdar ou passar a alguém?"
+  },
+  {
+   "id": "son-064",
+   "text": "Que nome gostavas de ver escrito num livro, numa placa ou num diploma?"
+  },
+  {
+   "id": "son-065",
+   "text": "Que dança sonhas aprender comigo?"
+  },
+  {
+   "id": "son-066",
+   "text": "Que noite mágica sonhas viver: festa, estrelas ou concerto?"
+  },
+  {
+   "id": "son-067",
+   "text": "Que conquista académica ainda sonhas alcançar?"
+  },
+  {
+   "id": "son-068",
+   "text": "Que amigo merecia que lhe realizassem um desejo?"
+  },
+  {
+   "id": "son-069",
+   "text": "Que coisa farias se ganhasses um grande prémio amanhã?"
+  },
+  {
+   "id": "son-070",
+   "text": "Que sonho tens para quando te reformares?"
+  },
+  {
+   "id": "son-071",
+   "text": "Que momento de coragem sonhas protagonizar?"
+  },
+  {
+   "id": "son-072",
+   "text": "Que viagem de sonho farias com amigos?"
+  },
+  {
+   "id": "son-073",
+   "text": "Que sonho achas mais bonito: tranquilidade ou aventura?"
+  },
+  {
+   "id": "son-074",
+   "text": "Que espaço da tua casa de sonho é o mais importante?"
+  },
+  {
+   "id": "son-075",
+   "text": "Que dia de spa ou descanso total sonhas ter?"
+  },
+  {
+   "id": "son-076",
+   "text": "Que forma de arte gostavas de criar: pintura, música, escrita ou outra?"
+  },
+  {
+   "id": "son-077",
+   "text": "Que sonho tiveste esta semana que te ficou na cabeça?"
+  },
+  {
+   "id": "son-078",
+   "text": "Que coisa ainda queres provar pela primeira vez?"
+  },
+  {
+   "id": "son-079",
+   "text": "Que bairro ou cidade sonhas habitar um dia?"
+  },
+  {
+   "id": "son-080",
+   "text": "Que meta conjunta escreverias numa folha para pendurar na parede?"
+  },
+  {
+   "id": "son-081",
+   "text": "Que hábito saudável sonhas tornar natural?"
+  },
+  {
+   "id": "son-082",
+   "text": "Que surpresa gostavas de me fazer um dia, mesmo que pareça impossível?"
+  },
+  {
+   "id": "son-083",
+   "text": "Que céu cheio de lanternas ou fogo de artifício sonhas contemplar?"
+  },
+  {
+   "id": "son-084",
+   "text": "Que receita sonhas inventar e dar o teu nome?"
+  },
+  {
+   "id": "son-085",
+   "text": "Que sonho de infância te parece agora possível?"
+  },
+  {
+   "id": "son-086",
+   "text": "Que encontro com a natureza selvagem sonhas ter?"
+  },
+  {
+   "id": "son-087",
+   "text": "Que sonho tens sobre o lugar onde vamos estar daqui a um ano?"
+  },
+  {
+   "id": "son-088",
+   "text": "Que coisa sonhas fazer numa noite de lua cheia?"
+  },
+  {
+   "id": "son-089",
+   "text": "Que experiência gostavas de partilhar com um filho, sobrinho ou afilhado?"
+  },
+  {
+   "id": "son-090",
+   "text": "Que sonho já mudou de forma ao longo dos anos?"
+  },
+  {
+   "id": "son-091",
+   "text": "Que pequeno luxo sonhas tornar rotina?"
+  },
+  {
+   "id": "son-092",
+   "text": "Que obra gostavas de deixar como marca tua?"
+  },
+  {
+   "id": "son-093",
+   "text": "Que sonho te mantém motivado(a) nos dias difíceis?"
+  },
+  {
+   "id": "son-094",
+   "text": "Que viagem no tempo farias para ver um acontecimento histórico?"
+  },
+  {
+   "id": "son-095",
+   "text": "Que viagem pelo espaço aceitarias se fosse segura?"
+  },
+  {
+   "id": "son-096",
+   "text": "Que desejo antigo deixaste para trás e não te arrependes?"
+  },
+  {
+   "id": "son-097",
+   "text": "Que sonho achas que eu tenho e ainda não te contei?"
+  },
+  {
+   "id": "son-098",
+   "text": "Que experiência sonhas oferecer-me no próximo aniversário?"
+  },
+  {
+   "id": "son-099",
+   "text": "Que sonho maluco tiveste a dormir que gostavas de viver acordado(a)?"
+  },
+  {
+   "id": "son-100",
+   "text": "Que desejo gostavas de cumprir antes do fim deste ano?"
+  }
+ ]
+}

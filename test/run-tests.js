@@ -1,668 +1,505 @@
 'use strict';
-
-/**
- * Testes automáticos do Jogo da Glória Online (servidor real + base de dados real).
- *   npm test                                     → SQLite temporário
- *   TEST_DATABASE_URL=postgresql://... npm test  → PostgreSQL (a base é limpa!)
- */
-
-process.env.ADMIN_PASSWORD = 'segredo-gloria-teste';
-process.env.NODE_ENV = 'test';
-process.env.GLORIA_TEST_DICE = '1';
-
-const test = require('node:test');
-const assert = require('node:assert/strict');
+/* Testes do Jogo da Glória 2.0:  npm test
+   Cobrem o banco de perguntas, percursos, casas especiais, regras, salas, segurança e persistência. */
+const assert = require('assert');
+const path = require('path');
 const fs = require('fs');
 const os = require('os');
-const path = require('path');
-const { io: ioc } = require('socket.io-client');
-const { Game, boardMap, squareInfo, PLANES } = require('../server/game-engine');
-const CARDS = require('../data/cartas.json');
-const DECKS = { knowme: CARDS.knowme, talk: CARDS.talk, challenge: CARDS.challenges, quiz: CARDS.quiz, fortune: CARDS.fortune };
+const { spawn } = require('child_process');
 
-const SQLITE_FILE = path.join(os.tmpdir(), `gloria-test-${process.pid}.db`);
-if (process.env.TEST_DATABASE_URL) process.env.DATABASE_URL = process.env.TEST_DATABASE_URL;
-else {
-  delete process.env.DATABASE_URL;
-  process.env.SQLITE_FILE = SQLITE_FILE;
-}
-const { start } = require('../server');
+const T = require('../game/tracks');
+const Q = require('../game/questions');
+const R = require('../game/rules');
+const { RoomManager } = require('../game/rooms');
+const { Store } = require('../lib/store');
 
-let ctx;
-let BASE;
-let cookie;
-const H = { 'X-Requested-With': 'jogo-da-gloria' };
-const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+let passed = 0, failed = 0;
+const results = [];
+async function test(name, fn) {
+  try { await fn(); passed++; results.push(`  ✔ ${name}`); }
+  catch (e) { failed++; results.push(`  ✘ ${name}\n      ${e && e.stack ? e.stack.split('\n').slice(0, 3).join('\n      ') : e}`); }
+}
+function seq(...vals) { let i = 0; return () => vals[i++ % vals.length]; }  // gerador "aleatório" previsível
+const tmp = (n) => path.join(os.tmpdir(), `gloria-test-${process.pid}-${n}.json`);
 
-async function resetDb() {
-  if (process.env.DATABASE_URL) {
-    const pg = require('pg');
-    const c = new pg.Client({ connectionString: process.env.DATABASE_URL });
-    await c.connect();
-    await c.query('DROP SCHEMA public CASCADE; CREATE SCHEMA public;');
-    await c.end();
-  } else for (const f of [SQLITE_FILE, `${SQLITE_FILE}-wal`, `${SQLITE_FILE}-shm`]) fs.rmSync(f, { force: true });
+function memRooms(rnd) {
+  const store = new Store({ file: tmp('mem' + Math.random()) });
+  const rm = new RoomManager({ store, adminPassword: 'segredo', rnd: rnd || Math.random });
+  return rm;
 }
-async function boot() {
-  ctx = await start({ port: 0 });
-  BASE = `http://127.0.0.1:${ctx.server.address().port}`;
+function readyRoom(rm, settings) {
+  const a = rm.create('Alberto', 'segredo');
+  const b = rm.join(a.room.code, 'Bernardete');
+  if (settings) rm.settings(a.room, 0, settings);
+  return { room: a.room, ta: a.token, tb: b.token };
 }
-async function http(method, url, { body, headers = {}, auth = false } = {}) {
-  const res = await fetch(BASE + url, { method, redirect: 'manual', headers: { 'Content-Type': 'application/json', ...(auth ? { Cookie: cookie, ...H } : {}), ...headers }, body: body !== undefined ? JSON.stringify(body) : undefined });
-  const type = res.headers.get('content-type') || '';
-  return { status: res.status, headers: res.headers, data: type.includes('json') ? await res.json() : await res.text() };
-}
-const connect = (opts = {}) =>
-  new Promise((resolve, reject) => {
-    const s = ioc(BASE, { transports: ['websocket'], forceNew: true, reconnection: false, ...opts });
-    s.on('connect', () => resolve(track(s)));
-    s.on('connect_error', reject);
+
+(async () => {
+  // ---------------------------------------------------------------- banco de perguntas
+  await test('7. existem exatamente 1500 perguntas', () => assert.strictEqual(Q.TOTAL, 1500));
+  await test('8. 15 categorias com exatamente 100 perguntas cada', () => {
+    assert.strictEqual(Q.CATS.length, 15);
+    for (const c of Q.CATS) assert.strictEqual(c.questions.length, 100, c.id);
   });
-function track(s) {
-  s.__events = [];
-  s.__states = [];
-  s.onAny((ev, d) => {
-    s.__events.push(ev);
-    if (ev === 'room:state') {
-      s.__state = d;
-      s.__states.push(d);
+  await test('perguntas com identificadores únicos e textos sem repetição', () => {
+    const ids = new Set(), texts = new Set();
+    for (const c of Q.CATS) for (const q of c.questions) {
+      assert(!ids.has(q.id), 'id repetido ' + q.id); ids.add(q.id);
+      const t = q.text.toLowerCase().replace(/[^\p{L}\p{N} ]/gu, '').trim();
+      assert(!texts.has(t), 'texto repetido: ' + q.text); texts.add(t);
+      assert(/[?!.]$/.test(q.text), 'sem pontuação final: ' + q.text);
     }
   });
-  return s;
-}
-const emit = (s, ev, p) => new Promise((r) => s.emit(ev, p, r));
-function once(s, ev, ms = 3000, pred = () => true) {
-  return new Promise((resolve, reject) => {
-    const t = setTimeout(() => reject(new Error(`timeout: ${ev}`)), ms);
-    const h = (d) => {
-      if (!pred(d)) return;
-      clearTimeout(t);
-      s.off(ev, h);
-      resolve(d);
-    };
-    s.on(ev, h);
-  });
-}
-async function createRoom(label = 'Teste') {
-  const r = await http('POST', '/api/admin/rooms', { auth: true, body: { label } });
-  assert.equal(r.status, 201);
-  return r.data.room;
-}
-async function seat(code) {
-  const x = await connect();
-  const o = await connect();
-  const rx = await emit(x, 'room:join', { code, name: 'Ana' });
-  assert.ok(rx.ok, rx.message);
-  const ro = await emit(o, 'room:join', { code, name: 'Bruno' });
-  assert.ok(ro.ok, ro.message);
-  return { x, o, rx, ro };
-}
-const game = (code) => ctx.manager.rooms.get(code).state.game;
-const sockOf = (S, seat) => (seat === 'X' ? S.x : S.o);
-/** Resolve qualquer carta pendente (aceitando/acertando). */
-async function resolvePending(code, S, ok = true) {
-  const g = game(code);
-  const p = g.pending;
-  if (!p) return;
-  let r;
-  if (p.type === 'quiz') r = await emit(sockOf(S, p.seat), 'card:answer', { choice: ok ? p.answer : (p.answer + 1) % p.options.length, n: g.actions });
-  else if (p.type === 'final' && p.stage === 'ask') {
-    r = await emit(sockOf(S, p.judge), 'final:ask', { text: 'Qual é a minha cor preferida?', n: g.actions });
-    assert.ok(r.ok, r.message);
-    return resolvePending(code, S, ok);
-  } else r = await emit(sockOf(S, p.judge), 'card:judge', { ok, n: g.actions });
-  assert.ok(r.ok, r.message);
-}
-async function roll(code, S, dice) {
-  const g = game(code);
-  const r = await emit(sockOf(S, g.turn), 'game:roll', { n: g.actions, dice });
-  if (r.error === 'RATE_LIMITED') {
-    await sleep(1000);
-    return roll(code, S, dice);
-  }
-  assert.ok(r.ok, r.message);
-  return r;
-}
-/** Leva `seat` até à vitória: põe-no na casa 61, tira 1+1 e acerta a pergunta final. */
-async function winGame(code, S, seat) {
-  while (game(code).pending) await resolvePending(code, S, true);
-  const g = game(code);
-  g.pos[seat] = 61;
-  g.turn = seat;
-  g.skip = { X: 0, O: 0 };
-  await roll(code, S, [1, 1]);
-  assert.equal(game(code).pending.type, 'final');
-  await resolvePending(code, S, true);
-  assert.equal(game(code).status, 'over');
-}
-
-test('Jogo da Glória Online', async (t) => {
-  await resetDb();
-  await boot();
-  t.after(async () => {
-    await ctx.close();
-    for (const f of [SQLITE_FILE, `${SQLITE_FILE}-wal`, `${SQLITE_FILE}-shm`]) fs.rmSync(f, { force: true });
+  await test('desafios suficientes para todas as casas', () => {
+    for (const k of ['carinho', 'diversao', 'cumplicidade', 'surpresa']) assert(Q.CHALLENGES[k].length >= 8, k);
   });
 
-  await t.test('tabuleiro: 63 casas com casas especiais e cartas sem sobreposições', () => {
-    const map = boardMap();
-    assert.equal(map.length, 64);
-    assert.equal(map[0].kind, 'start');
-    assert.equal(map[63].kind, 'final');
-    assert.equal(map.filter((c) => c.kind === 'plane').length, 13);
-    assert.equal(map[6].kind, 'bridge');
-    assert.equal(map[58].kind, 'goto');
-    for (const deck of ['knowme', 'talk', 'quiz', 'challenge', 'fortune']) assert.ok(map.some((c) => c.deck === deck), deck);
-    assert.ok(CARDS.knowme.length >= 30 && CARDS.talk.length >= 30 && CARDS.challenges.length >= 30 && CARDS.quiz.length >= 40);
-    for (const q of CARDS.quiz) assert.ok(q.o.length === 4 && q.a >= 0 && q.a < 4, q.q);
-  });
-
-  await t.test('motor: movimento, ressalto no fim, aviões, ponte, casas más e regra do 1.º lançamento', () => {
-    let g = new Game({ starter: 'X' });
-    g.roll('X', DECKS, [1, 1]); // 2 → casa simples
-    assert.equal(g.pos.X, 2);
-    assert.equal(g.turn, 'O');
-    assert.equal(g.roll('X', DECKS, [1, 1]).error, 'NOT_YOUR_TURN');
-    g = new Game({ starter: 'X' });
-    g.rolled.X = true;
-    g.pos.X = 3;
-    g.roll('X', DECKS, [1, 1]); // 5 = avião → 9 e joga outra vez
-    assert.equal(g.pos.X, 9);
-    assert.equal(g.turn, 'X');
-    g = new Game({ starter: 'X' });
-    g.rolled.X = true;
-    g.pos.X = 4;
-    g.roll('X', DECKS, [1, 1]); // 6 = ponte → 12, joga outra vez
-    assert.equal(g.pos.X, 12);
-    assert.equal(g.turn, 'X');
-    g = new Game({ starter: 'X' });
-    g.rolled.X = true;
-    g.pos.X = 60;
-    g.roll('X', DECKS, [3, 3]); // 66 → ressalto para 60 (desafio)
-    assert.equal(g.pos.X, 60);
-    assert.equal(g.pending.type, 'challenge');
-    g = new Game({ starter: 'X' });
-    g.rolled.X = true;
-    g.pos.X = 49;
-    g.roll('X', DECKS, [1, 2]); // 52 alfândega: 3 vezes sem jogar
-    assert.equal(g.skip.X, 3);
-    g.roll('O', DECKS, [1, 1]);
-    assert.equal(g.turn, 'O', 'X ficou retido, O volta a jogar');
-    g = new Game({ starter: 'X' });
-    g.rolled.X = true;
-    g.pos.X = 52;
-    g.roll('X', DECKS, [3, 3]); // 58 voo cancelado → 30 (sorte)
-    assert.ok(g.last.steps.some((s) => s.t === 'jump' && s.to === 30));
-    g = new Game({ starter: 'X' });
-    g.roll('X', DECKS, [6, 3]); // 1.º lançamento 6+3 → 26 e joga outra vez
-    assert.equal(g.pos.X, 26);
-    assert.equal(g.turn, 'X');
-    g = new Game({ starter: 'O' });
-    g.roll('O', DECKS, [4, 5]);
-    assert.equal(g.pos.O, 53);
-    g = new Game({ starter: 'X' });
-    g.rolled.X = true;
-    g.pos.X = 30;
-    g.shield.X = true;
-    g.roll('X', DECKS, [6, 6]); // 42 fuso horário, mas o amuleto protege
-    assert.equal(g.pos.X, 42);
-    assert.equal(g.shield.X, false);
-  });
-
-  await t.test('motor: cartas — quiz corrigido no servidor, julgamento só pelo outro, passar, prémios', () => {
-    const g = new Game({ starter: 'X' });
-    g.rolled.X = true;
-    g.pos.X = 2;
-    g.roll('X', DECKS, [1, 1]); // 4 = quiz
-    assert.equal(g.pending.type, 'quiz');
-    assert.ok(!('answer' in g.view().pending), 'a resposta certa nunca é enviada');
-    assert.ok(!JSON.stringify(g.view()).includes('"answer"'));
-    assert.equal(g.roll('X', DECKS, [1, 1]).error, 'CARD_PENDING');
-    assert.equal(g.answer('O', 0, DECKS).error, 'NOT_ALLOWED');
-    assert.equal(g.answer('X', 9, DECKS).error, 'INVALID_ANSWER');
-    const right = g.pending.answer;
-    assert.ok(g.answer('X', right, DECKS).success);
-    assert.equal(g.pos.X, 6 > 4 ? 6 : 6); // +2 casas (sem efeitos de casa)
-    assert.equal(g.turn, 'O');
-    // conheces: só o outro julga
-    const k = new Game({ starter: 'X' });
-    k.rolled.X = true;
-    k.roll('X', DECKS, [1, 2]); // 3 = conheces
-    assert.equal(k.pending.type, 'knowme');
-    assert.equal(k.judge('X', true, DECKS).error, 'NOT_ALLOWED');
-    assert.ok(k.judge('O', true, DECKS).success);
-    assert.equal(k.pos.X, 5);
-    assert.equal(k.stats.X.known, 1);
-    // desafio: passar recua 2
-    const c = new Game({ starter: 'X' });
-    c.rolled.X = true;
-    c.pos.X = 5;
-    c.roll('X', DECKS, [1, 1]); // 7 = desafio
-    assert.equal(c.pending.type, 'challenge');
-    assert.equal(c.pass('O', DECKS).error, 'NOT_ALLOWED');
-    c.pass('X', DECKS);
-    assert.equal(c.pos.X, 5);
-    // sorte
-    const f = new Game({ starter: 'X' });
-    f.rolled.X = true;
-    f.pos.X = 8;
-    f.roll('X', DECKS, [1, 1]); // 10 = sorte
-    assert.ok(f.last.steps.some((s) => s.t === 'fortune'));
-  });
-
-  await t.test('motor: chegada — conta certa, pergunta final escolhida pelo outro, vitória ou recuo', () => {
-    const g = new Game({ starter: 'X' });
-    g.rolled.X = true;
-    g.pos.X = 61;
-    g.roll('X', DECKS, [1, 1]);
-    assert.equal(g.pos.X, 63);
-    assert.equal(g.pending.type, 'final');
-    assert.equal(g.pending.stage, 'ask');
-    assert.equal(g.ask('X', 'batota', DECKS).error, 'NOT_ALLOWED');
-    assert.ok(g.ask('O', 'Onde foi o nosso primeiro «olá»?', DECKS).ok);
-    assert.equal(g.pending.text, 'Onde foi o nosso primeiro «olá»?');
-    assert.equal(g.judge('X', true, DECKS).error, 'NOT_ALLOWED');
-    g.judge('O', false, DECKS);
-    assert.equal(g.pos.X, 56);
-    assert.equal(g.status, 'playing');
-    const w = new Game({ starter: 'O' });
-    w.rolled.O = true;
-    w.pos.O = 60;
-    w.roll('O', DECKS, [1, 2]);
-    w.ask('X', '', DECKS); // pergunta sorteada
-    assert.ok(w.pending.random && w.pending.text.length > 5);
-    w.judge('X', true, DECKS);
-    assert.equal(w.status, 'over');
-    assert.equal(w.winner, 'O');
-  });
-
-  await t.test('motor: 300 viagens aleatórias terminam sempre, sem casas fora do tabuleiro', () => {
-    for (let i = 0; i < 300; i++) {
-      const g = new Game({ starter: i % 2 ? 'X' : 'O' });
-      let k = 0;
-      while (g.status === 'playing' && k++ < 3000) {
-        const p = g.pending;
-        if (p && p.type === 'quiz') g.answer(p.seat, Math.floor(Math.random() * p.options.length), DECKS);
-        else if (p && p.type === 'final' && p.stage === 'ask') g.ask(p.judge, '', DECKS);
-        else if (p) g.judge(p.judge, Math.random() < 0.7, DECKS);
-        else assert.ok(g.roll(g.turn, DECKS).ok);
-        for (const s of ['X', 'O']) assert.ok(g.pos[s] >= 0 && g.pos[s] <= 63);
+  // ---------------------------------------------------------------- percursos
+  await test('6. percursos de 50, 70 e 90 casas, contínuos e em espiral', () => {
+    for (const [id, len] of [['c50', 50], ['a70', 70], ['a90', 90]]) {
+      const L = T.layout(id);
+      assert.strictEqual(L.cells.length, len, id);
+      const seen = new Set();
+      for (let i = 0; i < L.cells.length; i++) {
+        const c = L.cells[i];
+        assert(!seen.has(c.col + ',' + c.row), 'casa sobreposta'); seen.add(c.col + ',' + c.row);
+        if (i) { const p = L.cells[i - 1]; assert.strictEqual(Math.abs(p.col - c.col) + Math.abs(p.row - c.row), 1, `${id}: salto entre ${i} e ${i + 1}`); }
       }
-      assert.equal(g.status, 'over');
+      assert(L.inner.cols >= 6 && L.inner.rows >= 5, 'espaço para a fotografia');
+      assert.strictEqual(T.tileType(id, 1), 'inicio'); assert.strictEqual(T.tileType(id, len), 'meta');
     }
   });
-
-  await t.test('servidor arranca, página inicial e saúde', async () => {
-    assert.equal((await http('GET', '/healthz')).status, 200);
-    const home = await http('GET', '/');
-    assert.equal(home.status, 200);
-    assert.match(home.data, /JOGO DA GLÓRIA/);
-    assert.match(home.data, /ENTRAR NO JOGO/);
-    assert.match((await http('GET', '/admin')).data, /Painel de Administração/);
-    assert.equal((await http('GET', '/socket.io/socket.io.js')).status, 200);
-    assert.equal((await http('GET', '/sala/ABC234')).headers.get('location'), '/?sala=ABC234');
-    const pkg = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'package.json'), 'utf8'));
-    assert.equal(pkg.scripts.start, 'node server.js');
-    assert.match(fs.readFileSync(path.join(__dirname, '..', 'server.js'), 'utf8'), /process\.env\.PORT \|\| 3000/);
+  await test('clássico mantém as casas especiais do jogo original', () => {
+    const orig = { 5: 'beijo', 7: 'memoria', 10: 'diversao', 13: 'amor', 16: 'surpresa', 20: 'diversao', 23: 'memoria', 26: 'amor', 30: 'sorte', 33: 'amor', 37: 'diversao', 40: 'surpresa', 45: 'memoria' };
+    for (const [n, t] of Object.entries(orig)) assert.strictEqual(T.tileType('c50', +n), t, 'casa ' + n);
+  });
+  await test('todas as 13 casas especiais pedidas existem; a aventura tem atalhos', () => {
+    const want = ['amor', 'beijo', 'memoria', 'diversao', 'surpresa', 'tesouro', 'sorte', 'recuo', 'troca', 'escolha', 'duelo', 'imaginacao', 'cumplicidade'];
+    for (const id of ['c50', 'a70', 'a90']) {
+      const have = new Set(); for (let n = 1; n <= T.TRACKS[id].len; n++) have.add(T.tileType(id, n));
+      for (const w of want) assert(have.has(w), `${id} sem ${w}`);
+    }
+    for (const id of ['a70', 'a90']) for (const [f, t] of Object.entries(T.TRACKS[id].shortcuts)) {
+      assert.strictEqual(T.tileType(id, +f), 'atalho'); assert(+t > +f); assert.strictEqual(T.tileType(id, +t), 'normal');
+    }
+    assert.strictEqual(Object.keys(T.TRACKS.c50.shortcuts).length, 0);
   });
 
-  await t.test('palavra-passe nunca nos ficheiros públicos', () => {
-    const dir = path.join(__dirname, '..', 'public');
-    for (const f of fs.readdirSync(dir)) {
-      const p = path.join(dir, f);
-      if (fs.statSync(p).isFile()) assert.ok(!fs.readFileSync(p, 'utf8').includes(process.env.ADMIN_PASSWORD), f);
+  // ---------------------------------------------------------------- salas
+  await test('1. só o anfitrião cria salas (palavra-passe) e recebe código', () => {
+    const rm = memRooms();
+    assert.throws(() => rm.create('X', 'errada'), /incorreta/);
+    const r = rm.create('Alberto', 'segredo');
+    assert(/^[A-Z2-9]{6}$/.test(r.room.code)); assert.strictEqual(r.seat, 0); assert(r.token.length >= 40);
+    const noPass = new RoomManager({ store: new Store({ file: tmp('np') }), adminPassword: '' });
+    assert.throws(() => noPass.create('X', ''), /ADMIN_PASSWORD/);
+  });
+  await test('2/3. o segundo jogador entra; um terceiro é bloqueado; o token recupera o lugar', () => {
+    const rm = memRooms();
+    const { room, ta, tb } = readyRoom(rm);
+    assert.strictEqual(room.players.length, 2);
+    assert.throws(() => rm.join(room.code, 'Intruso'), /dois jogadores/);
+    assert.throws(() => rm.join(room.code, 'Intruso', 'token-falso'), /dois jogadores/);
+    assert.strictEqual(rm.join(room.code, '', tb).seat, 1);
+    assert.strictEqual(rm.join(room.code, '', ta).seat, 0);
+    assert.throws(() => rm.join('ZZZZZZ', 'X'), /não existe/);
+  });
+  await test('4. só o anfitrião configura; bloqueado durante a partida; convidado não aprova', () => {
+    const rm = memRooms();
+    const { room } = readyRoom(rm);
+    assert.throws(() => rm.settings(room, 1, { mode: 'aventura' }), /anfitrião/);
+    rm.settings(room, 0, { mode: 'aventura', track: 'a90', cats: ['amor', 'nos', 'inventada'], surprise: false, first: 'convidado' });
+    assert.deepStrictEqual(room.settings, { mode: 'aventura', track: 'a90', cats: ['amor', 'nos'], surprise: false, first: 'convidado' });
+    assert.throws(() => rm.start(room, 1), /anfitrião/);
+    rm.settings(room, 0, { cats: [] });
+    assert.throws(() => rm.start(room, 0), /categoria/);
+    rm.settings(room, 0, { cats: ['amor'] });
+    rm.start(room, 0);
+    assert.strictEqual(room.match.turn, 1, 'começa o convidado');
+    assert.throws(() => rm.settings(room, 0, { track: 'c50' }), /bloqueada/);
+  });
+  await test('5. modos Clássico e Aventura', () => {
+    const rm = memRooms();
+    const { room } = readyRoom(rm);
+    rm.settings(room, 0, { mode: 'aventura' }); assert.strictEqual(room.settings.track, 'a70');
+    rm.settings(room, 0, { track: 'a90' }); assert.strictEqual(room.settings.mode, 'aventura');
+    rm.settings(room, 0, { mode: 'classico' }); assert.strictEqual(room.settings.track, 'c50');
+    rm.start(room, 0); assert.strictEqual(room.match.len, 50); assert.strictEqual(room.match.mode, 'classico');
+  });
+
+  // ---------------------------------------------------------------- regras
+  await test('12. só joga quem tem a vez; o servidor decide o dado e a posição', () => {
+    const rm = memRooms(seq(0.1, 0.99));
+    const { room } = readyRoom(rm, { first: 'anfitriao' });
+    rm.start(room, 0);
+    assert.throws(() => rm.act(room, 1, { type: 'roll' }), /vez/);
+    assert.throws(() => rm.act(room, 0, { type: 'mover', to: 49 }), /desconhecida/);
+    const ev = rm.act(room, 0, { type: 'roll', value: 6, to: 50 });
+    assert(ev.value >= 1 && ev.value <= 6);
+    assert.strictEqual(room.match.pos[0], ev.to);
+    assert.deepStrictEqual(ev.path, Array.from({ length: ev.to - 1 }, (_, i) => i + 2));
+  });
+  function landOn(type, track, rnd) {
+    const rm = memRooms(rnd || seq(0.3));
+    const { room } = readyRoom(rm, { first: 'anfitriao', track: track || 'c50', surprise: true });
+    rm.start(room, 0);
+    const len = room.match.len;
+    let n = 2; while (T.tileType(room.match.track, n) !== type) n++;
+    room.match.pos[0] = n - 1;           // prepara o tabuleiro para cair exatamente na casa
+    return { rm, room, n, len };
+  }
+  const force = (room, rm, v) => { rm.rnd = seq((v - 1) / 6 + 0.01, 0.3, 0.3, 0.3, 0.3); };
+  await test('casa da pergunta abre carta; feito passa a vez; outra pergunta troca o texto', () => {
+    const { rm, room } = landOn('pergunta');
+    rm.attach(room.code, 0, 'sock-a'); rm.attach(room.code, 1, 'sock-b');   // os dois ligados
+    force(room, rm, 1);
+    rm.act(room, 0, { type: 'roll' });
+    const p = room.match.pending;
+    assert.strictEqual(room.match.phase, 'card'); assert.strictEqual(p.card.type, 'question');
+    assert.throws(() => rm.act(room, 1, { type: 'card', action: 'done' }), /outro jogador/);
+    const t1 = p.card.qid;
+    rm.act(room, 0, { type: 'card', action: 'other' });
+    assert.notStrictEqual(room.match.pending.card.qid, t1);
+    rm.act(room, 0, { type: 'card', action: 'done' });
+    assert.strictEqual(room.match.phase, 'roll'); assert.strictEqual(room.match.turn, 1);
+    assert.strictEqual(room.match.stats[0].questions, 1);
+  });
+  await test('sem modo Surpresa, quem cai escolhe a categoria entre as selecionadas', () => {
+    const rm = memRooms(seq(0.01));
+    const { room } = readyRoom(rm, { first: 'anfitriao', surprise: false, cats: ['viagens', 'comida', 'sonhos'] });
+    rm.start(room, 0);
+    room.match.pos[0] = 2; // casa 3 = pergunta
+    rm.act(room, 0, { type: 'roll' });
+    assert.strictEqual(room.match.pending.kind, 'choice');
+    assert.deepStrictEqual(room.match.pending.options, ['viagens', 'comida', 'sonhos']);
+    assert.throws(() => rm.act(room, 0, { type: 'choose', value: 'amor' }), /inválida/);
+    rm.act(room, 0, { type: 'choose', value: 'comida' });
+    assert.strictEqual(room.match.pending.card.cat, 'comida');
+  });
+  await test('10. modo Surpresa escolhe sempre uma das categorias do anfitrião', () => {
+    const rm = memRooms();
+    const room = { qUsed: {} };
+    const cats = ['mundo', 'misterios'];
+    const seen = new Set();
+    for (let i = 0; i < 200; i++) seen.add(Q.surpriseCat(room, cats, Math.random));
+    assert.deepStrictEqual([...seen].sort(), ['misterios', 'mundo']);
+    void rm;
+  });
+  await test('casa temática (Amor) usa a categoria Amor quando está selecionada', () => {
+    const { rm, room } = landOn('amor');
+    force(room, rm, 1);
+    rm.act(room, 0, { type: 'roll' });
+    assert.strictEqual(room.match.pending.card.cat, 'amor');
+  });
+  await test('11. sem repetições: 100 perguntas de uma categoria todas diferentes; depois recomeça sem repetir as últimas', () => {
+    const room = { qUsed: {} };
+    const got = [];
+    for (let i = 0; i < 100; i++) got.push(Q.drawQuestion(room, 'nos', Math.random));
+    assert.strictEqual(new Set(got.map((q) => q.id)).size, 100);
+    assert(!got.some((q) => q.reset));
+    const last10 = got.slice(-10).map((q) => q.id);
+    const nxt = Q.drawQuestion(room, 'nos', Math.random);
+    assert(nxt.reset); assert(!last10.includes(nxt.id));
+  });
+  await test('duelo: os dois respondem; a vez só passa quando ambos confirmam', () => {
+    const { rm, room } = landOn('duelo');
+    force(room, rm, 1);
+    rm.act(room, 0, { type: 'roll' });
+    assert(room.match.pending.card.duel);
+    rm.act(room, 1, { type: 'card', action: 'answered' });
+    assert.strictEqual(room.match.phase, 'card');
+    rm.act(room, 0, { type: 'card', action: 'answered' });
+    assert.strictEqual(room.match.phase, 'roll');
+    assert.strictEqual(room.match.stats[0].questions, 1); assert.strictEqual(room.match.stats[1].questions, 1);
+  });
+  await test('desafios opcionais: passar não penaliza; cumplicidade pode ser confirmada pelos dois', () => {
+    let { rm, room, n } = landOn('beijo');
+    force(room, rm, 1);
+    rm.act(room, 0, { type: 'roll' });
+    assert.strictEqual(room.match.pending.card.type, 'challenge');
+    rm.act(room, 0, { type: 'card', action: 'skip' });
+    assert.strictEqual(room.match.pos[0], n); assert.strictEqual(room.match.stats[0].skipped, 1);
+    ({ rm, room } = landOn('cumplicidade'));
+    force(room, rm, 1);
+    rm.act(room, 0, { type: 'roll' });
+    rm.act(room, 1, { type: 'card', action: 'done' });
+    assert.strictEqual(room.match.phase, 'roll');
+  });
+  await test('casa da escolha: dois desafios à escolha', () => {
+    const { rm, room } = landOn('escolha');
+    force(room, rm, 1);
+    rm.act(room, 0, { type: 'roll' });
+    assert.strictEqual(room.match.pending.choice, 'escolha'); assert.strictEqual(room.match.pending.options.length, 2);
+    rm.act(room, 0, { type: 'choose', value: 1 });
+    assert.strictEqual(room.match.pending.card.kind, 'diversao');
+  });
+  await test('casa do recuo volta atrás; o escudo protege', () => {
+    let { rm, room, n } = landOn('recuo');
+    force(room, rm, 1);
+    rm.act(room, 0, { type: 'roll' });
+    assert(room.match.pos[0] < n && room.match.pos[0] >= n - 4);
+    ({ rm, room, n } = landOn('recuo'));
+    room.match.items[0] = ['escudo'];
+    force(room, rm, 1);
+    const ev = rm.act(room, 0, { type: 'roll' });
+    assert.strictEqual(room.match.pos[0], n); assert.deepStrictEqual(room.match.items[0], []);
+    assert(ev.effects.some((e) => e.kind === 'shield'));
+  });
+  await test('casa da troca: troca só se o outro estiver à frente', () => {
+    let { rm, room, n } = landOn('troca');
+    room.match.pos[1] = n + 10;
+    force(room, rm, 1);
+    rm.act(room, 0, { type: 'roll' });
+    assert.strictEqual(room.match.pos[0], n + 10); assert.strictEqual(room.match.pos[1], n);
+    ({ rm, room, n } = landOn('troca'));
+    room.match.pos[1] = 2;
+    force(room, rm, 1);
+    rm.act(room, 0, { type: 'roll' });
+    assert.strictEqual(room.match.pos[0], n); assert.strictEqual(room.match.pos[1], 2);
+  });
+  await test('casa da sorte: joga outra vez ou avança 3', () => {
+    let { rm, room, n } = landOn('sorte');
+    rm.rnd = seq(0.01, 0.2);            // dado 1, depois «joga outra vez»
+    rm.act(room, 0, { type: 'roll' });
+    assert.strictEqual(room.match.turn, 0); assert.strictEqual(room.match.pos[0], n);
+    ({ rm, room, n } = landOn('sorte'));
+    rm.rnd = seq(0.01, 0.9);
+    rm.act(room, 0, { type: 'roll' });
+    assert.strictEqual(room.match.pos[0], n + 3); assert.strictEqual(room.match.turn, 1);
+  });
+  await test('casa do tesouro dá um objeto; o trevo lança dois dados', () => {
+    const { rm, room } = landOn('tesouro');
+    rm.rnd = seq(0.01, 0.5);            // dado 1, objeto «trevo»
+    const ev = rm.act(room, 0, { type: 'roll' });
+    assert(ev.effects.some((e) => e.kind === 'item' && e.item === 'trevo'));
+    assert.deepStrictEqual(room.match.items[0], ['trevo']);
+    room.match.turn = 0;
+    assert.throws(() => rm.act(room, 1, { type: 'item', item: 'trevo' }), /vez/);
+    rm.act(room, 0, { type: 'item', item: 'trevo' });
+    rm.rnd = seq(0.01, 0.9, 0.3);
+    const e2 = rm.act(room, 0, { type: 'roll' });
+    assert.strictEqual(e2.dice.length, 2); assert.strictEqual(e2.value, 6);
+  });
+  await test('casa surpresa produz um acontecimento', () => {
+    const { rm, room } = landOn('surpresa');
+    force(room, rm, 1);
+    const ev = rm.act(room, 0, { type: 'roll' });
+    assert(['avanca', 'joga', 'tesouro', 'mensagem', 'pergunta'].includes(ev.surprise));
+  });
+  await test('atalho (aventura): atravessar a ponte depois do desafio, ou seguir', () => {
+    let { rm, room, n } = landOn('atalho', 'a90');
+    const target = T.TRACKS.a90.shortcuts[n];
+    force(room, rm, 1);
+    rm.act(room, 0, { type: 'roll' });
+    assert.strictEqual(room.match.pending.choice, 'atalho');
+    rm.act(room, 0, { type: 'choose', value: 'ponte' });
+    const ev = rm.act(room, 0, { type: 'card', action: 'done' });
+    assert.strictEqual(room.match.pos[0], target);
+    assert(ev.effects.some((e) => e.kind === 'move' && e.reason === 'atalho'));
+    ({ rm, room, n } = landOn('atalho', 'a70'));
+    force(room, rm, 1);
+    rm.act(room, 0, { type: 'roll' });
+    rm.act(room, 0, { type: 'choose', value: 'seguir' });
+    assert.strictEqual(room.match.pos[0], n); assert.strictEqual(room.match.phase, 'roll');
+  });
+  await test('chegada à meta: vitória, histórico e nova partida', () => {
+    const rm = memRooms(seq(0.99));
+    const { room } = readyRoom(rm, { first: 'anfitriao' });
+    rm.start(room, 0);
+    room.match.pos[0] = 47;
+    const ev = rm.act(room, 0, { type: 'roll' });
+    assert.strictEqual(ev.winner, 0); assert.strictEqual(room.phase, 'finished');
+    assert.strictEqual(room.history.length, 1); assert.strictEqual(room.history[0].winnerName, 'Alberto');
+    assert.throws(() => rm.act(room, 1, { type: 'roll' }), /não está a decorrer/);
+    assert.throws(() => rm.rematch(room, 1), /anfitrião/);
+    rm.rematch(room, 0);
+    assert.strictEqual(room.match.no, 2); assert.deepStrictEqual(room.match.pos, [1, 1]);
+  });
+  await test('partidas completas simuladas nos 3 percursos terminam sempre', () => {
+    for (const track of ['c50', 'a70', 'a90']) for (let g = 0; g < 40; g++) {
+      const rm = memRooms(Math.random);
+      const { room } = readyRoom(rm, { track, surprise: g % 2 === 0 });
+      rm.start(room, 0);
+      let guard = 0;
+      while (room.phase === 'playing' && guard++ < 3000) {
+        const m = room.match;
+        if (m.phase === 'roll') { if (m.items[m.turn].includes('trevo') && !m.clover[m.turn]) rm.act(room, m.turn, { type: 'item', item: 'trevo' }); rm.act(room, m.turn, { type: 'roll' }); }
+        else if (m.phase === 'choice') { const p = m.pending; rm.act(room, p.lander, { type: 'choose', value: p.choice === 'cat' ? p.options[0] : p.choice === 'escolha' ? 0 : (g % 3 ? 'ponte' : 'seguir') }); }
+        else if (m.phase === 'card') {
+          const p = m.pending;
+          if (p.card.duel) { rm.act(room, 0, { type: 'card', action: 'answered' }); if (room.match && room.match.phase === 'card') rm.act(room, 1, { type: 'card', action: 'answered' }); }
+          else rm.act(room, p.lander, { type: 'card', action: g % 5 === 0 ? 'skip' : 'done' });
+        }
+        for (const p of room.match.pos) assert(p >= 1 && p <= room.match.len);
+      }
+      assert.strictEqual(room.phase, 'finished', `${track} não terminou`);
     }
   });
-
-  await t.test('convidados não conseguem criar salas (API e Socket.IO)', async () => {
-    assert.equal((await http('POST', '/api/admin/rooms', { body: {}, headers: H })).status, 401);
-    assert.equal((await http('POST', '/api/admin/rooms', { body: {}, headers: { ...H, Cookie: 'gloria_admin=falso' } })).status, 401);
-    assert.equal((await http('POST', '/api/rooms', { body: {} })).status, 403);
-    assert.equal((await http('GET', '/api/admin/stats')).status, 401);
-    const s = await connect();
-    const r1 = await s.timeout(2000).emitWithAck('room:create', {});
-    assert.equal(r1.ok, false);
-    assert.equal(r1.error, 'NOT_ALLOWED');
-    s.emit('admin:createRoom', {});
-    await sleep(80);
-    s.close();
-    assert.equal(Number((await ctx.db.one('SELECT COUNT(*) AS n FROM rooms')).n), 0);
+  await test('jogador desligado não bloqueia a partida: o outro pode resolver a carta', () => {
+    const { rm, room } = landOn('pergunta');
+    force(room, rm, 1);
+    rm.act(room, 0, { type: 'roll' });
+    // ninguém está ligado nesta simulação, logo quem caiu conta como desligado
+    rm.act(room, 1, { type: 'card', action: 'done' });
+    assert.strictEqual(room.match.phase, 'roll');
+  });
+  await test('o estado enviado não revela os tokens dos jogadores', () => {
+    const rm = memRooms();
+    const { room, ta, tb } = readyRoom(rm);
+    const s = JSON.stringify(rm.view(room, 1));
+    assert(!s.includes(ta) && !s.includes(tb));
+  });
+  await test('mensagens de chat são limpas e limitadas', () => {
+    const rm = memRooms();
+    const { room } = readyRoom(rm);
+    rm.chat(room, 1, '  olá\u0000  <b>amor</b> ' + 'x'.repeat(500));
+    const last = room.chat[room.chat.length - 1];
+    assert(last.text.length <= 300 && !last.text.includes('\u0000'));
+    assert.throws(() => rm.chat(room, 0, '   '), /vazia/);
   });
 
-  await t.test('autenticação do administrador', async () => {
-    assert.equal((await http('POST', '/api/admin/login', { body: { password: 'errada' } })).status, 401);
-    const ok = await http('POST', '/api/admin/login', { body: { password: process.env.ADMIN_PASSWORD } });
-    assert.equal(ok.status, 200);
-    const sc = ok.headers.get('set-cookie');
-    assert.match(sc, /HttpOnly/);
-    assert.match(sc, /SameSite=Strict/);
-    cookie = sc.split(';')[0];
-    assert.equal((await http('GET', '/api/admin/session', { auth: true })).data.authenticated, true);
-    assert.equal((await http('POST', '/api/admin/rooms', { body: {}, headers: { Cookie: cookie } })).status, 403, 'sem cabeçalho anti-CSRF');
+  // ---------------------------------------------------------------- persistência
+  await test('16/17. reinício do servidor: salas, posições, perguntas usadas e histórico ficam guardados', async () => {
+    const file = tmp('persist');
+    const s1 = new Store({ file }); await s1.init();
+    const rm1 = new RoomManager({ store: s1, adminPassword: 'segredo', rnd: seq(0.4) });
+    const { room } = (() => { const a = rm1.create('Alberto', 'segredo'); rm1.join(a.room.code, 'Bernardete'); return { room: a.room }; })();
+    rm1.settings(room, 0, { track: 'a70', cats: ['amor', 'futuro'] });
+    rm1.start(room, 0);
+    room.match.pos = [12, 9]; Q.drawQuestion(room, 'amor', Math.random); rm1.save(room);
+    room.history.push({ no: 0, winner: 1 }); rm1.save(room);
+    await s1.close();
+    const s2 = new Store({ file }); await s2.init();
+    const rm2 = new RoomManager({ store: s2, adminPassword: 'segredo' });
+    assert.strictEqual(rm2.load(), 1);
+    const r2 = rm2.get(room.code);
+    assert.deepStrictEqual(r2.match.pos, [12, 9]); assert.strictEqual(r2.settings.track, 'a70');
+    assert.strictEqual(r2.qUsed.amor.length, 1); assert.strictEqual(r2.history.length, 1);
+    assert.strictEqual(rm2.join(room.code, '', room.players[1].token).seat, 1);
+    fs.unlinkSync(file);
   });
 
-  let room;
-  let S;
-  await t.test('entrada por código e por convite; limite de dois jogadores', async () => {
-    room = await createRoom('Duelo');
-    assert.match(room.code, /^[ABCDEFGHJKLMNPQRSTUVWXYZ23456789]{6}$/);
-    assert.equal(room.inviteUrl, `${BASE}/?sala=${room.code}`);
-    const probe = await connect();
-    assert.equal((await emit(probe, 'room:lookup', { code: 'ZZZZZZ' })).error, 'ROOM_NOT_FOUND');
-    const x = await connect();
-    assert.equal((await emit(x, 'room:join', { code: room.code, name: '  ' })).error, 'NAME_REQUIRED');
-    const rx = await emit(x, 'room:join', { code: room.code.toLowerCase(), name: 'Ana' });
-    assert.equal(rx.seat, 'X');
-    const o = await connect();
-    const joined = once(x, 'room:event', 2000, (e) => e.type === 'joined');
-    const ro = await emit(o, 'room:join', { code: new URL(room.inviteUrl).searchParams.get('sala'), name: 'Bruno' });
-    assert.equal(ro.seat, 'O');
-    assert.equal((await joined).name, 'Bruno');
-    const c = await connect();
-    assert.equal((await emit(c, 'room:join', { code: room.code, name: 'Intruso' })).error, 'ROOM_FULL');
-    assert.equal((await emit(probe, 'room:lookup', { code: room.code })).full, true);
-    c.close();
-    probe.close();
-    S = { x, o, tokenX: rx.token, tokenO: ro.token };
-  });
-
-  await t.test('escolha da peça validada; viagem começa; turnos, duplicados e simultâneos', async () => {
-    assert.ok((await emit(S.x, 'match:token', { token: 'car' })).ok);
-    assert.equal((await emit(S.o, 'match:token', { token: 'dinossauro' })).error, 'INVALID_TOKEN');
-    assert.ok((await emit(S.o, 'match:token', { token: 'cat' })).ok);
-    const info = await emit(S.x, 'app:info');
-    assert.equal(info.board.length, 64);
-    assert.ok(info.tokens.includes('rabbit'));
-    assert.equal(info.trip.destination, 'São Gonçalo · RJ');
-    assert.ok((await emit(S.x, 'match:mode', { mode: 'classic' })).ok);
-    assert.equal((await emit(S.x, 'game:roll', { n: 0 })).error, 'WRONG_PHASE');
-    assert.ok((await emit(S.o, 'match:start')).ok);
-    const r = ctx.manager.rooms.get(room.code);
-    assert.deepEqual(r.state.tokens, { X: 'car', O: 'cat' });
-    assert.equal(r.state.game.turn, 'X');
-    assert.equal((await emit(S.o, 'game:roll', { n: 0 })).error, 'NOT_YOUR_TURN');
-    assert.ok((await emit(S.x, 'game:roll', { n: 0, dice: [1, 1] })).ok);
-    assert.equal(game(room.code).pos.X, 2);
-    assert.equal((await emit(S.o, 'game:roll', { n: 0 })).error, 'STALE_MOVE', 'ação repetida');
-    const [a, b] = await Promise.all([emit(S.o, 'game:roll', { n: 1, dice: [1, 1] }), emit(S.o, 'game:roll', { n: 1, dice: [1, 1] })]);
-    assert.equal([a, b].filter((x) => x.ok).length, 1, 'só um dos dois lançamentos simultâneos conta');
-  });
-
-  await t.test('cartas pela sala: quiz sem fuga da resposta; só o outro julga', async () => {
-    // força uma carta de quiz para X
-    while (game(room.code).pending) await resolvePending(room.code, S);
-    const g = game(room.code);
-    g.turn = 'X';
-    g.pos.X = 2;
-    g.skip = { X: 0, O: 0 };
-    await roll(room.code, S, [1, 1]); // 4 = quiz
-    assert.equal(game(room.code).pending.type, 'quiz');
-    await sleep(50);
-    for (const sock of [S.x, S.o]) for (const st of sock.__states) assert.ok(!JSON.stringify(st).includes('"answer"'), 'resposta enviada ao navegador!');
-    assert.equal((await emit(S.o, 'card:answer', { choice: 0, n: game(room.code).actions })).error, 'NOT_ALLOWED');
-    const right = game(room.code).pending.answer;
-    const res = await emit(S.x, 'card:answer', { choice: right, n: game(room.code).actions });
-    assert.equal(res.success, true);
-    assert.equal(game(room.code).pos.X, 6);
-    // conheces → julgado só pelo outro
-    const g2 = game(room.code);
-    g2.turn = 'X';
-    g2.pos.X = 13;
-    await roll(room.code, S, [1, 1]); // 15 = conheces
-    assert.equal(game(room.code).pending.type, 'knowme');
-    assert.equal((await emit(S.x, 'card:judge', { ok: true, n: game(room.code).actions })).error, 'NOT_ALLOWED');
-    assert.ok((await emit(S.o, 'card:judge', { ok: true, n: game(room.code).actions })).ok);
-    assert.equal(game(room.code).pos.X, 17);
-  });
-
-  await t.test('chegada ao Reencontro: pergunta final do outro e vitória', async () => {
-    while (game(room.code).pending) await resolvePending(room.code, S);
-    const g = game(room.code);
-    g.turn = 'O';
-    g.pos.O = 59;
-    await roll(room.code, S, [2, 2]);
-    const p = game(room.code).pending;
-    assert.equal(p.type, 'final');
-    assert.equal((await emit(S.o, 'final:ask', { text: 'x', n: game(room.code).actions })).error, 'NOT_ALLOWED');
-    assert.ok((await emit(S.x, 'final:ask', { text: 'Qual foi a primeira música que te dediquei?', n: game(room.code).actions })).ok);
-    await sleep(40);
-    assert.equal(S.o.__state.game.pending.text, 'Qual foi a primeira música que te dediquei?');
-    assert.ok((await emit(S.x, 'card:judge', { ok: true, n: game(room.code).actions })).ok);
-    const r = ctx.manager.rooms.get(room.code);
-    assert.equal(r.state.game.winner, 'O');
-    assert.equal(r.state.phase, 'matchover');
-    assert.equal(r.stats.O.wins, 1);
-    assert.equal(r.stats.X.known, 1);
-    assert.equal(r.stats.X.quiz, 1);
-  });
-
-  await t.test('melhor de três: quem começa alterna; vence quem chega a 2', async () => {
-    assert.ok((await emit(S.x, 'match:mode', { mode: 'bo3' })).ok);
-    assert.ok((await emit(S.x, 'match:start')).ok);
-    const r = ctx.manager.rooms.get(room.code);
-    assert.equal(r.state.game.starter, 'O', 'quem começa alterna');
-    await winGame(room.code, S, 'X');
-    assert.equal(r.state.phase, 'between');
-    assert.ok((await emit(S.o, 'game:next')).ok);
-    await winGame(room.code, S, 'O');
-    assert.ok((await emit(S.o, 'game:next')).ok);
-    await winGame(room.code, S, 'X');
-    assert.equal(r.state.phase, 'matchover');
-    assert.equal(r.state.match.winner, 'X');
-  });
-
-  await t.test('melhor de cinco, campeonato, desafio surpresa e descontraído', async () => {
-    const r = ctx.manager.rooms.get(room.code);
-    assert.ok((await emit(S.o, 'match:mode', { mode: 'bo5' })).ok);
-    assert.ok((await emit(S.o, 'match:start')).ok);
-    let games = 0;
-    while (r.state.phase !== 'matchover') {
-      if (r.state.phase === 'between') await emit(S.x, 'game:next');
-      await winGame(room.code, S, 'O');
-      games++;
+  // ---------------------------------------------------------------- servidor real com sockets
+  let ioClient = null;
+  try { ioClient = require('socket.io-client').io; } catch { /* sem cliente instalado */ }
+  if (ioClient) {
+    const PORT = 3800 + Math.floor(Math.random() * 150);
+    const file = tmp('srv');
+    const env = Object.assign({}, process.env, { PORT: String(PORT), DATA_FILE: file, ADMIN_PASSWORD: 'segredo', DATABASE_URL: '' });
+    const start = () => new Promise((resolve, reject) => {
+      const p = spawn(process.execPath, [path.join(__dirname, '..', 'server.js')], { env, stdio: ['ignore', 'pipe', 'pipe'] });
+      let out = '';
+      p.stdout.on('data', (d) => { out += d; if (out.includes('a correr')) resolve(p); });
+      p.stderr.on('data', (d) => { out += d; });
+      p.on('exit', (c) => reject(new Error('servidor saiu: ' + out)));
+      setTimeout(() => reject(new Error('servidor não arrancou: ' + out)), 8000);
+    });
+    const url = `http://localhost:${PORT}`;
+    const connect = () => new Promise((res) => { const s = ioClient(url, { transports: ['websocket'] }); s.once('connect', () => res(s)); });
+    const call = (s, ev, data) => new Promise((res) => s.emit(ev, data, res));
+    const waitState = (s, pred, ms = 4000) => new Promise((res, rej) => {
+      const t = setTimeout(() => rej(new Error('estado esperado não chegou')), ms);
+      const f = (st) => { if (pred(st)) { clearTimeout(t); s.off('state', f); res(st); } };
+      s.on('state', f);
+    });
+    let srv = await start();
+    let A, B, C, code, ta, tb;
+    try {
+      await test('1/2/3 (sockets). criar, entrar, terceiro bloqueado, palavra-passe com limite de tentativas', async () => {
+        A = await connect(); B = await connect(); C = await connect();
+        const bad = await call(A, 'room:create', { name: 'Alberto', password: 'x' });
+        assert(!bad.ok && /incorreta/.test(bad.error));
+        const r = await call(A, 'room:create', { name: 'Alberto', password: 'segredo' });
+        assert(r.ok); code = r.code; ta = r.token;
+        const j = await call(B, 'room:join', { code, name: 'Bernardete' });
+        assert(j.ok && j.seat === 1); tb = j.token;
+        const c = await call(C, 'room:join', { code, name: 'Terceiro' });
+        assert(!c.ok && /dois jogadores/.test(c.error));
+        const D = await connect();
+        for (let i = 0; i < 5; i++) await call(D, 'room:create', { name: 'X', password: 'nao' });
+        const locked = await call(D, 'room:create', { name: 'X', password: 'segredo' });
+        assert(!locked.ok && /Demasiadas tentativas/.test(locked.error), 'bloqueio temporário');
+        D.close();
+      });
+      await test('13. sincronização: os dois recebem o mesmo estado; fora da vez é recusado', async () => {
+        const cfg = await call(A, 'room:settings', { track: 'a70', first: 'anfitriao', cats: ['amor', 'viagens', 'nos'] });
+        assert(cfg.ok);
+        const bCfg = await call(B, 'room:settings', { track: 'c50' });
+        assert(!bCfg.ok);
+        const pB = waitState(B, (s) => s.phase === 'playing');
+        assert((await call(A, 'game:start')).ok);
+        const sB = await pB;
+        assert.strictEqual(sB.match.track, 'a70'); assert.strictEqual(sB.me, 1); assert.strictEqual(sB.host, false);
+        const no = await call(B, 'game:act', { type: 'roll' });
+        assert(!no.ok && /vez/.test(no.error));
+        const pA = waitState(A, (s) => s.match && s.match.seq === 1);
+        const pB2 = waitState(B, (s) => s.match && s.match.seq === 1);
+        assert((await call(A, 'game:act', { type: 'roll' })).ok);
+        const [a1, b1] = await Promise.all([pA, pB2]);
+        assert.deepStrictEqual(a1.match.pos, b1.match.pos);
+        assert.deepStrictEqual(a1.match.last, b1.match.last);
+      });
+      await test('18. chat em tempo real chega ao outro jogador', async () => {
+        const p = waitState(B, (s) => s.chat.some((m) => m.text === 'Olá amor ❤️'));
+        assert((await call(A, 'chat', { text: 'Olá amor ❤️' })).ok);
+        await p;
+      });
+      await test('19. sinalização da câmara/microfone só chega ao outro jogador da sala', async () => {
+        const got = new Promise((res) => B.once('rtc', res));
+        let leaked = false; C.once('rtc', () => { leaked = true; });
+        A.emit('rtc', { kind: 'description', description: { type: 'offer', sdp: 'v=0' } });
+        const m = await got;
+        assert.strictEqual(m.from, 0); assert.strictEqual(m.description.type, 'offer');
+        await new Promise((r) => setTimeout(r, 200));
+        assert(!leaked);
+        A.emit('rtc', { kind: 'ataque', x: 1 });
+      });
+      await test('14/15. atualizar a página / desligar e voltar: o token recupera o lugar e o estado', async () => {
+        const before = (await waitStateNow(B));
+        B.close();
+        const A2 = waitState(A, (s) => !s.players[1].online);
+        await A2;
+        const B2 = await connect();
+        const back = await call(B2, 'room:join', { code, token: tb });
+        assert(back.ok && back.seat === 1);
+        const s = await waitStateNow(B2);
+        assert.deepStrictEqual(s.match.pos, before.match.pos);
+        B = B2;
+      });
+      await test('16. reinício do servidor: a sala continua com as posições', async () => {
+        const s0 = await waitStateNow(A);
+        srv.kill('SIGTERM');
+        await new Promise((r) => srv.on('exit', r));
+        srv = await start();
+        await new Promise((r) => setTimeout(r, 900)); // reconexão automática dos clientes
+        const A3 = await connect();
+        const r = await call(A3, 'room:join', { code, token: ta });
+        assert(r.ok && r.seat === 0);
+        const s = await waitStateNow(A3);
+        assert.deepStrictEqual(s.match.pos, s0.match.pos);
+        assert.strictEqual(s.match.seq, s0.match.seq);
+        A3.close();
+      });
+      await test('/health indica 1500 perguntas e /api/ice responde', async () => {
+        const h = await (await fetch(url + '/health')).json();
+        assert.strictEqual(h.questions, 1500);
+        const ice = await (await fetch(url + '/api/ice')).json();
+        assert(Array.isArray(ice.iceServers) && ice.iceServers.length >= 1);
+        const tr = await (await fetch(url + '/js/tracks.js')).text();
+        assert(tr.includes('GloriaTracks'));
+      });
+    } finally {
+      for (const s of [A, B, C]) try { s && s.close(); } catch { /* */ }
+      srv.kill('SIGTERM');
+      try { fs.unlinkSync(file); } catch { /* */ }
     }
-    assert.equal(games, 3);
-    assert.ok((await emit(S.x, 'match:mode', { mode: 'championship' })).ok);
-    assert.ok((await emit(S.x, 'match:start')).ok);
-    await winGame(room.code, S, 'X');
-    assert.ok((await emit(S.o, 'match:end')).ok);
-    assert.equal(r.state.phase, 'matchover');
-    assert.ok((await emit(S.x, 'match:mode', { mode: 'surprise' })).ok);
-    assert.ok((await emit(S.x, 'match:start')).ok);
-    assert.ok(r.state.challenge.text.length > 10);
-    await winGame(room.code, S, 'X');
-    assert.equal((await emit(S.o, 'challenge:done', { done: true })).error, 'NOT_ALLOWED');
-    assert.ok((await emit(S.x, 'challenge:done', { done: true })).ok);
-    assert.ok((await emit(S.x, 'match:end')).ok);
-    const before = JSON.stringify(r.stats);
-    assert.ok((await emit(S.x, 'match:mode', { mode: 'casual' })).ok);
-    assert.ok((await emit(S.x, 'match:start')).ok);
-    await winGame(room.code, S, 'O');
-    assert.equal(JSON.stringify(r.stats), before, 'descontraído não conta');
-    assert.ok((await emit(S.x, 'match:end')).ok);
-  });
+    async function waitStateNow(s) { return (await call(s, 'room:sync')).state; }
+  } else {
+    results.push('  (testes com sockets ignorados: instala as dependências com npm install)');
+  }
 
-  await t.test('pontuação e histórico consistentes', async () => {
-    const h = await emit(S.o, 'history:get');
-    assert.ok(h.ok);
-    const scored = h.games.filter((g) => !g.casual);
-    assert.equal(h.stats.X.wins, scored.filter((g) => g.winner === 'X').length);
-    assert.equal(h.stats.O.wins, scored.filter((g) => g.winner === 'O').length);
-    assert.equal(h.stats.games, scored.length);
-    assert.ok(h.games.every((g) => g.ended_at > 0 && g.summary && g.summary.stats));
-    assert.ok(h.matches.length >= 6);
-  });
-
-  await t.test('chat em tempo real, mensagens de sistema e reações', async () => {
-    const msg = once(S.o, 'chat:message', 2000, (m) => m.kind === 'user');
-    assert.ok((await emit(S.x, 'chat:send', { text: 'Boa sorte! 🍀 <b>x</b>' })).ok);
-    assert.equal((await msg).text, 'Boa sorte! 🍀 <b>x</b>');
-    assert.equal((await emit(S.x, 'chat:send', { text: ' ' })).error, 'INVALID_MESSAGE');
-    const react = once(S.o, 'react');
-    assert.ok((await emit(S.x, 'react', { kind: 'clap' })).ok);
-    assert.equal((await react).emoji, '👏');
-    await sleep(650);
-    const taunt = once(S.o, 'react');
-    assert.ok((await emit(S.x, 'react', { kind: 'taunt' })).ok);
-    assert.ok((await taunt).text.length > 3);
-    assert.equal((await emit(S.x, 'react', { kind: 'heart' })).error, 'RATE_LIMITED');
-    assert.equal((await emit(S.x, 'react', { kind: 'bomba' })).error, 'INVALID_MESSAGE');
-    const sys = await ctx.db.query("SELECT text FROM chat_messages WHERE room_code = $1 AND kind = 'system'", [room.code]);
-    assert.ok(sys.some((m) => /entrou/.test(m.text)) && sys.some((m) => /venceu/.test(m.text)));
-  });
-
-  await t.test('sinalização da videochamada só entre os dois jogadores', async () => {
-    const cfg = await emit(S.x, 'rtc:config');
-    assert.ok(cfg.ok && cfg.iceServers.length);
-    const inv = once(S.o, 'rtc:invite');
-    assert.ok((await emit(S.x, 'rtc:invite')).ok);
-    assert.equal((await inv).name, 'Ana');
-    const sig = once(S.x, 'rtc:signal');
-    await emit(S.o, 'rtc:signal', { description: { type: 'answer', sdp: 'v=0' } });
-    assert.equal((await sig).description.type, 'answer');
-    const outsider = await connect();
-    assert.equal((await emit(outsider, 'rtc:invite')).error, 'NOT_IN_ROOM');
-    outsider.close();
-  });
-
-  await t.test('desconexão, ação bloqueada e reconexão automática', async () => {
-    assert.ok((await emit(S.x, 'match:mode', { mode: 'bo3' })).ok);
-    assert.ok((await emit(S.x, 'match:start')).ok);
-    const r = ctx.manager.rooms.get(room.code);
-    const turnIsX = r.state.game.turn === 'X';
-    const disc = once(turnIsX ? S.x : S.o, 'room:event', 2000, (e) => e.type === 'disconnected');
-    (turnIsX ? S.o : S.x).close();
-    await disc;
-    const mover = turnIsX ? S.x : S.o;
-    assert.equal((await emit(mover, 'game:roll', { n: 0 })).error, 'OPPONENT_OFFLINE');
-    const token = turnIsX ? S.tokenO : S.tokenX;
-    const auto = track(ioc(BASE, { transports: ['websocket'], forceNew: true, reconnectionDelay: 50, reconnectionDelayMax: 100 }));
-    await once(auto, 'connect');
-    let again = null;
-    auto.on('connect', async () => (again = await emit(auto, 'room:join', { code: room.code, token })));
-    const first = await emit(auto, 'room:join', { code: room.code, token });
-    assert.ok(first.ok);
-    assert.equal(first.state.game.id, r.state.game.id);
-    auto.io.engine.close();
-    await sleep(700);
-    assert.ok(again && again.ok, 'voltou sozinho');
-    if (turnIsX) S.o = auto;
-    else S.x = auto;
-    assert.ok((await emit(mover, 'game:roll', { n: 0, dice: [1, 1] })).ok);
-    const replaced = once(auto, 'session:replaced');
-    const dup = track(await connect());
-    assert.ok((await emit(dup, 'room:join', { code: room.code, token })).ok);
-    await replaced;
-    auto.close();
-    if (turnIsX) S.o = dup;
-    else S.x = dup;
-  });
-
-  await t.test('persistência: posições, cartas e histórico sobrevivem ao reinício do servidor', async () => {
-    const r = ctx.manager.rooms.get(room.code);
-    const before = JSON.stringify({ game: r.state.game, match: r.state.match, stats: r.stats });
-    const games = Number((await ctx.db.one('SELECT COUNT(*) AS n FROM games WHERE room_code = $1', [room.code])).n);
-    S.x.close();
-    S.o.close();
-    await sleep(80);
-    await ctx.close();
-    await boot();
-    const x = await connect();
-    const rx = await emit(x, 'room:join', { code: room.code, token: S.tokenX });
-    assert.ok(rx.ok, rx.message);
-    const r2 = ctx.manager.rooms.get(room.code);
-    assert.equal(JSON.stringify({ game: r2.state.game, match: r2.state.match, stats: r2.stats }), before);
-    assert.ok(rx.chat.length > 5);
-    const o = await connect();
-    assert.ok((await emit(o, 'room:join', { code: room.code, token: S.tokenO })).ok);
-    S.x = x;
-    S.o = o;
-    assert.equal((await emit(x, 'history:get')).games.length, games);
-    assert.equal((await http('GET', '/api/admin/session', { auth: true })).data.authenticated, true);
-    while (game(room.code).pending) await resolvePending(room.code, S);
-    await roll(room.code, S, [1, 2]);
-  });
-
-  await t.test('abandonar e voltar a entrar na sala', async () => {
-    const left = once(S.x, 'room:event', 2000, (e) => e.type === 'left');
-    assert.ok((await emit(S.o, 'room:leave')).ok);
-    await left;
-    const r = ctx.manager.rooms.get(room.code);
-    assert.equal(r.seats.O, null);
-    assert.equal(r.state.phase, 'lobby');
-    const back = await emit(S.o, 'room:join', { code: room.code, name: 'Bruno' });
-    assert.ok(back.ok);
-    assert.equal(back.seat, 'O');
-    S.tokenO = back.token;
-  });
-
-  await t.test('apagar histórico só com acordo dos dois', async () => {
-    assert.ok((await emit(S.x, 'history:clear-request')).ok);
-    assert.equal((await emit(S.x, 'history:clear-answer', { accept: true })).error, 'NO_REQUEST');
-    const cleared = once(S.x, 'history:cleared');
-    assert.ok((await emit(S.o, 'history:clear-answer', { accept: true })).cleared);
-    await cleared;
-    const h = await emit(S.x, 'history:get');
-    assert.equal(h.games.length, 0);
-    assert.equal(h.stats.games, 0);
-  });
-
-  await t.test('administração: estatísticas, viagem, cartas próprias, encerrar, reabrir, apagar e eliminar', async () => {
-    assert.ok((await emit(S.x, 'match:mode', { mode: 'classic' })).ok);
-    assert.ok((await emit(S.x, 'match:start')).ok);
-    await winGame(room.code, S, 'X');
-    const st = await http('GET', '/api/admin/stats', { auth: true });
-    assert.equal(st.status, 200);
-    assert.ok(st.data.games >= 1 && st.data.totals.rolls >= 1);
-    assert.equal(st.data.live.online, 2);
-    assert.equal((await http('PUT', '/api/admin/settings', { auth: true, body: { reunionDate: '15/08/2027' } })).status, 400);
-    const put = await http('PUT', '/api/admin/settings', { auth: true, body: { reunionDate: '2027-08-15', destination: 'São Gonçalo', reactionsEnabled: false, customKnowme: 'Qual é o meu doce preferido de festa?\n' } });
-    assert.equal(put.status, 200);
-    assert.equal((await emit(S.x, 'react', { kind: 'clap' })).error, 'DISABLED');
-    const info = await emit(S.x, 'app:info');
-    assert.equal(info.trip.date, '2027-08-15');
-    assert.equal(info.trip.destination, 'São Gonçalo');
-    const { decks } = require('../server/settings');
-    assert.ok(decks(ctx.settings).knowme.includes('Qual é o meu doce preferido de festa?'));
-    assert.ok((await http('PUT', '/api/admin/settings', { auth: true, body: { reactionsEnabled: true } })).data.ok);
-    const list = await http('GET', '/api/admin/rooms', { auth: true });
-    assert.ok(list.data.rooms.find((x) => x.code === room.code).seats.X.connected);
-    const closed = once(S.x, 'room:closed');
-    assert.equal((await http('POST', `/api/admin/rooms/${room.code}/close`, { auth: true })).status, 200);
-    await closed;
-    const probe = await connect();
-    assert.equal((await emit(probe, 'room:join', { code: room.code, name: 'Novo' })).error, 'ROOM_CLOSED');
-    assert.equal((await http('POST', `/api/admin/rooms/${room.code}/reopen`, { auth: true })).status, 200);
-    assert.ok((await emit(probe, 'room:join', { code: room.code, name: 'Novo' })).ok);
-    assert.equal((await http('POST', `/api/admin/rooms/${room.code}/clear-history`, { auth: true })).status, 200);
-    assert.equal(Number((await ctx.db.one('SELECT COUNT(*) AS n FROM games WHERE room_code = $1', [room.code])).n), 0);
-    const gone = once(probe, 'room:closed');
-    assert.equal((await http('DELETE', `/api/admin/rooms/${room.code}`, { auth: true })).status, 200);
-    await gone;
-    assert.equal((await emit(probe, 'room:lookup', { code: room.code })).error, 'ROOM_NOT_FOUND');
-    [probe, S.x, S.o].forEach((s) => s.close());
-  });
-
-  await t.test('duas salas em paralelo não se misturam', async () => {
-    const r1 = await createRoom('A');
-    const r2 = await createRoom('B');
-    const p1 = await seat(r1.code);
-    const p2 = await seat(r2.code);
-    await emit(p1.x, 'match:start');
-    await emit(p2.x, 'match:start');
-    let leak = 0;
-    p2.x.on('room:state', (s) => s.code !== r2.code && leak++);
-    await winGame(r1.code, p1, 'X');
-    assert.equal(leak, 0);
-    assert.equal(ctx.manager.rooms.get(r2.code).state.game.actions, 0);
-    [p1.x, p1.o, p2.x, p2.o].forEach((s) => s.close());
-  });
-
-  await t.test('limite de tentativas de login e terminar todas as sessões', async () => {
-    assert.equal((await http('POST', '/api/admin/sessions/logout-all', { auth: true })).status, 200);
-    assert.equal((await http('GET', '/api/admin/rooms', { auth: true })).status, 401);
-    let last;
-    for (let i = 0; i < 10; i++) last = await http('POST', '/api/admin/login', { body: { password: `x${i}` } });
-    assert.equal(last.status, 429);
-  });
-});
+  console.log(results.join('\n'));
+  console.log(`\n${passed} testes passaram, ${failed} falharam.`);
+  for (const f of fs.readdirSync(os.tmpdir())) if (f.startsWith(`gloria-test-${process.pid}`)) try { fs.unlinkSync(path.join(os.tmpdir(), f)); } catch { /* */ }
+  process.exit(failed ? 1 : 0);
+})();

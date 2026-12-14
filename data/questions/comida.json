@@ -1,0 +1,408 @@
+{
+ "id": "comida",
+ "name": "Comida e sabores",
+ "icon": "🍝",
+ "desc": "Pratos, cheiros e receitas preferidas.",
+ "questions": [
+  {
+   "id": "com-001",
+   "text": "Que prato da tua família tem um segredo que ninguém revela?"
+  },
+  {
+   "id": "com-002",
+   "text": "Que alimento odiavas em criança e agora adoras?"
+  },
+  {
+   "id": "com-003",
+   "text": "Que refeição comerias todos os domingos sem te cansar?"
+  },
+  {
+   "id": "com-004",
+   "text": "Que fruta associas ao verão?"
+  },
+  {
+   "id": "com-005",
+   "text": "Que tempero não pode faltar na tua cozinha?"
+  },
+  {
+   "id": "com-006",
+   "text": "Que sobremesa preparavas para me impressionar?"
+  },
+  {
+   "id": "com-007",
+   "text": "Qual é a melhor sopa que já comeste?"
+  },
+  {
+   "id": "com-008",
+   "text": "Que petisco é perfeito para uma noite de jogos?"
+  },
+  {
+   "id": "com-009",
+   "text": "Que cheiro da cantina da escola ainda reconheces?"
+  },
+  {
+   "id": "com-010",
+   "text": "Preferes doce ou salgado ao fim da tarde?"
+  },
+  {
+   "id": "com-011",
+   "text": "Que prato tentaste cozinhar e correu muito mal?"
+  },
+  {
+   "id": "com-012",
+   "text": "Chocolate quente, chá ou café: o que pedes numa noite fria?"
+  },
+  {
+   "id": "com-013",
+   "text": "Que esplanada gostavas de transformar no nosso cantinho?"
+  },
+  {
+   "id": "com-014",
+   "text": "Que sanduíche inventarias com o teu nome?"
+  },
+  {
+   "id": "com-015",
+   "text": "Que prato estrangeiro gostavas de aprender a fazer?"
+  },
+  {
+   "id": "com-016",
+   "text": "Que alimento comes sempre de uma forma esquisita?"
+  },
+  {
+   "id": "com-017",
+   "text": "Que pizza montarias com os teus ingredientes preferidos?"
+  },
+  {
+   "id": "com-018",
+   "text": "Qual é o melhor cheiro que pode sair de um forno?"
+  },
+  {
+   "id": "com-019",
+   "text": "Que bolo de aniversário escolhes sempre?"
+  },
+  {
+   "id": "com-020",
+   "text": "Que prato típico da tua terra devo provar primeiro?"
+  },
+  {
+   "id": "com-021",
+   "text": "Que comida de festival ou de feira te deixa feliz?"
+  },
+  {
+   "id": "com-022",
+   "text": "Que fruta tropical tem a forma mais curiosa?"
+  },
+  {
+   "id": "com-023",
+   "text": "Qual é a tua bebida preferida para brindar?"
+  },
+  {
+   "id": "com-024",
+   "text": "Que pequeno-almoço ou café da manhã te faz levantar com vontade?"
+  },
+  {
+   "id": "com-025",
+   "text": "Que ingrediente achas sobrevalorizado?"
+  },
+  {
+   "id": "com-026",
+   "text": "Que doce conventual, tradicional ou caseiro adoras?"
+  },
+  {
+   "id": "com-027",
+   "text": "Que refeição comemos juntos que merecia repetição?"
+  },
+  {
+   "id": "com-028",
+   "text": "Que prato pedes quando precisas de colo?"
+  },
+  {
+   "id": "com-029",
+   "text": "Que lanche levavas para a escola?"
+  },
+  {
+   "id": "com-030",
+   "text": "Que prato pedirias numa última refeição antes de uma grande viagem?"
+  },
+  {
+   "id": "com-031",
+   "text": "Que chá ou infusão te acalma?"
+  },
+  {
+   "id": "com-032",
+   "text": "Que molho combinarias com tudo?"
+  },
+  {
+   "id": "com-033",
+   "text": "Que comida gostavas de aprender a fazer comigo por videochamada?"
+  },
+  {
+   "id": "com-034",
+   "text": "Que gelado ou sorvete é o teu favorito absoluto?"
+  },
+  {
+   "id": "com-035",
+   "text": "Que prato é para ti sinónimo de celebração?"
+  },
+  {
+   "id": "com-036",
+   "text": "Que mercado de comida gostavas de visitar?"
+  },
+  {
+   "id": "com-037",
+   "text": "Que cozinha do mundo é a tua preferida?"
+  },
+  {
+   "id": "com-038",
+   "text": "Que receita tua merecia ganhar um concurso?"
+  },
+  {
+   "id": "com-039",
+   "text": "Que comida comerias às três da manhã?"
+  },
+  {
+   "id": "com-040",
+   "text": "Que fruta comerias diretamente da árvore?"
+  },
+  {
+   "id": "com-041",
+   "text": "Que acompanhamento é obrigatório num churrasco?"
+  },
+  {
+   "id": "com-042",
+   "text": "Que bebida de verão te refresca mais?"
+  },
+  {
+   "id": "com-043",
+   "text": "Que prato achas romântico?"
+  },
+  {
+   "id": "com-044",
+   "text": "Que petisco de bar adoras?"
+  },
+  {
+   "id": "com-045",
+   "text": "Que tipo de pão não dispensas?"
+  },
+  {
+   "id": "com-046",
+   "text": "Que comida experimentavas só pela coragem?"
+  },
+  {
+   "id": "com-047",
+   "text": "Que ingrediente usarias num prato para me surpreender?"
+  },
+  {
+   "id": "com-048",
+   "text": "Qual seria o nome da nossa padaria?"
+  },
+  {
+   "id": "com-049",
+   "text": "Que sabor te lembra a casa da tua avó?"
+  },
+  {
+   "id": "com-050",
+   "text": "Que restos do jantar disputas no frigorífico (geladeira)?"
+  },
+  {
+   "id": "com-051",
+   "text": "Que legume aprendeste a cozinhar bem?"
+  },
+  {
+   "id": "com-052",
+   "text": "Que doce comerias sem partilhar?"
+  },
+  {
+   "id": "com-053",
+   "text": "Que comida de rua do mundo gostavas de provar?"
+  },
+  {
+   "id": "com-054",
+   "text": "Que queijo é o teu favorito?"
+  },
+  {
+   "id": "com-055",
+   "text": "Que prato de peixe ou marisco te deixa feliz?"
+  },
+  {
+   "id": "com-056",
+   "text": "Que sobremesa farias para um piquenique?"
+  },
+  {
+   "id": "com-057",
+   "text": "Que fruta seca ou snack levas sempre na mala?"
+  },
+  {
+   "id": "com-058",
+   "text": "Que combinação doce e salgada aprovas?"
+  },
+  {
+   "id": "com-059",
+   "text": "Que entrada servirias num jantar romântico?"
+  },
+  {
+   "id": "com-060",
+   "text": "Que especiaria te faz lembrar uma viagem?"
+  },
+  {
+   "id": "com-061",
+   "text": "Que pequena refeição é perfeita para ver um filme?"
+  },
+  {
+   "id": "com-062",
+   "text": "Que comida cozinhas melhor do que qualquer restaurante?"
+  },
+  {
+   "id": "com-063",
+   "text": "Que receita gostavas de herdar da tua família?"
+  },
+  {
+   "id": "com-064",
+   "text": "Que batido (vitamina) de fruta inventarias?"
+  },
+  {
+   "id": "com-065",
+   "text": "Que tipo de massa preferes: espaguete, lasanha ou outra?"
+  },
+  {
+   "id": "com-066",
+   "text": "Que prato de festa de Natal ou de fim de ano é sagrado para ti?"
+  },
+  {
+   "id": "com-067",
+   "text": "Que doce de feira te faz voltar à infância?"
+  },
+  {
+   "id": "com-068",
+   "text": "Que restaurante antigo tens saudades que tenha fechado?"
+  },
+  {
+   "id": "com-069",
+   "text": "Que prato achas difícil mas gostavas de dominar?"
+  },
+  {
+   "id": "com-070",
+   "text": "Que bebida inventarias e como se chamaria?"
+  },
+  {
+   "id": "com-071",
+   "text": "Que lanche de areal te sabe a férias?"
+  },
+  {
+   "id": "com-072",
+   "text": "Que pequeno vício de cozinha tens?"
+  },
+  {
+   "id": "com-073",
+   "text": "Que prato estrangeiro trocou as voltas à tua ideia de sabor?"
+  },
+  {
+   "id": "com-074",
+   "text": "Que ingrediente guardas sempre na despensa para emergências?"
+  },
+  {
+   "id": "com-075",
+   "text": "Qual foi o prato mais picante que já enfrentaste?"
+  },
+  {
+   "id": "com-076",
+   "text": "Que prato farias para a minha família na primeira visita?"
+  },
+  {
+   "id": "com-077",
+   "text": "Que comida associas a uma pessoa especial?"
+  },
+  {
+   "id": "com-078",
+   "text": "Que bolacha (biscoito) molhas no leite?"
+  },
+  {
+   "id": "com-079",
+   "text": "Que refeição perfeita farias com apenas cinco ingredientes?"
+  },
+  {
+   "id": "com-080",
+   "text": "Que comida achas que tem nome engraçado?"
+  },
+  {
+   "id": "com-081",
+   "text": "Que receita minha gostavas que fosse a especialidade da casa?"
+  },
+  {
+   "id": "com-082",
+   "text": "Que fruta descascas com mais paciência?"
+  },
+  {
+   "id": "com-083",
+   "text": "Que prato cozinharias num programa de televisão para ganhar?"
+  },
+  {
+   "id": "com-084",
+   "text": "Que bebida preferes para acompanhar uma boa conversa?"
+  },
+  {
+   "id": "com-085",
+   "text": "Que comida evitarias num primeiro encontro?"
+  },
+  {
+   "id": "com-086",
+   "text": "Que prato tem a melhor apresentação que já viste?"
+  },
+  {
+   "id": "com-087",
+   "text": "Que sobremesa gelada adoras no verão?"
+  },
+  {
+   "id": "com-088",
+   "text": "Que comida de avião ou de viagem achaste surpreendentemente boa?"
+  },
+  {
+   "id": "com-089",
+   "text": "Que alimento achas que tem um cheiro irresistível?"
+  },
+  {
+   "id": "com-090",
+   "text": "Que receita simples sabes de cor?"
+  },
+  {
+   "id": "com-091",
+   "text": "Que prato cozinharíamos juntos num domingo?"
+  },
+  {
+   "id": "com-092",
+   "text": "Que comida te faz lembrar uma festa de aniversário?"
+  },
+  {
+   "id": "com-093",
+   "text": "Que sabor de pastilha ou rebuçado preferias em criança?"
+  },
+  {
+   "id": "com-094",
+   "text": "Que comida gostavas de partilhar num sofá a ver estrelas pela janela?"
+  },
+  {
+   "id": "com-095",
+   "text": "Que prato comias todos os dias numa ilha deserta?"
+  },
+  {
+   "id": "com-096",
+   "text": "Que tipo de café ou bebida de cafetaria pedes sempre?"
+  },
+  {
+   "id": "com-097",
+   "text": "Que comida prepararias para um jantar com amigos?"
+  },
+  {
+   "id": "com-098",
+   "text": "Que fruta associas ao outono?"
+  },
+  {
+   "id": "com-099",
+   "text": "Que comida te fez sentir em casa estando longe?"
+  },
+  {
+   "id": "com-100",
+   "text": "Que menu de três pratos montarias para celebrar o nosso aniversário?"
+  }
+ ]
+}

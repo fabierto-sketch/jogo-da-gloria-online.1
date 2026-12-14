@@ -1,0 +1,408 @@
+{
+ "id": "mundo",
+ "name": "Mundo e cultura",
+ "icon": "🌍",
+ "desc": "Países, história, ciência e tradições.",
+ "questions": [
+  {
+   "id": "mun-001",
+   "text": "Que maravilha do mundo antigo gostavas de ter visto inteira?"
+  },
+  {
+   "id": "mun-002",
+   "text": "Que invenção achas que mudou mais a vida das pessoas?"
+  },
+  {
+   "id": "mun-003",
+   "text": "Que tradição de outro país achas muito bonita?"
+  },
+  {
+   "id": "mun-004",
+   "text": "Que língua achas mais musical?"
+  },
+  {
+   "id": "mun-005",
+   "text": "Que descoberta científica te deixa impressionado(a)?"
+  },
+  {
+   "id": "mun-006",
+   "text": "Que época histórica gostavas de visitar como turista?"
+  },
+  {
+   "id": "mun-007",
+   "text": "Que animal achas mais inteligente?"
+  },
+  {
+   "id": "mun-008",
+   "text": "Que cidade achas que tem a arquitetura mais impressionante?"
+  },
+  {
+   "id": "mun-009",
+   "text": "Que figura histórica gostavas de entrevistar?"
+  },
+  {
+   "id": "mun-010",
+   "text": "Que costume curioso de outra cultura conheces?"
+  },
+  {
+   "id": "mun-011",
+   "text": "Que paisagem do planeta achas mais extraordinária?"
+  },
+  {
+   "id": "mun-012",
+   "text": "Que obra de arte famosa gostavas de ver de perto?"
+  },
+  {
+   "id": "mun-013",
+   "text": "Que festa popular do mundo achas mais animada?"
+  },
+  {
+   "id": "mun-014",
+   "text": "Que invenção do futuro gostavas que já existisse?"
+  },
+  {
+   "id": "mun-015",
+   "text": "Que país achas que tem a melhor comida tradicional?"
+  },
+  {
+   "id": "mun-016",
+   "text": "Que mistério da natureza ainda te intriga?"
+  },
+  {
+   "id": "mun-017",
+   "text": "Que tipo de energia limpa achas que vai dominar o futuro?"
+  },
+  {
+   "id": "mun-018",
+   "text": "Que oceano ou mar gostavas de explorar?"
+  },
+  {
+   "id": "mun-019",
+   "text": "Que espécie em risco gostavas de ajudar a proteger?"
+  },
+  {
+   "id": "mun-020",
+   "text": "Que palavra estrangeira não tem tradução e devia ter?"
+  },
+  {
+   "id": "mun-021",
+   "text": "Que monumento achas mais emocionante?"
+  },
+  {
+   "id": "mun-022",
+   "text": "Que forma de agradecer usada noutro país achas bonita?"
+  },
+  {
+   "id": "mun-023",
+   "text": "Que cidade antiga gostavas de ver no seu auge?"
+  },
+  {
+   "id": "mun-024",
+   "text": "Que astronauta ou explorador admiras?"
+  },
+  {
+   "id": "mun-025",
+   "text": "Que canto tradicional, como o fado ou o samba, te arrepia?"
+  },
+  {
+   "id": "mun-026",
+   "text": "Que país gostavas de conhecer pela sua história?"
+  },
+  {
+   "id": "mun-027",
+   "text": "Que invenção simples achas genial?"
+  },
+  {
+   "id": "mun-028",
+   "text": "Que deserto, selva ou montanha achas mais misteriosa?"
+  },
+  {
+   "id": "mun-029",
+   "text": "Que planeta do sistema solar achas mais fascinante?"
+  },
+  {
+   "id": "mun-030",
+   "text": "Que forma de arte de outra cultura gostavas de aprender?"
+  },
+  {
+   "id": "mun-031",
+   "text": "Que superstição de 31 de dezembro conheces de outro povo?"
+  },
+  {
+   "id": "mun-032",
+   "text": "Que tipo de transporte do futuro gostavas de experimentar?"
+  },
+  {
+   "id": "mun-033",
+   "text": "Que pessoa mudou o mundo de forma silenciosa?"
+  },
+  {
+   "id": "mun-034",
+   "text": "Que hábito ecológico gostavas que toda a gente tivesse?"
+  },
+  {
+   "id": "mun-035",
+   "text": "Que tipo de dança tradicional do mundo achas mais bonita?"
+  },
+  {
+   "id": "mun-036",
+   "text": "Que lugar da Terra gostavas de ver do espaço?"
+  },
+  {
+   "id": "mun-037",
+   "text": "Que tipo de arquitetura te faz sentir em paz?"
+  },
+  {
+   "id": "mun-038",
+   "text": "Que cientista gostavas de ter como professor?"
+  },
+  {
+   "id": "mun-039",
+   "text": "Que facto histórico achas mais surpreendente?"
+  },
+  {
+   "id": "mun-040",
+   "text": "Que jogo tradicional de outro país gostavas de aprender?"
+  },
+  {
+   "id": "mun-041",
+   "text": "Que tipo de jardim do mundo achas mais bonito: japonês, francês ou tropical?"
+  },
+  {
+   "id": "mun-042",
+   "text": "Que costume alimentar de outra cultura achas interessante?"
+  },
+  {
+   "id": "mun-043",
+   "text": "Que país achas que tem as pessoas mais simpáticas?"
+  },
+  {
+   "id": "mun-044",
+   "text": "Que acontecimento recente achas que vai ficar nos livros de história?"
+  },
+  {
+   "id": "mun-045",
+   "text": "Que maravilha natural gostavas de visitar comigo?"
+  },
+  {
+   "id": "mun-046",
+   "text": "Que tipo de alfabeto ou escrita do mundo achas mais bonito?"
+  },
+  {
+   "id": "mun-047",
+   "text": "Que animal marinho te fascina?"
+  },
+  {
+   "id": "mun-048",
+   "text": "Que cidade do mundo achas mais romântica?"
+  },
+  {
+   "id": "mun-049",
+   "text": "Que tradição de casamento de outra cultura achas bonita?"
+  },
+  {
+   "id": "mun-050",
+   "text": "Que invenção antiga ainda usamos sem pensar?"
+  },
+  {
+   "id": "mun-051",
+   "text": "Que tipo de clima preferias viver: tropical, temperado ou frio?"
+  },
+  {
+   "id": "mun-052",
+   "text": "Que festa de colheita ou tradição rural conheces?"
+  },
+  {
+   "id": "mun-053",
+   "text": "Que fenómeno astronómico gostavas de observar?"
+  },
+  {
+   "id": "mun-054",
+   "text": "Que mural gigante numa fachada já te fez parar?"
+  },
+  {
+   "id": "mun-055",
+   "text": "Que livro clássico de outro país achas que vale a pena ler?"
+  },
+  {
+   "id": "mun-056",
+   "text": "Que tipo de habitação tradicional do mundo achas mais engenhosa?"
+  },
+  {
+   "id": "mun-057",
+   "text": "Que túmulo ou cidade enterrada gostavas de escavar?"
+  },
+  {
+   "id": "mun-058",
+   "text": "Que país achas que cuida melhor da natureza?"
+  },
+  {
+   "id": "mun-059",
+   "text": "Que mito ou lenda de outra cultura conheces?"
+  },
+  {
+   "id": "mun-060",
+   "text": "Que tipo de música do mundo ouvirias numa viagem de carro?"
+  },
+  {
+   "id": "mun-061",
+   "text": "Que cidade achas que tem o melhor ambiente noturno?"
+  },
+  {
+   "id": "mun-062",
+   "text": "Que invento da tua terra te dá orgulho?"
+  },
+  {
+   "id": "mun-063",
+   "text": "Que bebida tradicional do mundo gostavas de provar?"
+  },
+  {
+   "id": "mun-064",
+   "text": "Que tipo de flor ou planta de outro continente achas especial?"
+  },
+  {
+   "id": "mun-065",
+   "text": "Que mulher pioneira merecia ser mais falada?"
+  },
+  {
+   "id": "mun-066",
+   "text": "Que tipo de transporte antigo gostavas de experimentar: carruagem, elétrico ou barco a vapor?"
+  },
+  {
+   "id": "mun-067",
+   "text": "Que expressão de outra língua usas no dia a dia?"
+  },
+  {
+   "id": "mun-068",
+   "text": "Que tipo de mercado do mundo achas mais vibrante?"
+  },
+  {
+   "id": "mun-069",
+   "text": "Que tradição de hospitalidade achas mais calorosa?"
+  },
+  {
+   "id": "mun-070",
+   "text": "Que vulcão, glaciar ou recife gostavas de ver antes que mude?"
+  },
+  {
+   "id": "mun-071",
+   "text": "Que tipo de pão do mundo gostavas de provar?"
+  },
+  {
+   "id": "mun-072",
+   "text": "Que cultura achas que tem a relação mais bonita com os mais velhos?"
+  },
+  {
+   "id": "mun-073",
+   "text": "Que cidade achas mais verde?"
+  },
+  {
+   "id": "mun-074",
+   "text": "Que obra de engenharia te impressiona mais?"
+  },
+  {
+   "id": "mun-075",
+   "text": "Que tipo de cerimónia do chá ou do café achas interessante?"
+  },
+  {
+   "id": "mun-076",
+   "text": "Que museu de ciências gostavas de visitar comigo?"
+  },
+  {
+   "id": "mun-077",
+   "text": "Que tipo de festa de luzes do mundo gostavas de ver?"
+  },
+  {
+   "id": "mun-078",
+   "text": "Que história de exploradores antigos achas mais corajosa?"
+  },
+  {
+   "id": "mun-079",
+   "text": "Que forma de cumprimentar do mundo gostavas de adotar?"
+  },
+  {
+   "id": "mun-080",
+   "text": "Que tipo de artesanato tradicional gostavas de aprender?"
+  },
+  {
+   "id": "mun-081",
+   "text": "Que lugar do mundo tem os céus mais estrelados?"
+  },
+  {
+   "id": "mun-082",
+   "text": "Que tipo de jogo olímpico achas mais bonito de ver?"
+  },
+  {
+   "id": "mun-083",
+   "text": "Que tradição de inverno do mundo achas mais aconchegante?"
+  },
+  {
+   "id": "mun-084",
+   "text": "Que facto sobre o corpo humano te espanta?"
+  },
+  {
+   "id": "mun-085",
+   "text": "Que tipo de ilha remota gostavas de conhecer?"
+  },
+  {
+   "id": "mun-086",
+   "text": "Que costume das refeições de outro país achas encantador?"
+  },
+  {
+   "id": "mun-087",
+   "text": "Que tipo de inovação tecnológica te assusta um pouco?"
+  },
+  {
+   "id": "mun-088",
+   "text": "Que lugar sagrado do mundo achas mais impressionante?"
+  },
+  {
+   "id": "mun-089",
+   "text": "Que tipo de instrumento musical tradicional gostavas de ouvir ao vivo?"
+  },
+  {
+   "id": "mun-090",
+   "text": "Que evento mundial gostavas de presenciar: Jogos Olímpicos, Mundial ou outro?"
+  },
+  {
+   "id": "mun-091",
+   "text": "Que tipo de biblioteca histórica gostavas de visitar?"
+  },
+  {
+   "id": "mun-092",
+   "text": "Que cidade do mundo achas que vai ser a mais importante no futuro?"
+  },
+  {
+   "id": "mun-093",
+   "text": "Que especialidade de um país vizinho invejas?"
+  },
+  {
+   "id": "mun-094",
+   "text": "Que pequena aldeia do mundo achas que vale uma viagem?"
+  },
+  {
+   "id": "mun-095",
+   "text": "Que tipo de animal do teu país é o mais curioso?"
+  },
+  {
+   "id": "mun-096",
+   "text": "Que dia festivo estrangeiro adotarias no nosso calendário?"
+  },
+  {
+   "id": "mun-097",
+   "text": "Que invenção achas que ainda está para ser feita?"
+  },
+  {
+   "id": "mun-098",
+   "text": "Que povo antigo te deixa cheio(a) de perguntas?"
+  },
+  {
+   "id": "mun-099",
+   "text": "Que paisagem do teu próprio país é para ti a mais bonita?"
+  },
+  {
+   "id": "mun-100",
+   "text": "Que coisa do mundo moderno explicarias com orgulho a um viajante do passado?"
+  }
+ ]
+}

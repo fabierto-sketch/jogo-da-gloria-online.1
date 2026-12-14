@@ -1,0 +1,408 @@
+{
+ "id": "pensamentos",
+ "name": "Pensamentos e vida",
+ "icon": "💭",
+ "desc": "Reflexões sobre a vida e o que vos move.",
+ "questions": [
+  {
+   "id": "pen-001",
+   "text": "Que ideia sobre a vida mudaste nos últimos anos?"
+  },
+  {
+   "id": "pen-002",
+   "text": "Que conquista discreta mostra, para ti, que alguém está a viver bem?"
+  },
+  {
+   "id": "pen-003",
+   "text": "Que aviso deixarias escrito ao teu eu de vinte anos?"
+  },
+  {
+   "id": "pen-004",
+   "text": "Que assunto puxas quando queres conhecer alguém a fundo?"
+  },
+  {
+   "id": "pen-005",
+   "text": "Em que atividade as horas passam a voar sem dares por isso?"
+  },
+  {
+   "id": "pen-006",
+   "text": "Que valor nunca negociarias?"
+  },
+  {
+   "id": "pen-007",
+   "text": "O que achas que as pessoas entendem mal sobre ti?"
+  },
+  {
+   "id": "pen-008",
+   "text": "Que receio antigo hoje já te parece pequeno?"
+  },
+  {
+   "id": "pen-009",
+   "text": "Qual é a lição mais valiosa que aprendeste com um erro?"
+  },
+  {
+   "id": "pen-010",
+   "text": "O que te dá energia quando estás em baixo?"
+  },
+  {
+   "id": "pen-011",
+   "text": "Que traço de carácter queres reforçar na próxima década?"
+  },
+  {
+   "id": "pen-012",
+   "text": "Achas que o destino existe ou fazemos o nosso caminho?"
+  },
+  {
+   "id": "pen-013",
+   "text": "Que hábito gostavas de largar de vez?"
+  },
+  {
+   "id": "pen-014",
+   "text": "Que descoberta fizeste num período em que estiveste mais sozinho(a)?"
+  },
+  {
+   "id": "pen-015",
+   "text": "Que pequena felicidade é subestimada?"
+  },
+  {
+   "id": "pen-016",
+   "text": "Qual é a diferença entre estar ocupado e estar realizado?"
+  },
+  {
+   "id": "pen-017",
+   "text": "Que conversa com um estranho te deu que pensar?"
+  },
+  {
+   "id": "pen-018",
+   "text": "O que fazes quando precisas de tomar uma decisão difícil?"
+  },
+  {
+   "id": "pen-019",
+   "text": "Que sentimento achas mais difícil de explicar?"
+  },
+  {
+   "id": "pen-020",
+   "text": "Qual é a tua definição de um dia bem aproveitado?"
+  },
+  {
+   "id": "pen-021",
+   "text": "Que crítica te ajudou a crescer?"
+  },
+  {
+   "id": "pen-022",
+   "text": "O que te faz sentir verdadeiramente livre?"
+  },
+  {
+   "id": "pen-023",
+   "text": "Que parte de ti gostavas de compreender melhor?"
+  },
+  {
+   "id": "pen-024",
+   "text": "O que é que a idade te trouxe de bom?"
+  },
+  {
+   "id": "pen-025",
+   "text": "Que tipo de silêncio te incomoda e qual te acalma?"
+  },
+  {
+   "id": "pen-026",
+   "text": "O que achas que vale mais: talento ou persistência?"
+  },
+  {
+   "id": "pen-027",
+   "text": "Que preocupação já não tem o peso que tinha?"
+  },
+  {
+   "id": "pen-028",
+   "text": "Qual é a coisa mais corajosa que fizeste sem ninguém saber?"
+  },
+  {
+   "id": "pen-029",
+   "text": "Que opinião tua mudou depois de conhecer alguém?"
+  },
+  {
+   "id": "pen-030",
+   "text": "Que prova de lealdade de um amigo te marcou?"
+  },
+  {
+   "id": "pen-031",
+   "text": "Que memória te lembra quem és quando te sentes perdido(a)?"
+  },
+  {
+   "id": "pen-032",
+   "text": "Que atitude faz alguém perder a tua confiança?"
+  },
+  {
+   "id": "pen-033",
+   "text": "Qual é o teu maior desafio interior neste momento?"
+  },
+  {
+   "id": "pen-034",
+   "text": "Que tipo de elogio valorizas mais?"
+  },
+  {
+   "id": "pen-035",
+   "text": "O que achas que o dinheiro não consegue comprar?"
+  },
+  {
+   "id": "pen-036",
+   "text": "Que lição a tua família te ensinou sem palavras?"
+  },
+  {
+   "id": "pen-037",
+   "text": "Que forma tens de homenagear quem já não está por perto?"
+  },
+  {
+   "id": "pen-038",
+   "text": "O que é que a natureza te faz sentir?"
+  },
+  {
+   "id": "pen-039",
+   "text": "Que pergunta sem resposta te intriga?"
+  },
+  {
+   "id": "pen-040",
+   "text": "Em que situação sentes que fazes falta?"
+  },
+  {
+   "id": "pen-041",
+   "text": "Qual é a tua relação com o tempo livre?"
+  },
+  {
+   "id": "pen-042",
+   "text": "Que coisa gostavas de perdoar a ti mesmo(a)?"
+  },
+  {
+   "id": "pen-043",
+   "text": "Que mudança tua surpreendeu quem te conhece há muito?"
+  },
+  {
+   "id": "pen-044",
+   "text": "Que ritual tens para virar a página?"
+  },
+  {
+   "id": "pen-045",
+   "text": "Que tipo de ambiente te deixa criativo(a)?"
+  },
+  {
+   "id": "pen-046",
+   "text": "O que é que o cansaço te faz dizer que não pensas?"
+  },
+  {
+   "id": "pen-047",
+   "text": "Qual é a tua relação com a rotina?"
+  },
+  {
+   "id": "pen-048",
+   "text": "Que gesto de bondade de um desconhecido nunca esqueceste?"
+  },
+  {
+   "id": "pen-049",
+   "text": "Que marca tua gostavas que ficasse na vida dos teus amigos?"
+  },
+  {
+   "id": "pen-050",
+   "text": "Que frase tens como lema, mesmo que nunca a digas em voz alta?"
+  },
+  {
+   "id": "pen-051",
+   "text": "O que achas mais difícil: pedir ajuda ou aceitar ajuda?"
+  },
+  {
+   "id": "pen-052",
+   "text": "Que desejo antigo deixou de fazer sentido?"
+  },
+  {
+   "id": "pen-053",
+   "text": "Que tipo de injustiça te tira do sério?"
+  },
+  {
+   "id": "pen-054",
+   "text": "Que pessoa comum já te pareceu uma heroína ou um herói?"
+  },
+  {
+   "id": "pen-055",
+   "text": "O que significa para ti estar em paz?"
+  },
+  {
+   "id": "pen-056",
+   "text": "Qual é a diferença entre sonhar e planear?"
+  },
+  {
+   "id": "pen-057",
+   "text": "Que experiência te tornou mais humilde?"
+  },
+  {
+   "id": "pen-058",
+   "text": "Que parte do mundo moderno te cansa?"
+  },
+  {
+   "id": "pen-059",
+   "text": "Que assunto estudarias sem precisar de diploma no fim?"
+  },
+  {
+   "id": "pen-060",
+   "text": "Como sabes que estás a fazer a escolha certa?"
+  },
+  {
+   "id": "pen-061",
+   "text": "Que conversa importante andas a adiar?"
+  },
+  {
+   "id": "pen-062",
+   "text": "Que sabedoria dos mais velhos queres levar contigo?"
+  },
+  {
+   "id": "pen-063",
+   "text": "Que tipo de liberdade é mais importante para ti?"
+  },
+  {
+   "id": "pen-064",
+   "text": "O que é que um dia mau te ensina?"
+  },
+  {
+   "id": "pen-065",
+   "text": "Que vitória tua nunca chegaste a festejar em voz alta?"
+  },
+  {
+   "id": "pen-066",
+   "text": "Que coisa simples te emociona sempre?"
+  },
+  {
+   "id": "pen-067",
+   "text": "Como imaginas a tua versão mais tranquila?"
+  },
+  {
+   "id": "pen-068",
+   "text": "Achas que é melhor saber tudo ou guardar algum mistério?"
+  },
+  {
+   "id": "pen-069",
+   "text": "Que hábito dos teus pais repetes sem querer?"
+  },
+  {
+   "id": "pen-070",
+   "text": "Qual é a pergunta mais profunda que já fizeste a ti próprio(a)?"
+  },
+  {
+   "id": "pen-071",
+   "text": "O que te ajuda a desligar da internet?"
+  },
+  {
+   "id": "pen-072",
+   "text": "Que parte da tua personalidade foi construída à força?"
+  },
+  {
+   "id": "pen-073",
+   "text": "O que é que a gratidão muda no teu dia?"
+  },
+  {
+   "id": "pen-074",
+   "text": "Que tipo de pessoa te faz sentir à vontade?"
+  },
+  {
+   "id": "pen-075",
+   "text": "Como reages quando alguém pensa de forma muito diferente de ti?"
+  },
+  {
+   "id": "pen-076",
+   "text": "Que preconceito teu já desfizeste?"
+  },
+  {
+   "id": "pen-077",
+   "text": "O que é mais importante numa promessa: a intenção ou o cumprimento?"
+  },
+  {
+   "id": "pen-078",
+   "text": "Que fase da vida achas mais bonita?"
+  },
+  {
+   "id": "pen-079",
+   "text": "O que te faz sentir pequeno(a) no bom sentido?"
+  },
+  {
+   "id": "pen-080",
+   "text": "Que coisa aprendeste tarde demais?"
+  },
+  {
+   "id": "pen-081",
+   "text": "Como defines o equilíbrio entre trabalho e vida?"
+  },
+  {
+   "id": "pen-082",
+   "text": "Que notícia boa recente te devolveu a esperança?"
+  },
+  {
+   "id": "pen-083",
+   "text": "Qual é o papel do humor na tua vida?"
+  },
+  {
+   "id": "pen-084",
+   "text": "Que tipo de despedida achas mais difícil?"
+  },
+  {
+   "id": "pen-085",
+   "text": "Que objeto transforma qualquer quarto num cantinho teu?"
+  },
+  {
+   "id": "pen-086",
+   "text": "Que pergunta farias a uma pessoa muito sábia?"
+  },
+  {
+   "id": "pen-087",
+   "text": "O que é que a música faz por ti que mais nada faz?"
+  },
+  {
+   "id": "pen-088",
+   "text": "Que parte da tua infância gostavas de manter para sempre?"
+  },
+  {
+   "id": "pen-089",
+   "text": "Como mostras consideração por quem pensa diferente?"
+  },
+  {
+   "id": "pen-090",
+   "text": "Como lidas com a incerteza?"
+  },
+  {
+   "id": "pen-091",
+   "text": "Que tipo de sucesso alheio te inspira mais?"
+  },
+  {
+   "id": "pen-092",
+   "text": "O que é que te faz mudar de ideias?"
+  },
+  {
+   "id": "pen-093",
+   "text": "Qual é o maior presente que a vida te deu até agora?"
+  },
+  {
+   "id": "pen-094",
+   "text": "Que fronteira pessoal aprendeste a defender?"
+  },
+  {
+   "id": "pen-095",
+   "text": "Qual é a tua maneira de cuidar da tua cabeça?"
+  },
+  {
+   "id": "pen-096",
+   "text": "Que generosidade alheia ainda te espanta?"
+  },
+  {
+   "id": "pen-097",
+   "text": "Que escolha antiga te deixou onde estás hoje?"
+  },
+  {
+   "id": "pen-098",
+   "text": "O que é que o silêncio te diz quando estás sozinho(a)?"
+  },
+  {
+   "id": "pen-099",
+   "text": "Que verdade simples demoraste a aceitar?"
+  },
+  {
+   "id": "pen-100",
+   "text": "O que é que dá sentido aos teus dias?"
+  }
+ ]
+}

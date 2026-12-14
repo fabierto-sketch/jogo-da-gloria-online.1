@@ -1,0 +1,408 @@
+{
+ "id": "viagens",
+ "name": "Viagens e aventuras",
+ "icon": "✈️",
+ "desc": "Destinos, roteiros e aventuras a dois.",
+ "questions": [
+  {
+   "id": "via-001",
+   "text": "Que cidade conheces só por fotografias e gostavas de ver com os teus olhos?"
+  },
+  {
+   "id": "via-002",
+   "text": "Preferes chegar a um sítio de noite ou de manhã cedo?"
+  },
+  {
+   "id": "via-003",
+   "text": "Que meio de transporte te dá mais vontade de viajar?"
+  },
+  {
+   "id": "via-004",
+   "text": "Qual é a coisa que nunca esqueces de pôr na mala?"
+  },
+  {
+   "id": "via-005",
+   "text": "Que souvenir trouxeste de uma viagem e ainda usas?"
+  },
+  {
+   "id": "via-006",
+   "text": "Se tivesses de atravessar um país só de comboio ou trem, qual escolhias?"
+  },
+  {
+   "id": "via-007",
+   "text": "Que paisagem natural te deixou sem palavras?"
+  },
+  {
+   "id": "via-008",
+   "text": "Qual é o teu ritual no primeiro dia num sítio novo?"
+  },
+  {
+   "id": "via-009",
+   "text": "Preferes perder-te nas ruas ou seguir um roteiro?"
+  },
+  {
+   "id": "via-010",
+   "text": "Que gesto ou expressão estrangeira aprendeste a usar fora do teu país?"
+  },
+  {
+   "id": "via-011",
+   "text": "Que ilha do mundo te parece saída de um sonho?"
+  },
+  {
+   "id": "via-012",
+   "text": "Qual seria a nossa viagem de carro perfeita: costa, serra ou deserto?"
+  },
+  {
+   "id": "via-013",
+   "text": "Que festival ou festa popular estrangeira gostavas de viver?"
+  },
+  {
+   "id": "via-014",
+   "text": "Que pequeno hotel, pousada ou casa de campo te deixou boas memórias?"
+  },
+  {
+   "id": "via-015",
+   "text": "O que fazes primeiro quando entras num quarto de hotel?"
+  },
+  {
+   "id": "via-016",
+   "text": "Que monumento achas que é ainda mais bonito ao vivo?"
+  },
+  {
+   "id": "via-017",
+   "text": "Que escapadinha de um dia te recarregou as baterias?"
+  },
+  {
+   "id": "via-018",
+   "text": "Se pudesses acordar amanhã numa cidade qualquer, qual seria?"
+  },
+  {
+   "id": "via-019",
+   "text": "Que tipo de alojamento te deixa mais feliz: tenda, cabana, hotel ou barco?"
+  },
+  {
+   "id": "via-020",
+   "text": "Que mercado de rua gostavas de explorar?"
+  },
+  {
+   "id": "via-021",
+   "text": "Qual seria a primeira refeição do dia ideal numa varanda com vista?"
+  },
+  {
+   "id": "via-022",
+   "text": "Que aventura radical aceitarias experimentar comigo?"
+  },
+  {
+   "id": "via-023",
+   "text": "Que país visitarias só pela comida?"
+  },
+  {
+   "id": "via-024",
+   "text": "Qual é a melhor estrada que já percorreste?"
+  },
+  {
+   "id": "via-025",
+   "text": "Que bairro do mundo tem o nosso ritmo?"
+  },
+  {
+   "id": "via-026",
+   "text": "Que local histórico te faria sentir numa máquina do tempo?"
+  },
+  {
+   "id": "via-027",
+   "text": "Preferes viajar com tudo planeado ou decidir à última hora?"
+  },
+  {
+   "id": "via-028",
+   "text": "Qual seria o destino da nossa primeira grande viagem a dois?"
+  },
+  {
+   "id": "via-029",
+   "text": "Que pôr do sol do mundo gostavas de ver comigo?"
+  },
+  {
+   "id": "via-030",
+   "text": "Que viagem farias de bicicleta se tivesses tempo?"
+  },
+  {
+   "id": "via-031",
+   "text": "Qual é a tua maneira preferida de passar uma longa espera no aeroporto?"
+  },
+  {
+   "id": "via-032",
+   "text": "Que coisa típica de outro país já experimentaste e adoraste?"
+  },
+  {
+   "id": "via-033",
+   "text": "Que fotografia de viagem tua merecia estar numa revista?"
+  },
+  {
+   "id": "via-034",
+   "text": "Qual seria a banda sonora da nossa viagem de carro?"
+  },
+  {
+   "id": "via-035",
+   "text": "Que destino de neve gostavas de conhecer?"
+  },
+  {
+   "id": "via-036",
+   "text": "Que cidade pequena do teu país merece mais visitas?"
+  },
+  {
+   "id": "via-037",
+   "text": "Se tivéssemos uma caravana, para onde íamos primeiro?"
+  },
+  {
+   "id": "via-038",
+   "text": "Que trilho de caminhada gostavas de fazer comigo?"
+  },
+  {
+   "id": "via-039",
+   "text": "Que cultura distante te desperta curiosidade?"
+  },
+  {
+   "id": "via-040",
+   "text": "Qual é o teu lugar preferido para ver o mar?"
+  },
+  {
+   "id": "via-041",
+   "text": "Que viagem de barco gostavas de fazer?"
+  },
+  {
+   "id": "via-042",
+   "text": "Que coisa estranha já viste num aeroporto?"
+  },
+  {
+   "id": "via-043",
+   "text": "Qual seria a primeira palavra que aprendias num país novo?"
+  },
+  {
+   "id": "via-044",
+   "text": "Que galeria ou exposição atravessarias meio mundo para ver?"
+  },
+  {
+   "id": "via-045",
+   "text": "Preferes uma viagem de uma semana num sítio ou de um mês a saltitar?"
+  },
+  {
+   "id": "via-046",
+   "text": "Que cidade à noite te parece mais mágica?"
+  },
+  {
+   "id": "via-047",
+   "text": "Que esquina da tua terra tem uma história para me contar?"
+  },
+  {
+   "id": "via-048",
+   "text": "Que roteiro romântico farias numa cidade antiga?"
+  },
+  {
+   "id": "via-049",
+   "text": "Qual é o melhor prato de rua que provaste a viajar?"
+  },
+  {
+   "id": "via-050",
+   "text": "Que fenómeno natural, como auroras ou vulcões, gostavas de presenciar?"
+  },
+  {
+   "id": "via-051",
+   "text": "Que tipo de viajante és: o que fotografa tudo ou o que guarda tudo na memória?"
+  },
+  {
+   "id": "via-052",
+   "text": "Que coisa gostavas de trazer de cada país que visitas?"
+  },
+  {
+   "id": "via-053",
+   "text": "Que hotel extravagante, como um iglu ou uma casa na árvore, experimentavas?"
+  },
+  {
+   "id": "via-054",
+   "text": "Que capital europeia ou americana gostavas de conhecer a pé?"
+  },
+  {
+   "id": "via-055",
+   "text": "Qual é o teu maior receio numa viagem?"
+  },
+  {
+   "id": "via-056",
+   "text": "Que vila de pescadores te parece perfeita para um fim de semana?"
+  },
+  {
+   "id": "via-057",
+   "text": "Que viagem de infância gostavas de repetir comigo?"
+  },
+  {
+   "id": "via-058",
+   "text": "Que esforço maior fizeste para chegar a um destino?"
+  },
+  {
+   "id": "via-059",
+   "text": "Que deserto, floresta ou glaciar escolherias para uma aventura?"
+  },
+  {
+   "id": "via-060",
+   "text": "Qual seria o nosso nome de equipa numa corrida à volta do mundo?"
+  },
+  {
+   "id": "via-061",
+   "text": "Que piquenique num sítio famoso gostavas de fazer?"
+  },
+  {
+   "id": "via-062",
+   "text": "Que estação do ano preferes para viajar e porquê?"
+  },
+  {
+   "id": "via-063",
+   "text": "Que transporte curioso gostavas de experimentar: teleférico, gôndola ou balão?"
+  },
+  {
+   "id": "via-064",
+   "text": "Que viagem deixarias completamente ao acaso?"
+  },
+  {
+   "id": "via-065",
+   "text": "Que coisa fazes sempre no último dia de umas férias?"
+  },
+  {
+   "id": "via-066",
+   "text": "Que lugar sagrado ou espiritual te despertaria respeito?"
+  },
+  {
+   "id": "via-067",
+   "text": "Que parque natural gostavas de explorar com uma mochila às costas?"
+  },
+  {
+   "id": "via-068",
+   "text": "Que coisa mais te custa deixar para trás quando viajas?"
+  },
+  {
+   "id": "via-069",
+   "text": "Qual seria a tua função perfeita numa viagem de grupo?"
+  },
+  {
+   "id": "via-070",
+   "text": "Que cidade costeira tem a tua cara?"
+  },
+  {
+   "id": "via-071",
+   "text": "Que prato de outro país tentarias cozinhar depois de viajar?"
+  },
+  {
+   "id": "via-072",
+   "text": "Qual seria a viagem certa para comemorar um aniversário nosso?"
+  },
+  {
+   "id": "via-073",
+   "text": "Que jardim famoso gostavas de passear de mão dada comigo?"
+  },
+  {
+   "id": "via-074",
+   "text": "Que destino escolherias para ficar uma semana sem internet?"
+  },
+  {
+   "id": "via-075",
+   "text": "Que tipo de estrada te dá mais prazer conduzir ou ver passar?"
+  },
+  {
+   "id": "via-076",
+   "text": "Que coisa local experimentarias sem hesitar, mesmo que parecesse estranha?"
+  },
+  {
+   "id": "via-077",
+   "text": "Que cenário de cinema reconhecerias se lá passasses?"
+  },
+  {
+   "id": "via-078",
+   "text": "Qual é a tua janela preferida: avião, comboio (trem) ou autocarro (ônibus)?"
+  },
+  {
+   "id": "via-079",
+   "text": "Que lugar gostavas que fosse o nosso refúgio de férias todos os anos?"
+  },
+  {
+   "id": "via-080",
+   "text": "Que ponte famosa gostavas de atravessar a pé?"
+  },
+  {
+   "id": "via-081",
+   "text": "Que ruína antiga gostavas de explorar ao nascer do sol?"
+  },
+  {
+   "id": "via-082",
+   "text": "Que lago ou rio te parece ideal para um passeio de barco a remos?"
+  },
+  {
+   "id": "via-083",
+   "text": "Que festa de passagem de ano no estrangeiro gostavas de viver?"
+  },
+  {
+   "id": "via-084",
+   "text": "Que coisa aprenderias num curso de viagem: surf, mergulho ou culinária local?"
+  },
+  {
+   "id": "via-085",
+   "text": "Que tipo de mala tens: a que fecha à justa ou a meio vazia?"
+  },
+  {
+   "id": "via-086",
+   "text": "Que roteiro de três dias farias para me apresentar a tua cidade preferida?"
+  },
+  {
+   "id": "via-087",
+   "text": "Que estação de comboio ou aeroporto achas mais bonito?"
+  },
+  {
+   "id": "via-088",
+   "text": "Que cidade gostavas de ver coberta de neve?"
+  },
+  {
+   "id": "via-089",
+   "text": "Qual seria o melhor sítio para vermos estrelas cadentes?"
+  },
+  {
+   "id": "via-090",
+   "text": "Que viagem farias se o dinheiro não fosse problema?"
+  },
+  {
+   "id": "via-091",
+   "text": "Que viagem farias se tivesses apenas um fim de semana e pouco dinheiro?"
+  },
+  {
+   "id": "via-092",
+   "text": "Que vulcão, gruta ou cascata gostavas de visitar?"
+  },
+  {
+   "id": "via-093",
+   "text": "Que tradição de um povo distante achas bonita?"
+  },
+  {
+   "id": "via-094",
+   "text": "Que cidade gostavas de visitar no Natal?"
+  },
+  {
+   "id": "via-095",
+   "text": "Que lugar do mundo achas que tem o céu mais azul?"
+  },
+  {
+   "id": "via-096",
+   "text": "Que coisa curiosa já aprendeste numa visita guiada?"
+  },
+  {
+   "id": "via-097",
+   "text": "Que viagem curta farias amanhã se pudéssemos sair já?"
+  },
+  {
+   "id": "via-098",
+   "text": "Que postal ilustrado gostavas de receber de mim?"
+  },
+  {
+   "id": "via-099",
+   "text": "Que parte de uma viagem preferes: preparar, viver ou recordar?"
+  },
+  {
+   "id": "via-100",
+   "text": "Que cidade da tua lista de desejos está em primeiro lugar?"
+  }
+ ]
+}

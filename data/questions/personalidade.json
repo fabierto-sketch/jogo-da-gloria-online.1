@@ -1,0 +1,408 @@
+{
+ "id": "personalidade",
+ "name": "Personalidade e segredos",
+ "icon": "🔐",
+ "desc": "Manias, hábitos e pequenas confissões.",
+ "questions": [
+  {
+   "id": "per-001",
+   "text": "Que mania tua só descobre quem vive contigo?"
+  },
+  {
+   "id": "per-002",
+   "text": "Em que situação perdes a timidez por completo?"
+  },
+  {
+   "id": "per-003",
+   "text": "Que palavra simpática te deixa corado(a)?"
+  },
+  {
+   "id": "per-004",
+   "text": "Que qualidade tua demoraste a reconhecer?"
+  },
+  {
+   "id": "per-005",
+   "text": "O que te irrita de forma completamente irracional?"
+  },
+  {
+   "id": "per-006",
+   "text": "És de decidir com a cabeça ou com o coração?"
+  },
+  {
+   "id": "per-007",
+   "text": "Que segredo inocente de infância nunca contaste aos teus pais?"
+  },
+  {
+   "id": "per-008",
+   "text": "Que primeira impressão costumas causar e quão certa é?"
+  },
+  {
+   "id": "per-009",
+   "text": "Que tipo de bagunça toleras e qual não suportas?"
+  },
+  {
+   "id": "per-010",
+   "text": "Que pequeno ritual tens antes de dormir?"
+  },
+  {
+   "id": "per-011",
+   "text": "Como és quando estás muito cansado(a)?"
+  },
+  {
+   "id": "per-012",
+   "text": "Que peça de roupa te dá superpoderes de autoestima?"
+  },
+  {
+   "id": "per-013",
+   "text": "Que dança secreta fazes no quarto para levantar o ânimo?"
+  },
+  {
+   "id": "per-014",
+   "text": "Num jantar de grupo, és quem conta ou quem pergunta?"
+  },
+  {
+   "id": "per-015",
+   "text": "Que traço da tua personalidade herdaste de alguém da família?"
+  },
+  {
+   "id": "per-016",
+   "text": "Que tipo de humor te descreve?"
+  },
+  {
+   "id": "per-017",
+   "text": "Qual é a tua reação típica a uma surpresa?"
+  },
+  {
+   "id": "per-018",
+   "text": "O que fazes quando estás nervoso(a)?"
+  },
+  {
+   "id": "per-019",
+   "text": "Que palavra usas demasiado?"
+  },
+  {
+   "id": "per-020",
+   "text": "Como reages quando te dizem que não?"
+  },
+  {
+   "id": "per-021",
+   "text": "Que coisa te faz sentir criança outra vez?"
+  },
+  {
+   "id": "per-022",
+   "text": "És mais pontual ou mais atrasado(a), e porquê?"
+  },
+  {
+   "id": "per-023",
+   "text": "Que parte da tua rotina é sagrada?"
+  },
+  {
+   "id": "per-024",
+   "text": "Que tipo de desarrumação é a tua?"
+  },
+  {
+   "id": "per-025",
+   "text": "Que piada consegue desarmar-te a meio de um amuo?"
+  },
+  {
+   "id": "per-026",
+   "text": "Que confissão engraçada fazias se fosse num programa de televisão?"
+  },
+  {
+   "id": "per-027",
+   "text": "Que gosto teu surpreende as pessoas?"
+  },
+  {
+   "id": "per-028",
+   "text": "Como és numa discussão: calmo(a), intenso(a) ou silencioso(a)?"
+  },
+  {
+   "id": "per-029",
+   "text": "Que tipo de amigo és num grupo?"
+  },
+  {
+   "id": "per-030",
+   "text": "Que coisa te faz chorar com facilidade?"
+  },
+  {
+   "id": "per-031",
+   "text": "Que hábito tens que gostavas que fosse mais comum?"
+  },
+  {
+   "id": "per-032",
+   "text": "Que fraqueza tua achas encantadora?"
+  },
+  {
+   "id": "per-033",
+   "text": "O que fazes sempre que chegas a casa?"
+  },
+  {
+   "id": "per-034",
+   "text": "Que tipo de compras te entusiasma mais?"
+  },
+  {
+   "id": "per-035",
+   "text": "Como percebem os outros que te importas, sem dizeres nada?"
+  },
+  {
+   "id": "per-036",
+   "text": "Que pequeno vício confessas sem vergonha?"
+  },
+  {
+   "id": "per-037",
+   "text": "Como reages a um elogio público?"
+  },
+  {
+   "id": "per-038",
+   "text": "Que coisa ninguém adivinha sobre ti à primeira?"
+  },
+  {
+   "id": "per-039",
+   "text": "És de guardar tudo ou de deitar tudo fora?"
+  },
+  {
+   "id": "per-040",
+   "text": "Que tipo de líder serias?"
+  },
+  {
+   "id": "per-041",
+   "text": "Qual é a tua reação quando algo não corre como planeado?"
+  },
+  {
+   "id": "per-042",
+   "text": "O que te faz sentir mais bonito(a)?"
+  },
+  {
+   "id": "per-043",
+   "text": "Que tipo de mensagem demoras a responder?"
+  },
+  {
+   "id": "per-044",
+   "text": "Que coisa fazes de forma muito própria que mais ninguém faz igual?"
+  },
+  {
+   "id": "per-045",
+   "text": "És mais curioso(a) ou mais cauteloso(a)?"
+  },
+  {
+   "id": "per-046",
+   "text": "Que regra pessoal segues sempre?"
+  },
+  {
+   "id": "per-047",
+   "text": "Que tipo de despedida preferes: rápida ou demorada?"
+  },
+  {
+   "id": "per-048",
+   "text": "Que coisa te deixa impaciente numa fila?"
+  },
+  {
+   "id": "per-049",
+   "text": "Que atitude de alguém te faz sentir levado(a) a sério?"
+  },
+  {
+   "id": "per-050",
+   "text": "Que alcunha antiga dos amigos ainda te assenta bem?"
+  },
+  {
+   "id": "per-051",
+   "text": "Que tipo de crítica te custa mais ouvir?"
+  },
+  {
+   "id": "per-052",
+   "text": "Que coisa fazes quando te sentes sozinho(a)?"
+  },
+  {
+   "id": "per-053",
+   "text": "Que gesto te denuncia quando estás a mentir por brincadeira?"
+  },
+  {
+   "id": "per-054",
+   "text": "És de planear o fim de semana ou de o deixar acontecer?"
+  },
+  {
+   "id": "per-055",
+   "text": "Que pequena disciplina tua te deixa satisfeito(a)?"
+  },
+  {
+   "id": "per-056",
+   "text": "Que tipo de ambiente te deixa desconfortável?"
+  },
+  {
+   "id": "per-057",
+   "text": "Depois de um dia longo, és de sofá, de banho ou de conversa?"
+  },
+  {
+   "id": "per-058",
+   "text": "Que segredo de cozinha ou de arrumação guardas?"
+  },
+  {
+   "id": "per-059",
+   "text": "Que coisa guardas na carteira ou na mala que é muito tua?"
+  },
+  {
+   "id": "per-060",
+   "text": "Que tipo de pergunta te deixa sem resposta?"
+  },
+  {
+   "id": "per-061",
+   "text": "És mais de manhãs ou de noites, e o que muda em ti?"
+  },
+  {
+   "id": "per-062",
+   "text": "Que coisa te faz sentir culpado(a) de forma divertida?"
+  },
+  {
+   "id": "per-063",
+   "text": "Que expressão facial fazes sem perceber?"
+  },
+  {
+   "id": "per-064",
+   "text": "Que coisa te deixa ansioso(a) antes de uma viagem?"
+  },
+  {
+   "id": "per-065",
+   "text": "Que tipo de presente te deixa sem saber o que dizer?"
+  },
+  {
+   "id": "per-066",
+   "text": "Que coisa colecionas sem querer?"
+  },
+  {
+   "id": "per-067",
+   "text": "Como és quando estás doente: queixoso(a) ou valente?"
+  },
+  {
+   "id": "per-068",
+   "text": "Que confissão inocente fazias sobre a tua adolescência?"
+  },
+  {
+   "id": "per-069",
+   "text": "Que tipo de atenção gostas de receber?"
+  },
+  {
+   "id": "per-070",
+   "text": "Que coisa te faz duvidar de ti?"
+  },
+  {
+   "id": "per-071",
+   "text": "O que fazes quando não consegues dormir?"
+  },
+  {
+   "id": "per-072",
+   "text": "Que aposta ousada já fizeste e correu bem?"
+  },
+  {
+   "id": "per-073",
+   "text": "Que lado teu aparece só depois da meia-noite?"
+  },
+  {
+   "id": "per-074",
+   "text": "Que hábito tens com o telefone que gostavas de mudar?"
+  },
+  {
+   "id": "per-075",
+   "text": "Que tipo de elogio dás mais vezes aos outros?"
+  },
+  {
+   "id": "per-076",
+   "text": "Que coisa te faz ficar de mau humor logo de manhã?"
+  },
+  {
+   "id": "per-077",
+   "text": "Que comportamento teu muda quando estás apaixonado(a)?"
+  },
+  {
+   "id": "per-078",
+   "text": "Que amuleto ou objeto da sorte guardas?"
+  },
+  {
+   "id": "per-079",
+   "text": "Que tipo de perfume ou cheiro te define?"
+  },
+  {
+   "id": "per-080",
+   "text": "Que coisa fazes sempre antes de sair de casa?"
+  },
+  {
+   "id": "per-081",
+   "text": "Que tipo de pessoa te intimida um bocadinho?"
+  },
+  {
+   "id": "per-082",
+   "text": "O que te deixa mais curioso(a) numa pessoa nova?"
+  },
+  {
+   "id": "per-083",
+   "text": "Que coisa contas sempre que alguém te conhece?"
+  },
+  {
+   "id": "per-084",
+   "text": "Que tipo de memória guardas com mais cuidado?"
+  },
+  {
+   "id": "per-085",
+   "text": "Que coisa tua os outros imitam?"
+  },
+  {
+   "id": "per-086",
+   "text": "Que pequena vaidade tens?"
+  },
+  {
+   "id": "per-087",
+   "text": "Que reação tens a um filme triste no cinema?"
+  },
+  {
+   "id": "per-088",
+   "text": "Que tipo de mensagem escreves e apagas antes de enviar?"
+  },
+  {
+   "id": "per-089",
+   "text": "Que coisa te faz sentir adulto(a) e o que te faz sentir eternamente criança?"
+  },
+  {
+   "id": "per-090",
+   "text": "Como lidas com um silêncio desconfortável?"
+  },
+  {
+   "id": "per-091",
+   "text": "Que segredo de beleza ou de bem-estar usas?"
+  },
+  {
+   "id": "per-092",
+   "text": "Que coisa te faz confiar em ti mesmo(a)?"
+  },
+  {
+   "id": "per-093",
+   "text": "Que traço teu gostavas que eu tivesse?"
+  },
+  {
+   "id": "per-094",
+   "text": "Que tipo de desafio aceitas sem pensar duas vezes?"
+  },
+  {
+   "id": "per-095",
+   "text": "Que coisa dizes quando queres mudar de assunto?"
+  },
+  {
+   "id": "per-096",
+   "text": "Que parte de ti está sempre a mudar?"
+  },
+  {
+   "id": "per-097",
+   "text": "Que preferência tua parece saída de um manual de instruções?"
+  },
+  {
+   "id": "per-098",
+   "text": "Que coisa achas que só eu percebo em ti?"
+  },
+  {
+   "id": "per-099",
+   "text": "Que pequena confissão me farias agora?"
+  },
+  {
+   "id": "per-100",
+   "text": "Que tipo de pessoa és quando ninguém te conhece?"
+  }
+ ]
+}

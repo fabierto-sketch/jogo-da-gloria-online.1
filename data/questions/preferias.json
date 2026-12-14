@@ -1,0 +1,408 @@
+{
+ "id": "preferias",
+ "name": "Preferias…?",
+ "icon": "⚖️",
+ "desc": "Escolhas difíceis e divertidas.",
+ "questions": [
+  {
+   "id": "pre-001",
+   "text": "Preferias passar uma noite numa estação espacial ou num navio pirata?"
+  },
+  {
+   "id": "pre-002",
+   "text": "Preferias saber cozinhar tudo ou saber tocar qualquer instrumento?"
+  },
+  {
+   "id": "pre-003",
+   "text": "Preferias um jantar romântico em casa ou num restaurante elegante?"
+  },
+  {
+   "id": "pre-004",
+   "text": "Preferias ter um ar condicionado portátil ou um cobertor que nunca arrefece?"
+  },
+  {
+   "id": "pre-005",
+   "text": "Preferias falar com animais ou falar todas as línguas?"
+  },
+  {
+   "id": "pre-006",
+   "text": "Preferias viajar ao passado ou ao futuro?"
+  },
+  {
+   "id": "pre-007",
+   "text": "Preferias um fim de semana de chuva no sofá ou de sol na praia?"
+  },
+  {
+   "id": "pre-008",
+   "text": "Preferias um motorista particular ou um massagista particular?"
+  },
+  {
+   "id": "pre-009",
+   "text": "Preferias ouvir os pensamentos dos animais ou das plantas?"
+  },
+  {
+   "id": "pre-010",
+   "text": "Preferias tomar a primeira refeição do dia ao meio-dia ou jantar às seis da tarde?"
+  },
+  {
+   "id": "pre-011",
+   "text": "Preferias morar numa ilha pequena ou numa grande cidade?"
+  },
+  {
+   "id": "pre-012",
+   "text": "Preferias perder o telefone ou a carteira?"
+  },
+  {
+   "id": "pre-013",
+   "text": "Preferias um passeio de balão ou um passeio de submarino?"
+  },
+  {
+   "id": "pre-014",
+   "text": "Preferias uma playlist feita por mim ou um álbum de fotografias feito por mim?"
+  },
+  {
+   "id": "pre-015",
+   "text": "Preferias uma sala de jogos ou uma sala de música?"
+  },
+  {
+   "id": "pre-016",
+   "text": "Preferias que tudo tivesse sabor a chocolate ou a queijo?"
+  },
+  {
+   "id": "pre-017",
+   "text": "Preferias desistir de séries ou de jogos para sempre?"
+  },
+  {
+   "id": "pre-018",
+   "text": "Preferias conhecer o teu futuro ou mudar uma coisa do passado?"
+  },
+  {
+   "id": "pre-019",
+   "text": "Preferias um animal de estimação gigante ou minúsculo?"
+  },
+  {
+   "id": "pre-020",
+   "text": "Preferias ter uma festa surpresa ou uma viagem surpresa?"
+  },
+  {
+   "id": "pre-021",
+   "text": "Preferias cantar em público ou dançar em público?"
+  },
+  {
+   "id": "pre-022",
+   "text": "Preferias dormir numa tenda na floresta ou num iglu?"
+  },
+  {
+   "id": "pre-023",
+   "text": "Preferias falar só por gestos ou só por desenhos durante uma tarde?"
+  },
+  {
+   "id": "pre-024",
+   "text": "Preferias sonhar sempre com o mar ou sempre com montanhas?"
+  },
+  {
+   "id": "pre-025",
+   "text": "Preferias andar de mota ou de cavalo?"
+  },
+  {
+   "id": "pre-026",
+   "text": "Preferias um pequeno-almoço na cama ou um jantar à luz das velas?"
+  },
+  {
+   "id": "pre-027",
+   "text": "Preferias ter um dia de 30 horas ou uma semana de 4 dias de trabalho?"
+  },
+  {
+   "id": "pre-028",
+   "text": "Preferias ser muito bom a desenhar ou muito bom a escrever?"
+  },
+  {
+   "id": "pre-029",
+   "text": "Preferias uma viagem a dois de carro ou de comboio?"
+  },
+  {
+   "id": "pre-030",
+   "text": "Preferias ter cabelo azul durante um mês ou sobrancelhas de outra cor?"
+  },
+  {
+   "id": "pre-031",
+   "text": "Preferias comer só pizza ou só sopa durante uma semana?"
+  },
+  {
+   "id": "pre-032",
+   "text": "Preferias ter uma impressora de comida ou de roupa?"
+  },
+  {
+   "id": "pre-033",
+   "text": "Preferias viajar sem mala ou sem mapa?"
+  },
+  {
+   "id": "pre-034",
+   "text": "Preferias dar uma volta ao mundo de barco ou de avião?"
+  },
+  {
+   "id": "pre-035",
+   "text": "Preferias que eu te escrevesse um poema ou te cantasse uma música?"
+  },
+  {
+   "id": "pre-036",
+   "text": "Preferias rir até chorar ou chorar de emoção?"
+  },
+  {
+   "id": "pre-037",
+   "text": "Preferias ter um jardim cheio de flores ou uma horta cheia de legumes?"
+  },
+  {
+   "id": "pre-038",
+   "text": "Preferias viver na época dos castelos ou na época dos foguetões?"
+  },
+  {
+   "id": "pre-039",
+   "text": "Preferias ser campeão de xadrez ou de karaoke?"
+  },
+  {
+   "id": "pre-040",
+   "text": "Preferias que o teu riso fosse uma trombeta ou um assobio?"
+  },
+  {
+   "id": "pre-041",
+   "text": "Preferias um dia de neve ou uma noite de verão?"
+  },
+  {
+   "id": "pre-042",
+   "text": "Preferias ver baleias ou ver golfinhos em liberdade?"
+  },
+  {
+   "id": "pre-043",
+   "text": "Preferias ter sempre a última palavra ou nunca ter de decidir nada?"
+  },
+  {
+   "id": "pre-044",
+   "text": "Preferias uma casa com piscina ou com lareira?"
+  },
+  {
+   "id": "pre-045",
+   "text": "Preferias ter o poder de voar devagar ou correr muito depressa?"
+  },
+  {
+   "id": "pre-046",
+   "text": "Preferias conhecer a tua estrela de cinema preferida ou o teu escritor preferido?"
+  },
+  {
+   "id": "pre-047",
+   "text": "Preferias trabalhar de casa para sempre ou num escritório com vista para o mar?"
+  },
+  {
+   "id": "pre-048",
+   "text": "Preferias comer gelado no inverno ou sopa quente no verão?"
+  },
+  {
+   "id": "pre-049",
+   "text": "Preferias ter memória fotográfica ou ouvido absoluto?"
+  },
+  {
+   "id": "pre-050",
+   "text": "Preferias atravessar um deserto ou uma floresta tropical?"
+  },
+  {
+   "id": "pre-051",
+   "text": "Preferias ter sempre a casa arrumada ou ter sempre o frigorífico cheio?"
+  },
+  {
+   "id": "pre-052",
+   "text": "Preferias viajar comigo para a neve ou para o tropical?"
+  },
+  {
+   "id": "pre-053",
+   "text": "Preferias uma noite de jogos de tabuleiro ou uma noite de karaoke?"
+  },
+  {
+   "id": "pre-054",
+   "text": "Preferias saber o fim de todos os filmes ou nunca adivinhar nada?"
+  },
+  {
+   "id": "pre-055",
+   "text": "Preferias vestir só amarelo ou só às riscas durante um mês?"
+  },
+  {
+   "id": "pre-056",
+   "text": "Preferias ter um gato que fala ou um cão que canta?"
+  },
+  {
+   "id": "pre-057",
+   "text": "Preferias saltar de paraquedas ou mergulhar com tubarões?"
+  },
+  {
+   "id": "pre-058",
+   "text": "Preferias morar num moinho ou numa casa de pedra na serra?"
+  },
+  {
+   "id": "pre-059",
+   "text": "Preferias feriados mais frequentes ou fins de semana mais longos?"
+  },
+  {
+   "id": "pre-060",
+   "text": "Preferias um presente caro ou um presente feito à mão?"
+  },
+  {
+   "id": "pre-061",
+   "text": "Preferias ser o primeiro a pisar Marte ou o primeiro a descobrir uma cidade submersa?"
+  },
+  {
+   "id": "pre-062",
+   "text": "Preferias ouvir só uma música para sempre ou nunca mais ouvir a tua preferida?"
+  },
+  {
+   "id": "pre-063",
+   "text": "Preferias um encontro num museu ou num parque de diversões?"
+  },
+  {
+   "id": "pre-064",
+   "text": "Preferias que as fontes deitassem limonada ou chocolate quente?"
+  },
+  {
+   "id": "pre-065",
+   "text": "Preferias ter mãos muito quentes ou pés sempre frios?"
+  },
+  {
+   "id": "pre-066",
+   "text": "Preferias que fôssemos vizinhos de uma celebridade ou de uma família de patos?"
+  },
+  {
+   "id": "pre-067",
+   "text": "Preferias perder o sentido de humor ou o sentido de orientação?"
+  },
+  {
+   "id": "pre-068",
+   "text": "Preferias viajar sem planos durante um mês ou ter tudo programado durante um ano?"
+  },
+  {
+   "id": "pre-069",
+   "text": "Preferias ter um mapa do tesouro ou uma chave misteriosa?"
+  },
+  {
+   "id": "pre-070",
+   "text": "Preferias passar um dia como criança ou como avô ou avó?"
+  },
+  {
+   "id": "pre-071",
+   "text": "Preferias saber cozinhar a comida da avó ou a comida de um grande chef?"
+  },
+  {
+   "id": "pre-072",
+   "text": "Preferias ter um carro que voa ou uma casa que se move?"
+  },
+  {
+   "id": "pre-073",
+   "text": "Preferias dançar uma valsa ou um tango comigo?"
+  },
+  {
+   "id": "pre-074",
+   "text": "Preferias tomar banho num lago gelado ou numa fonte termal muito quente?"
+  },
+  {
+   "id": "pre-075",
+   "text": "Preferias ter um diário que escreve sozinho ou uma câmara que fotografa sonhos?"
+  },
+  {
+   "id": "pre-076",
+   "text": "Preferias ganhar sempre ao jogo do galo ou ao pedra-papel-tesoura?"
+  },
+  {
+   "id": "pre-077",
+   "text": "Preferias uma vida tranquila no campo ou agitada na cidade?"
+  },
+  {
+   "id": "pre-078",
+   "text": "Preferias ter de falar sempre a cantar ou a rimar?"
+  },
+  {
+   "id": "pre-079",
+   "text": "Preferias ser o mágico de um circo ou o domador de pulgas?"
+  },
+  {
+   "id": "pre-080",
+   "text": "Preferias conhecer todos os países ou todos os oceanos?"
+  },
+  {
+   "id": "pre-081",
+   "text": "Preferias perder as chaves todos os dias ou os óculos de sol todas as semanas?"
+  },
+  {
+   "id": "pre-082",
+   "text": "Preferias voltar ao primeiro encontro ou saltar para daqui a dez anos?"
+  },
+  {
+   "id": "pre-083",
+   "text": "Preferias uma noite num castelo assombrado ou num hotel de gelo?"
+  },
+  {
+   "id": "pre-084",
+   "text": "Preferias ser o melhor contador de histórias ou o melhor ouvinte?"
+  },
+  {
+   "id": "pre-085",
+   "text": "Preferias abdicar do pão ou do arroz?"
+  },
+  {
+   "id": "pre-086",
+   "text": "Preferias ter uma escada rolante em casa ou um escorrega?"
+  },
+  {
+   "id": "pre-087",
+   "text": "Preferias ser acordado(a) por um beijo ou pelo cheiro de panquecas?"
+  },
+  {
+   "id": "pre-088",
+   "text": "Preferias aprender a pilotar um avião ou um veleiro?"
+  },
+  {
+   "id": "pre-089",
+   "text": "Preferias ter um narrador como nos documentários ou um público a aplaudir?"
+  },
+  {
+   "id": "pre-090",
+   "text": "Preferias ter uma ilha só tua ou uma montanha só tua?"
+  },
+  {
+   "id": "pre-091",
+   "text": "Preferias atravessar o mundo de bicicleta ou a pé?"
+  },
+  {
+   "id": "pre-092",
+   "text": "Preferias jantar com o teu eu do passado ou com o teu eu do futuro?"
+  },
+  {
+   "id": "pre-093",
+   "text": "Preferias receber flores todas as semanas ou uma grande surpresa por ano?"
+  },
+  {
+   "id": "pre-094",
+   "text": "Preferias viver um ano sem redes sociais ou sem televisão?"
+  },
+  {
+   "id": "pre-095",
+   "text": "Preferias ser um gigante simpático ou um duende travesso?"
+  },
+  {
+   "id": "pre-096",
+   "text": "Preferias encontrar um baú de cartas antigas ou um álbum de fotografias perdido?"
+  },
+  {
+   "id": "pre-097",
+   "text": "Preferias uma caminhada ao nascer do sol ou um passeio à luz da lua?"
+  },
+  {
+   "id": "pre-098",
+   "text": "Preferias falar baixinho sempre ou gritar sempre que estás contente?"
+  },
+  {
+   "id": "pre-099",
+   "text": "Preferias ter uma máquina do tempo de cinco minutos ou um botão de pausa?"
+  },
+  {
+   "id": "pre-100",
+   "text": "Preferias passar o fim de semana a explorar uma cidade nova ou a dormir até tarde?"
+  }
+ ]
+}

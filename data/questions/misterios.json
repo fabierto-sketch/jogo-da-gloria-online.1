@@ -1,0 +1,408 @@
+{
+ "id": "misterios",
+ "name": "Mistérios e curiosidades",
+ "icon": "🔮",
+ "desc": "Enigmas, coincidências e o inexplicável.",
+ "questions": [
+  {
+   "id": "mis-001",
+   "text": "Achas que há vida inteligente noutros planetas?"
+  },
+  {
+   "id": "mis-002",
+   "text": "Que fenómeno estranho já presenciaste e nunca soubeste explicar?"
+  },
+  {
+   "id": "mis-003",
+   "text": "Acreditas em coincidências ou achas que tudo tem um motivo?"
+  },
+  {
+   "id": "mis-004",
+   "text": "Que enigma do passado gostavas que um arqueólogo desvendasse amanhã?"
+  },
+  {
+   "id": "mis-005",
+   "text": "Que palpite estranho já te salvou de um sarilho?"
+  },
+  {
+   "id": "mis-006",
+   "text": "Que lenda da tua terra te assustava em criança?"
+  },
+  {
+   "id": "mis-007",
+   "text": "Achas que os animais pressentem coisas que nós não sentimos?"
+  },
+  {
+   "id": "mis-008",
+   "text": "Que sonho estranho te ficou na memória durante anos?"
+  },
+  {
+   "id": "mis-009",
+   "text": "Que lugar te parece ter uma energia diferente?"
+  },
+  {
+   "id": "mis-010",
+   "text": "Acreditas em amor à primeira vista?"
+  },
+  {
+   "id": "mis-011",
+   "text": "Que pergunta sobre o universo te faz sentir pequeno(a)?"
+  },
+  {
+   "id": "mis-012",
+   "text": "Que objeto perdido gostavas de saber onde foi parar?"
+  },
+  {
+   "id": "mis-013",
+   "text": "Que história de fantasmas conheces que tem graça?"
+  },
+  {
+   "id": "mis-014",
+   "text": "Achas que existe sorte ou fazemos a nossa sorte?"
+  },
+  {
+   "id": "mis-015",
+   "text": "Que coincidência engraçada já te aconteceu?"
+  },
+  {
+   "id": "mis-016",
+   "text": "Que mistério da tua família nunca foi esclarecido?"
+  },
+  {
+   "id": "mis-017",
+   "text": "Que símbolo de sonho já tentaste interpretar?"
+  },
+  {
+   "id": "mis-018",
+   "text": "Que civilização antiga te parece mais enigmática?"
+  },
+  {
+   "id": "mis-019",
+   "text": "Que pergunta gostavas de fazer a um vidente, só por curiosidade?"
+  },
+  {
+   "id": "mis-020",
+   "text": "Já tiveste a sensação de conhecer um lugar onde nunca estiveste?"
+  },
+  {
+   "id": "mis-021",
+   "text": "Que fenómeno natural achas mais misterioso?"
+  },
+  {
+   "id": "mis-022",
+   "text": "Que paradoxo temporal te dá voltas à cabeça?"
+  },
+  {
+   "id": "mis-023",
+   "text": "Que segredo do oceano gostavas de desvendar?"
+  },
+  {
+   "id": "mis-024",
+   "text": "Que monumento antigo esconde, para ti, o maior enigma?"
+  },
+  {
+   "id": "mis-025",
+   "text": "Acreditas que algumas pessoas estão destinadas a encontrar-se?"
+  },
+  {
+   "id": "mis-026",
+   "text": "Que reviravolta final de um policial adivinhaste antes do tempo?"
+  },
+  {
+   "id": "mis-027",
+   "text": "Que sítio abandonado gostavas de explorar com uma lanterna?"
+  },
+  {
+   "id": "mis-028",
+   "text": "Que mistério do corpo humano te fascina?"
+  },
+  {
+   "id": "mis-029",
+   "text": "Achas que temos um sexto sentido?"
+  },
+  {
+   "id": "mis-030",
+   "text": "Que relíquia de antiquário te fez imaginar uma história?"
+  },
+  {
+   "id": "mis-031",
+   "text": "Que «porquê» de criança ainda não conseguiste responder?"
+  },
+  {
+   "id": "mis-032",
+   "text": "Que crime famoso dos livros gostavas de investigar como detetive?"
+  },
+  {
+   "id": "mis-033",
+   "text": "Que estrela ou planeta achas que esconde segredos?"
+  },
+  {
+   "id": "mis-034",
+   "text": "Achas que a intuição é mais certa do que a lógica?"
+  },
+  {
+   "id": "mis-035",
+   "text": "Que acaso feliz, se não tivesse acontecido, nos teria afastado?"
+  },
+  {
+   "id": "mis-036",
+   "text": "Que mistério da internet te deixou intrigado(a)?"
+  },
+  {
+   "id": "mis-037",
+   "text": "Que tesouro perdido gostavas de encontrar?"
+  },
+  {
+   "id": "mis-038",
+   "text": "Achas que as casas guardam memórias de quem lá viveu?"
+  },
+  {
+   "id": "mis-039",
+   "text": "Que mistério das profundezas do mar gostavas de ver com os teus olhos?"
+  },
+  {
+   "id": "mis-040",
+   "text": "Que ruído estranho de noite já te deixou acordado(a)?"
+  },
+  {
+   "id": "mis-041",
+   "text": "Achas que o universo tem fim?"
+  },
+  {
+   "id": "mis-042",
+   "text": "Que mistério da mente humana gostavas de compreender?"
+  },
+  {
+   "id": "mis-043",
+   "text": "Que símbolo antigo te parece cheio de significado?"
+  },
+  {
+   "id": "mis-044",
+   "text": "Achas que existem cidades perdidas por descobrir?"
+  },
+  {
+   "id": "mis-045",
+   "text": "Que enigma ou adivinha difícil sabes? Desafia-me!"
+  },
+  {
+   "id": "mis-046",
+   "text": "Que mito sobre animais achas mais curioso?"
+  },
+  {
+   "id": "mis-047",
+   "text": "Achas que a sorte se pode atrair com rituais?"
+  },
+  {
+   "id": "mis-048",
+   "text": "Que fenómeno do céu já viste e te pareceu mágico?"
+  },
+  {
+   "id": "mis-049",
+   "text": "Que história de arrepiar se conta no teu bairro ou aldeia?"
+  },
+  {
+   "id": "mis-050",
+   "text": "Achas que o destino escreve as histórias de amor?"
+  },
+  {
+   "id": "mis-051",
+   "text": "Que porta fechada gostavas de abrir só para ver o que está do outro lado?"
+  },
+  {
+   "id": "mis-052",
+   "text": "Que descoberta sobre o cérebro ou o cosmos esperas ver em breve?"
+  },
+  {
+   "id": "mis-053",
+   "text": "Achas que as pessoas podem sentir quando alguém pensa nelas?"
+  },
+  {
+   "id": "mis-054",
+   "text": "Que livro antigo ou manuscrito misterioso gostavas de decifrar?"
+  },
+  {
+   "id": "mis-055",
+   "text": "Que coincidência de datas ou números já te intrigou?"
+  },
+  {
+   "id": "mis-056",
+   "text": "Que mistério de uma viagem tua ficou por explicar?"
+  },
+  {
+   "id": "mis-057",
+   "text": "Achas que os gatos veem coisas que nós não vemos?"
+  },
+  {
+   "id": "mis-058",
+   "text": "Que lenda do mundo gostavas que fosse verdade?"
+  },
+  {
+   "id": "mis-059",
+   "text": "Que segredo achas que as pirâmides ainda guardam?"
+  },
+  {
+   "id": "mis-060",
+   "text": "Que mensagem gostavas de deixar numa cápsula do tempo?"
+  },
+  {
+   "id": "mis-061",
+   "text": "Que prato terráqueo darias a provar a um visitante de outra galáxia?"
+  },
+  {
+   "id": "mis-062",
+   "text": "O que farias se encontrasses um sósia teu num aeroporto?"
+  },
+  {
+   "id": "mis-063",
+   "text": "Que fenómeno de luz ou som estranho já ouviste falar?"
+  },
+  {
+   "id": "mis-064",
+   "text": "Que objeto teu achas que tem uma energia especial?"
+  },
+  {
+   "id": "mis-065",
+   "text": "Achas que é possível prever o futuro de alguma forma?"
+  },
+  {
+   "id": "mis-066",
+   "text": "Que desaparecimento misterioso famoso conheces?"
+  },
+  {
+   "id": "mis-067",
+   "text": "Que mistério da natureza dos animais te deixa espantado(a)?"
+  },
+  {
+   "id": "mis-068",
+   "text": "Achas que um lugar pode estar assombrado de forma simpática?"
+  },
+  {
+   "id": "mis-069",
+   "text": "Que segredo escondido gostavas de encontrar num livro velho?"
+  },
+  {
+   "id": "mis-070",
+   "text": "Que porta secreta gostavas de descobrir na nossa casa imaginária?"
+  },
+  {
+   "id": "mis-071",
+   "text": "Achas que as estrelas influenciam a personalidade?"
+  },
+  {
+   "id": "mis-072",
+   "text": "Que mistério de um filme ainda discutes com alguém?"
+  },
+  {
+   "id": "mis-073",
+   "text": "Que código secreto inventarias só para nós?"
+  },
+  {
+   "id": "mis-074",
+   "text": "Achas que há segredos no fundo dos lagos?"
+  },
+  {
+   "id": "mis-075",
+   "text": "Que mistério de família gostavas de investigar com a avó ou o avô?"
+  },
+  {
+   "id": "mis-076",
+   "text": "Que fenómeno meteorológico estranho conheces?"
+  },
+  {
+   "id": "mis-077",
+   "text": "Que pergunta sobre o tempo e o infinito te deixa a pensar antes de dormir?"
+  },
+  {
+   "id": "mis-078",
+   "text": "Achas que a música tem poderes que não compreendemos?"
+  },
+  {
+   "id": "mis-079",
+   "text": "Que mistério sobre a lua achas mais interessante?"
+  },
+  {
+   "id": "mis-080",
+   "text": "Que objeto achado na rua te deixou curioso(a)?"
+  },
+  {
+   "id": "mis-081",
+   "text": "Que sinal do universo já sentiste que te deram?"
+  },
+  {
+   "id": "mis-082",
+   "text": "Que número te persegue no relógio, nas matrículas ou nos bilhetes?"
+  },
+  {
+   "id": "mis-083",
+   "text": "Que mistério sobre plantas te surpreende?"
+  },
+  {
+   "id": "mis-084",
+   "text": "Que segredo antigo achas que as cidades medievais escondem?"
+  },
+  {
+   "id": "mis-085",
+   "text": "Que pergunta gostavas de ver respondida antes de seres velhinho(a)?"
+  },
+  {
+   "id": "mis-086",
+   "text": "Achas que os nossos caminhos se cruzaram antes de nos conhecermos?"
+  },
+  {
+   "id": "mis-087",
+   "text": "Que jogo de mistério ou caça ao tesouro gostavas de fazer comigo?"
+  },
+  {
+   "id": "mis-088",
+   "text": "Que pessoa enigmática da história gostavas de conhecer?"
+  },
+  {
+   "id": "mis-089",
+   "text": "Que mistério culinário, como receitas secretas, gostavas de descobrir?"
+  },
+  {
+   "id": "mis-090",
+   "text": "Achas que os sonhos conseguem prever coisas?"
+  },
+  {
+   "id": "mis-091",
+   "text": "Que mistério do nosso corpo durante o sono te intriga?"
+  },
+  {
+   "id": "mis-092",
+   "text": "Que farol, castelo ou ruína achas que tem histórias escondidas?"
+  },
+  {
+   "id": "mis-093",
+   "text": "Achas que há mensagens escondidas em obras de arte famosas?"
+  },
+  {
+   "id": "mis-094",
+   "text": "Que acontecimento inexplicável ouviste de alguém em quem confias?"
+  },
+  {
+   "id": "mis-095",
+   "text": "Que mistério do espaço profundo gostavas de ver fotografado?"
+  },
+  {
+   "id": "mis-096",
+   "text": "Que carta anónima gostavas de receber e de quem desconfiarias?"
+  },
+  {
+   "id": "mis-097",
+   "text": "Achas que as pessoas têm auras ou energias diferentes?"
+  },
+  {
+   "id": "mis-098",
+   "text": "Que pergunta misteriosa me farias se quisesses testar-me?"
+  },
+  {
+   "id": "mis-099",
+   "text": "Que segredo gostavas que o universo te revelasse esta noite?"
+  },
+  {
+   "id": "mis-100",
+   "text": "Achas que o amor pode ser explicado pela ciência?"
+  }
+ ]
+}

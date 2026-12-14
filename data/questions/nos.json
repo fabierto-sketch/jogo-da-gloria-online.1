@@ -1,0 +1,408 @@
+{
+ "id": "nos",
+ "name": "Nós os dois",
+ "icon": "💑",
+ "desc": "Quem de nós…? Perguntas sobre o casal.",
+ "questions": [
+  {
+   "id": "nos-001",
+   "text": "Qual de nós os dois é mais teimoso e em quê?"
+  },
+  {
+   "id": "nos-002",
+   "text": "Quem de nós se lembra melhor das datas importantes?"
+  },
+  {
+   "id": "nos-003",
+   "text": "Que tarefa fazemos melhor em equipa?"
+  },
+  {
+   "id": "nos-004",
+   "text": "Quem ganharia num concurso de quem adormece primeiro?"
+  },
+  {
+   "id": "nos-005",
+   "text": "Que palavra só nós usamos com um significado especial?"
+  },
+  {
+   "id": "nos-006",
+   "text": "Qual de nós é o melhor a fazer as malas?"
+  },
+  {
+   "id": "nos-007",
+   "text": "Quem de nós manda mais mensagens por dia?"
+  },
+  {
+   "id": "nos-008",
+   "text": "Que coisa fazemos de forma tão parecida que até assusta?"
+  },
+  {
+   "id": "nos-009",
+   "text": "Em que assunto nunca vamos concordar e ainda bem?"
+  },
+  {
+   "id": "nos-010",
+   "text": "Qual de nós escolhe melhor um filme?"
+  },
+  {
+   "id": "nos-011",
+   "text": "Quem pede desculpa primeiro depois de uma discussão?"
+  },
+  {
+   "id": "nos-012",
+   "text": "Que mania tua já contagiou o meu dia a dia?"
+  },
+  {
+   "id": "nos-013",
+   "text": "Qual de nós seria melhor a orientar-se sem GPS?"
+  },
+  {
+   "id": "nos-014",
+   "text": "Que hábito nosso parece estranho aos outros?"
+  },
+  {
+   "id": "nos-015",
+   "text": "Quem de nós ri mais alto?"
+  },
+  {
+   "id": "nos-016",
+   "text": "Que conversa nossa nunca chega a uma conclusão?"
+  },
+  {
+   "id": "nos-017",
+   "text": "Qual de nós cozinha com mais criatividade?"
+  },
+  {
+   "id": "nos-018",
+   "text": "Que coisa fazemos sempre ao telefone antes de desligar?"
+  },
+  {
+   "id": "nos-019",
+   "text": "Qual de nós é mais romântico(a), e porquê?"
+  },
+  {
+   "id": "nos-020",
+   "text": "Que momento nosso definirias como «tão nós»?"
+  },
+  {
+   "id": "nos-021",
+   "text": "Quem de nós se perde mais em conversas com desconhecidos?"
+  },
+  {
+   "id": "nos-022",
+   "text": "Que sítio já é oficialmente o nosso sítio?"
+  },
+  {
+   "id": "nos-023",
+   "text": "Quem tem melhor gosto para música?"
+  },
+  {
+   "id": "nos-024",
+   "text": "Qual de nós gasta mais tempo a escolher roupa?"
+  },
+  {
+   "id": "nos-025",
+   "text": "Que piada interna nossa nunca perde a graça?"
+  },
+  {
+   "id": "nos-026",
+   "text": "Quem de nós é mais corajoso perante insetos?"
+  },
+  {
+   "id": "nos-027",
+   "text": "Que pequena regra temos sem nunca a termos combinado?"
+  },
+  {
+   "id": "nos-028",
+   "text": "Qual de nós sobreviveria melhor numa ilha deserta?"
+  },
+  {
+   "id": "nos-029",
+   "text": "Quem de nós faz mais batota inocente num jogo?"
+  },
+  {
+   "id": "nos-030",
+   "text": "Que coisa nossa gostavas que os outros casais copiassem?"
+  },
+  {
+   "id": "nos-031",
+   "text": "Que qualidade da nossa dupla impressionaria um treinador?"
+  },
+  {
+   "id": "nos-032",
+   "text": "Que obstáculo nos deixou mais unidos?"
+  },
+  {
+   "id": "nos-033",
+   "text": "Que coisa ainda não fizemos juntos e devíamos fazer?"
+  },
+  {
+   "id": "nos-034",
+   "text": "Quem de nós é mais organizado?"
+  },
+  {
+   "id": "nos-035",
+   "text": "Que música nossa ouvimos mais vezes?"
+  },
+  {
+   "id": "nos-036",
+   "text": "Qual de nós dá melhores conselhos?"
+  },
+  {
+   "id": "nos-037",
+   "text": "Que palavra descreve a nossa primeira semana?"
+  },
+  {
+   "id": "nos-038",
+   "text": "Quem de nós se emociona mais com filmes?"
+  },
+  {
+   "id": "nos-039",
+   "text": "Que tradição nossa nasceu sem querer?"
+  },
+  {
+   "id": "nos-040",
+   "text": "Qual de nós seria melhor a contar a nossa história?"
+  },
+  {
+   "id": "nos-041",
+   "text": "Que coisa minha te faz sempre lembrar de nós?"
+  },
+  {
+   "id": "nos-042",
+   "text": "Quem de nós aguenta melhor o frio?"
+  },
+  {
+   "id": "nos-043",
+   "text": "Qual de nós é mais madrugador(a)?"
+  },
+  {
+   "id": "nos-044",
+   "text": "Que objeto representa o nosso namoro?"
+  },
+  {
+   "id": "nos-045",
+   "text": "Qual foi o dia em que nos sentimos mais equipa?"
+  },
+  {
+   "id": "nos-046",
+   "text": "Quem de nós faz listas e quem as perde?"
+  },
+  {
+   "id": "nos-047",
+   "text": "Que coisa fazemos que nos faz perder a noção da hora?"
+  },
+  {
+   "id": "nos-048",
+   "text": "Qual de nós é mais guloso(a)?"
+  },
+  {
+   "id": "nos-049",
+   "text": "Que prova de amor nossa ninguém viu?"
+  },
+  {
+   "id": "nos-050",
+   "text": "Quem de nós é mais distraído(a)?"
+  },
+  {
+   "id": "nos-051",
+   "text": "Que coisa nossa te dá orgulho?"
+  },
+  {
+   "id": "nos-052",
+   "text": "Qual de nós escreve mensagens mais longas?"
+  },
+  {
+   "id": "nos-053",
+   "text": "Que emoji nos representa melhor?"
+  },
+  {
+   "id": "nos-054",
+   "text": "Quem de nós precisa de lanchar para não ficar insuportável?"
+  },
+  {
+   "id": "nos-055",
+   "text": "Que conquista desta semana merece uma dança de celebração?"
+  },
+  {
+   "id": "nos-056",
+   "text": "Qual de nós seria o primeiro a desistir numa caminhada longa?"
+  },
+  {
+   "id": "nos-057",
+   "text": "Que lado meu só aparece contigo?"
+  },
+  {
+   "id": "nos-058",
+   "text": "Que hábito teu me tornou mais calmo ou mais divertido?"
+  },
+  {
+   "id": "nos-059",
+   "text": "Quem tem mais paciência para esperar?"
+  },
+  {
+   "id": "nos-060",
+   "text": "Que coisa nossa gostavas de nunca perder?"
+  },
+  {
+   "id": "nos-061",
+   "text": "Qual de nós dança com menos vergonha?"
+  },
+  {
+   "id": "nos-062",
+   "text": "Que tipo de casal somos numa festa?"
+  },
+  {
+   "id": "nos-063",
+   "text": "Quem de nós é mais nostálgico(a)?"
+  },
+  {
+   "id": "nos-064",
+   "text": "Que momento nosso transformarias numa pintura?"
+  },
+  {
+   "id": "nos-065",
+   "text": "Qual de nós guarda mais recordações em papel?"
+  },
+  {
+   "id": "nos-066",
+   "text": "Quem é mais rápido a perdoar?"
+  },
+  {
+   "id": "nos-067",
+   "text": "Que coisa fazemos juntos que nos acalma?"
+  },
+  {
+   "id": "nos-068",
+   "text": "Qual de nós seria melhor detetive?"
+  },
+  {
+   "id": "nos-069",
+   "text": "Que diferença entre nós te diverte mais?"
+  },
+  {
+   "id": "nos-070",
+   "text": "Que mensagem nossa merecia ser emoldurada?"
+  },
+  {
+   "id": "nos-071",
+   "text": "Quem de nós canta mais vezes em voz alta?"
+  },
+  {
+   "id": "nos-072",
+   "text": "Que coisa nossa te faz sentir sortudo(a)?"
+  },
+  {
+   "id": "nos-073",
+   "text": "Qual de nós escolheria melhor o destino de férias?"
+  },
+  {
+   "id": "nos-074",
+   "text": "Que aventura vivemos que parecia impossível?"
+  },
+  {
+   "id": "nos-075",
+   "text": "Qual de nós tem mais jeito para as plantas?"
+  },
+  {
+   "id": "nos-076",
+   "text": "Que comida já é a comida oficial do casal?"
+  },
+  {
+   "id": "nos-077",
+   "text": "Quem de nós faz mais perguntas?"
+  },
+  {
+   "id": "nos-078",
+   "text": "Que ensinamento meu já usas sem dares conta?"
+  },
+  {
+   "id": "nos-079",
+   "text": "Qual de nós se ri das próprias piadas antes de as acabar?"
+  },
+  {
+   "id": "nos-080",
+   "text": "Em que tema de concurso seríamos imbatíveis?"
+  },
+  {
+   "id": "nos-081",
+   "text": "Quem de nós tem a pior caligrafia?"
+  },
+  {
+   "id": "nos-082",
+   "text": "Que gesto nosso de despedida é único?"
+  },
+  {
+   "id": "nos-083",
+   "text": "Qual de nós é mais fácil de surpreender?"
+  },
+  {
+   "id": "nos-084",
+   "text": "Que história nossa contas melhor aos outros?"
+  },
+  {
+   "id": "nos-085",
+   "text": "Quem de nós chora com mais facilidade de tanto rir?"
+  },
+  {
+   "id": "nos-086",
+   "text": "Que selfie nossa saiu tão mal que é perfeita?"
+  },
+  {
+   "id": "nos-087",
+   "text": "Qual de nós seria mais famoso nas redes sociais?"
+  },
+  {
+   "id": "nos-088",
+   "text": "Que coisa faríamos melhor se fôssemos uma dupla de apresentadores?"
+  },
+  {
+   "id": "nos-089",
+   "text": "Qual de nós é mais sensível ao barulho?"
+  },
+  {
+   "id": "nos-090",
+   "text": "Que lição tirámos do nosso primeiro desentendimento?"
+  },
+  {
+   "id": "nos-091",
+   "text": "Quem fica mais nervoso antes de um evento importante?"
+  },
+  {
+   "id": "nos-092",
+   "text": "Que tipo de rotina nossa gostavas de proteger?"
+  },
+  {
+   "id": "nos-093",
+   "text": "Qual de nós escolhe melhor presentes?"
+  },
+  {
+   "id": "nos-094",
+   "text": "Que coisa fazemos que nos faz parecer um velho casal?"
+  },
+  {
+   "id": "nos-095",
+   "text": "Quem de nós desiste mais depressa de uma discussão boba?"
+  },
+  {
+   "id": "nos-096",
+   "text": "Que coisa nossa merecia um nome oficial?"
+  },
+  {
+   "id": "nos-097",
+   "text": "Qual de nós seria melhor a ensinar o outro a conduzir?"
+  },
+  {
+   "id": "nos-098",
+   "text": "Que tipo de memória queres que fique deste ano para nós?"
+  },
+  {
+   "id": "nos-099",
+   "text": "Que coisa nos faz rir sempre que nos lembramos?"
+  },
+  {
+   "id": "nos-100",
+   "text": "O que achas que nos vai fazer continuar juntos por muito tempo?"
+  }
+ ]
+}

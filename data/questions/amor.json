@@ -1,0 +1,408 @@
+{
+ "id": "amor",
+ "name": "Amor e cumplicidade",
+ "icon": "❤️",
+ "desc": "Perguntas românticas para aproximar os dois.",
+ "questions": [
+  {
+   "id": "amo-001",
+   "text": "Em que momento do dia costumas pensar mais em mim?"
+  },
+  {
+   "id": "amo-002",
+   "text": "Que elogio meu guardaste na memória até hoje?"
+  },
+  {
+   "id": "amo-003",
+   "text": "Se o nosso namoro fosse uma paisagem, como a pintarias?"
+  },
+  {
+   "id": "amo-004",
+   "text": "Que cheiro te faz lembrar de mim de imediato?"
+  },
+  {
+   "id": "amo-005",
+   "text": "O que mudou em ti desde que me conheceste?"
+  },
+  {
+   "id": "amo-006",
+   "text": "Que gesto simples meu vale mais do que qualquer presente?"
+  },
+  {
+   "id": "amo-007",
+   "text": "Qual foi a primeira vez que sentiste borboletas na barriga por minha causa?"
+  },
+  {
+   "id": "amo-008",
+   "text": "Se escrevesses um bilhete para eu ler amanhã de manhã, o que dizia?"
+  },
+  {
+   "id": "amo-009",
+   "text": "Que frase minha te acalma quando estás nervoso(a)?"
+  },
+  {
+   "id": "amo-010",
+   "text": "Que cor associas ao que sentes por mim?"
+  },
+  {
+   "id": "amo-011",
+   "text": "Qual é o teu sítio preferido do meu rosto?"
+  },
+  {
+   "id": "amo-012",
+   "text": "Que pormenor da minha voz te encanta?"
+  },
+  {
+   "id": "amo-013",
+   "text": "Como descreverias o nosso primeiro olhar a um desconhecido?"
+  },
+  {
+   "id": "amo-014",
+   "text": "Que parte de mim só tu conheces?"
+  },
+  {
+   "id": "amo-015",
+   "text": "Se pudesses reviver um abraço nosso, qual escolhias?"
+  },
+  {
+   "id": "amo-016",
+   "text": "O que te faz sentir que estamos em sintonia?"
+  },
+  {
+   "id": "amo-017",
+   "text": "Que pequena loucura farias por mim?"
+  },
+  {
+   "id": "amo-018",
+   "text": "Qual foi o elogio que mais te custou a acreditar?"
+  },
+  {
+   "id": "amo-019",
+   "text": "Como gostas que eu te acorde?"
+  },
+  {
+   "id": "amo-020",
+   "text": "Se o nosso amor tivesse um sabor, qual seria?"
+  },
+  {
+   "id": "amo-021",
+   "text": "Que objeto teu guardas por ter ligação a mim?"
+  },
+  {
+   "id": "amo-022",
+   "text": "De que conquista nossa te gabas aos amigos?"
+  },
+  {
+   "id": "amo-023",
+   "text": "Qual é a tua forma preferida de me dar os bons-dias?"
+  },
+  {
+   "id": "amo-024",
+   "text": "Em que situação sentiste mais vontade de me proteger?"
+  },
+  {
+   "id": "amo-025",
+   "text": "Que palavra carinhosa gostavas que eu usasse mais?"
+  },
+  {
+   "id": "amo-026",
+   "text": "Se tivesses de explicar o amor a uma criança usando-nos como exemplo, o que dirias?"
+  },
+  {
+   "id": "amo-027",
+   "text": "Qual é a mensagem mais curta minha que te fez mais feliz?"
+  },
+  {
+   "id": "amo-028",
+   "text": "Que hábito meu já se tornou também teu?"
+  },
+  {
+   "id": "amo-029",
+   "text": "Qual é o teu momento favorito de silêncio comigo?"
+  },
+  {
+   "id": "amo-030",
+   "text": "O que é para ti um encontro bem-sucedido?"
+  },
+  {
+   "id": "amo-031",
+   "text": "Que parte da nossa rotina não trocavas por nada?"
+  },
+  {
+   "id": "amo-032",
+   "text": "Que canção dedicarias ao nosso primeiro mês?"
+  },
+  {
+   "id": "amo-033",
+   "text": "O que te faz sentir admirado(a) por mim?"
+  },
+  {
+   "id": "amo-034",
+   "text": "Se pudesses escrever uma regra para o nosso namoro, qual seria?"
+  },
+  {
+   "id": "amo-035",
+   "text": "Que tipo de carinho te sabe melhor quando estás cansado(a)?"
+  },
+  {
+   "id": "amo-036",
+   "text": "O que mais gostas de ouvir antes de adormecer?"
+  },
+  {
+   "id": "amo-037",
+   "text": "Que gesto meu em público te deixa derretido(a)?"
+  },
+  {
+   "id": "amo-038",
+   "text": "Qual foi a vez em que me achaste mais bonito(a)?"
+  },
+  {
+   "id": "amo-039",
+   "text": "Se o nosso namoro fosse um livro, como se chamaria o capítulo de agora?"
+  },
+  {
+   "id": "amo-040",
+   "text": "Que pequena surpresa ainda não te fiz e gostavas que fizesse?"
+  },
+  {
+   "id": "amo-041",
+   "text": "O que te dá paz quando estamos juntos?"
+  },
+  {
+   "id": "amo-042",
+   "text": "Qual é a tua lembrança mais doce de um dia de chuva connosco?"
+  },
+  {
+   "id": "amo-043",
+   "text": "Que defeito meu acabaste por achar encantador?"
+  },
+  {
+   "id": "amo-044",
+   "text": "Como sabes que estou feliz sem eu dizer nada?"
+  },
+  {
+   "id": "amo-045",
+   "text": "Que sinal meu te mostra que estou com saudades?"
+  },
+  {
+   "id": "amo-046",
+   "text": "O que é que te apaixonou no meu jeito de ser?"
+  },
+  {
+   "id": "amo-047",
+   "text": "Que parte do teu coração é só minha?"
+  },
+  {
+   "id": "amo-048",
+   "text": "Se o amor tivesse um manual, que conselho nosso lá estaria?"
+  },
+  {
+   "id": "amo-049",
+   "text": "Que tipo de mensagem te faz sorrir no meio do trabalho?"
+  },
+  {
+   "id": "amo-050",
+   "text": "Qual é o teu ritual preferido de despedida comigo?"
+  },
+  {
+   "id": "amo-051",
+   "text": "Que pedido romântico achas mais bonito?"
+  },
+  {
+   "id": "amo-052",
+   "text": "Que cuidado meu reparaste quando ninguém mais reparou?"
+  },
+  {
+   "id": "amo-053",
+   "text": "Como gostas de ser surpreendido(a) num dia normal?"
+  },
+  {
+   "id": "amo-054",
+   "text": "Qual foi a conversa que nos aproximou de vez?"
+  },
+  {
+   "id": "amo-055",
+   "text": "Que pormenor meu te transmite aconchego?"
+  },
+  {
+   "id": "amo-056",
+   "text": "Se pudesses dar um nome ao nosso amor, qual seria?"
+  },
+  {
+   "id": "amo-057",
+   "text": "Que atitude minha desta semana merece um obrigado?"
+  },
+  {
+   "id": "amo-058",
+   "text": "Que momento nosso gostavas de emoldurar?"
+  },
+  {
+   "id": "amo-059",
+   "text": "Que reconciliação nossa te deixou mais leve?"
+  },
+  {
+   "id": "amo-060",
+   "text": "Que tipo de olhar meu reconheces logo?"
+  },
+  {
+   "id": "amo-061",
+   "text": "Qual foi a primeira coisa que contaste a alguém sobre mim?"
+  },
+  {
+   "id": "amo-062",
+   "text": "Que flor achas que combina comigo?"
+  },
+  {
+   "id": "amo-063",
+   "text": "O que te faz confiar no nosso futuro?"
+  },
+  {
+   "id": "amo-064",
+   "text": "Que sensação tens quando ouves o meu nome?"
+  },
+  {
+   "id": "amo-065",
+   "text": "Qual é a tua parte preferida de um beijo de despedida?"
+  },
+  {
+   "id": "amo-066",
+   "text": "Que pequenos detalhes te fazem sentir amado(a) no dia a dia?"
+  },
+  {
+   "id": "amo-067",
+   "text": "Se pudéssemos ter uma canção só nossa escrita por alguém, que tema teria?"
+  },
+  {
+   "id": "amo-068",
+   "text": "O que é para ti um gesto de amor maduro?"
+  },
+  {
+   "id": "amo-069",
+   "text": "Em que momento percebeste que eu era especial?"
+  },
+  {
+   "id": "amo-070",
+   "text": "Que tipo de mimo gostas de receber quando estás doente?"
+  },
+  {
+   "id": "amo-071",
+   "text": "Qual é a tua maneira preferida de passarmos uma noite calma?"
+  },
+  {
+   "id": "amo-072",
+   "text": "O que te apetece dizer-me quando estou longe?"
+  },
+  {
+   "id": "amo-073",
+   "text": "Que coisa bonita aprendeste a ver graças a mim?"
+  },
+  {
+   "id": "amo-074",
+   "text": "Que parte de uma carta de amor achas mais importante?"
+  },
+  {
+   "id": "amo-075",
+   "text": "O que te encanta na forma como eu cuido dos outros?"
+  },
+  {
+   "id": "amo-076",
+   "text": "Se pudesses guardar um sorriso meu numa caixa, qual escolhias?"
+  },
+  {
+   "id": "amo-077",
+   "text": "Que mimo matinal te alegra até à noite?"
+  },
+  {
+   "id": "amo-078",
+   "text": "Qual foi a vez em que sentiste que eu te compreendi sem palavras?"
+  },
+  {
+   "id": "amo-079",
+   "text": "Que cumplicidade nossa te faz rir sozinho(a)?"
+  },
+  {
+   "id": "amo-080",
+   "text": "O que é que eu te ensinei sem dar por isso?"
+  },
+  {
+   "id": "amo-081",
+   "text": "Que lugar comum transformámos num sítio especial?"
+  },
+  {
+   "id": "amo-082",
+   "text": "Qual é a tua maneira favorita de me mostrar que estás presente?"
+  },
+  {
+   "id": "amo-083",
+   "text": "Que palavras gostavas de ouvir num dia difícil?"
+  },
+  {
+   "id": "amo-084",
+   "text": "O que te faz sentir escolhido(a) por mim?"
+  },
+  {
+   "id": "amo-085",
+   "text": "Como gostas que eu reaja quando estás triste?"
+  },
+  {
+   "id": "amo-086",
+   "text": "Qual é a melhor parte de reencontrarmo-nos depois de uns dias?"
+  },
+  {
+   "id": "amo-087",
+   "text": "Que gesto romântico de filme gostavas de viver comigo?"
+  },
+  {
+   "id": "amo-088",
+   "text": "Que tipo de abraço é o teu favorito: apertado, demorado ou de surpresa?"
+  },
+  {
+   "id": "amo-089",
+   "text": "Se o teu coração pudesse falar agora, o que me diria?"
+  },
+  {
+   "id": "amo-090",
+   "text": "Que coisa nossa nunca mudarias?"
+  },
+  {
+   "id": "amo-091",
+   "text": "Qual foi o momento em que te sentiste mais bonito(a) aos meus olhos?"
+  },
+  {
+   "id": "amo-092",
+   "text": "Que estrela, planeta ou constelação escolhias para nos representar?"
+  },
+  {
+   "id": "amo-093",
+   "text": "Que pequena promessa cumprida te tocou mais?"
+  },
+  {
+   "id": "amo-094",
+   "text": "Que sensação te dá dar-me a mão?"
+  },
+  {
+   "id": "amo-095",
+   "text": "Qual foi o carinho mais inesperado que te fiz?"
+  },
+  {
+   "id": "amo-096",
+   "text": "O que te faz querer ser melhor pessoa?"
+  },
+  {
+   "id": "amo-097",
+   "text": "Como seria uma serenata perfeita para ti?"
+  },
+  {
+   "id": "amo-098",
+   "text": "Que gesto meu te faz sentir protegido(a)?"
+  },
+  {
+   "id": "amo-099",
+   "text": "Se pudesses reviver o dia em que nos conhecemos, mudavas alguma coisa?"
+  },
+  {
+   "id": "amo-100",
+   "text": "O que significa para ti dizer «estamos juntos»?"
+  }
+ ]
+}

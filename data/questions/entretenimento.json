@@ -1,0 +1,408 @@
+{
+ "id": "entretenimento",
+ "name": "Música, filmes e televisão",
+ "icon": "🎬",
+ "desc": "Filmes, séries, músicas e livros.",
+ "questions": [
+  {
+   "id": "ent-001",
+   "text": "Que filme combina com um domingo à tarde chuvoso?"
+  },
+  {
+   "id": "ent-002",
+   "text": "Que série acabaste com pena de que chegasse ao fim?"
+  },
+  {
+   "id": "ent-003",
+   "text": "Que herói ou heroína de romance gostavas de ter como vizinho(a)?"
+  },
+  {
+   "id": "ent-004",
+   "text": "Que banda sonora de filme ouves enquanto trabalhas ou estudas?"
+  },
+  {
+   "id": "ent-005",
+   "text": "Que cantor ou cantora gostavas de ver ao vivo comigo?"
+  },
+  {
+   "id": "ent-006",
+   "text": "Que clássico antigo continua a surpreender-te?"
+  },
+  {
+   "id": "ent-007",
+   "text": "Que vilão de cinema te parece o mais convincente?"
+  },
+  {
+   "id": "ent-008",
+   "text": "Que música te põe logo a dançar?"
+  },
+  {
+   "id": "ent-009",
+   "text": "Que programa de concursos gostavas de participar?"
+  },
+  {
+   "id": "ent-010",
+   "text": "Que momento de cinema te deixou com um nó na garganta?"
+  },
+  {
+   "id": "ent-011",
+   "text": "Que adaptação de livro te desiludiu?"
+  },
+  {
+   "id": "ent-012",
+   "text": "Que série de animação ainda vês com prazer?"
+  },
+  {
+   "id": "ent-013",
+   "text": "Que ator ou atriz achas subestimado(a)?"
+  },
+  {
+   "id": "ent-014",
+   "text": "Que estilo musical dos teus pais acabaste por adotar?"
+  },
+  {
+   "id": "ent-015",
+   "text": "Que fala de filme usas no dia a dia?"
+  },
+  {
+   "id": "ent-016",
+   "text": "Qual é o teu genérico de série preferido?"
+  },
+  {
+   "id": "ent-017",
+   "text": "Que concerto histórico gostavas de ter visto?"
+  },
+  {
+   "id": "ent-018",
+   "text": "Que personagem secundária merecia a sua própria série?"
+  },
+  {
+   "id": "ent-019",
+   "text": "Que filme te obrigou a dormir com a luz acesa?"
+  },
+  {
+   "id": "ent-020",
+   "text": "Que música de outro país adoras sem perceber a letra?"
+  },
+  {
+   "id": "ent-021",
+   "text": "Qual seria a música de entrada num programa de talk-show sobre ti?"
+  },
+  {
+   "id": "ent-022",
+   "text": "Que reality show participarias, se fosse obrigatório?"
+  },
+  {
+   "id": "ent-023",
+   "text": "Que estúdio de animação faz os desenhos mais bonitos para ti?"
+  },
+  {
+   "id": "ent-024",
+   "text": "Que videojogo ou jogo de tabuleiro te marcou?"
+  },
+  {
+   "id": "ent-025",
+   "text": "Que cantor da tua infância ainda ouves às escondidas?"
+  },
+  {
+   "id": "ent-026",
+   "text": "Que comédia te faz rir sempre na mesma cena?"
+  },
+  {
+   "id": "ent-027",
+   "text": "Que realizador ou realizadora tem o teu estilo preferido?"
+  },
+  {
+   "id": "ent-028",
+   "text": "Que série veríamos juntos de uma ponta à outra num fim de semana?"
+  },
+  {
+   "id": "ent-029",
+   "text": "Que filme ganharia o prémio de pior escolha para um primeiro encontro?"
+  },
+  {
+   "id": "ent-030",
+   "text": "Que instrumento gostavas de saber tocar para me fazer uma serenata?"
+  },
+  {
+   "id": "ent-031",
+   "text": "Que música te transporta para uma fase específica da tua vida?"
+  },
+  {
+   "id": "ent-032",
+   "text": "Que filme de época gostavas de viver por um dia?"
+  },
+  {
+   "id": "ent-033",
+   "text": "Que personagem de livro achas parecida comigo?"
+  },
+  {
+   "id": "ent-034",
+   "text": "Que apresentador ou apresentadora de televisão te fazia companhia?"
+  },
+  {
+   "id": "ent-035",
+   "text": "Que palco de festival gostavas de ver da primeira fila?"
+  },
+  {
+   "id": "ent-036",
+   "text": "Que dupla famosa do cinema achas parecida connosco?"
+  },
+  {
+   "id": "ent-037",
+   "text": "Que história verdadeira merecia um filme?"
+  },
+  {
+   "id": "ent-038",
+   "text": "Que tipo de filme escolhes quando estás cansado(a)?"
+  },
+  {
+   "id": "ent-039",
+   "text": "Que final de temporada te deixou de queixo caído?"
+  },
+  {
+   "id": "ent-040",
+   "text": "Que canção achas que tem a letra mais bonita?"
+  },
+  {
+   "id": "ent-041",
+   "text": "Que musical gostavas de ver no teatro?"
+  },
+  {
+   "id": "ent-042",
+   "text": "Que filme estrangeiro te surpreendeu?"
+  },
+  {
+   "id": "ent-043",
+   "text": "Que mascote de desenho animado querias ter como animal?"
+  },
+  {
+   "id": "ent-044",
+   "text": "Que jogo de telemóvel te viciou durante semanas?"
+  },
+  {
+   "id": "ent-045",
+   "text": "Que tema de documentário escolherias para realizar?"
+  },
+  {
+   "id": "ent-046",
+   "text": "Que dueto gostavas de cantar comigo num karaoke?"
+  },
+  {
+   "id": "ent-047",
+   "text": "Que cena de beijo do cinema achas mais bonita?"
+  },
+  {
+   "id": "ent-048",
+   "text": "Que projeção numa esplanada ou drive-in gostavas de viver?"
+  },
+  {
+   "id": "ent-049",
+   "text": "Que música escolhias para o início de uma viagem de carro?"
+  },
+  {
+   "id": "ent-050",
+   "text": "Que saga ou trilogia viste de seguida?"
+  },
+  {
+   "id": "ent-051",
+   "text": "Que personagem gostavas de interpretar numa peça de teatro?"
+  },
+  {
+   "id": "ent-052",
+   "text": "Que cantor ou banda te faz lembrar do verão?"
+  },
+  {
+   "id": "ent-053",
+   "text": "Que livro leste numa só noite?"
+  },
+  {
+   "id": "ent-054",
+   "text": "Que história em quadrinhos ou banda desenhada te acompanhou?"
+  },
+  {
+   "id": "ent-055",
+   "text": "Que filme gostavas de reescrever com outro final?"
+  },
+  {
+   "id": "ent-056",
+   "text": "Que série tem o melhor episódio de sempre para ti?"
+  },
+  {
+   "id": "ent-057",
+   "text": "Que rádio ou podcast ouves com regularidade?"
+  },
+  {
+   "id": "ent-058",
+   "text": "Que filme tem a melhor fotografia ou cenários que já viste?"
+  },
+  {
+   "id": "ent-059",
+   "text": "Que canção poderia ser o hino do nosso namoro?"
+  },
+  {
+   "id": "ent-060",
+   "text": "Que personagem de comédia te representa num dia mau?"
+  },
+  {
+   "id": "ent-061",
+   "text": "Que programa de culinária na televisão te dá fome?"
+  },
+  {
+   "id": "ent-062",
+   "text": "Que espetáculo de dança, circo ou magia gostavas de ver ao vivo?"
+  },
+  {
+   "id": "ent-063",
+   "text": "Que artista morto gostavas de ter visto em palco?"
+  },
+  {
+   "id": "ent-064",
+   "text": "Que filme de super-heróis achas o melhor?"
+  },
+  {
+   "id": "ent-065",
+   "text": "Que estilo de música ouves para te acalmares?"
+  },
+  {
+   "id": "ent-066",
+   "text": "Que filme de Natal vês todos os anos?"
+  },
+  {
+   "id": "ent-067",
+   "text": "Que fenómeno da internet achaste genial?"
+  },
+  {
+   "id": "ent-068",
+   "text": "Que série cancelada mereceu melhor sorte?"
+  },
+  {
+   "id": "ent-069",
+   "text": "Que personagem de romance te partiu o coração?"
+  },
+  {
+   "id": "ent-070",
+   "text": "Que jogo de tabuleiro gostavas de jogar comigo numa noite de chuva?"
+  },
+  {
+   "id": "ent-071",
+   "text": "Que cena de filme gostavas de recriar comigo?"
+  },
+  {
+   "id": "ent-072",
+   "text": "Que nota alta de um cantor te faz fechar os olhos?"
+  },
+  {
+   "id": "ent-073",
+   "text": "Que filme romântico achas exagerado demais?"
+  },
+  {
+   "id": "ent-074",
+   "text": "Que filme de aventura te fez querer viajar?"
+  },
+  {
+   "id": "ent-075",
+   "text": "Que álbum ouves do princípio ao fim sem saltar músicas?"
+  },
+  {
+   "id": "ent-076",
+   "text": "Que série policial ou de mistério te prendeu do início ao fim?"
+  },
+  {
+   "id": "ent-077",
+   "text": "Que estreia de cinema esperas com ansiedade?"
+  },
+  {
+   "id": "ent-078",
+   "text": "Que canção ouvias muito quando nos conhecemos?"
+  },
+  {
+   "id": "ent-079",
+   "text": "Que tipo de humor te faz mais rir: absurdo, sarcástico ou inocente?"
+  },
+  {
+   "id": "ent-080",
+   "text": "Que concurso de televisão vias em família?"
+  },
+  {
+   "id": "ent-081",
+   "text": "Que cena de dança de filme gostavas de aprender?"
+  },
+  {
+   "id": "ent-082",
+   "text": "Que filme gostavas que eu visse para te conhecer melhor?"
+  },
+  {
+   "id": "ent-083",
+   "text": "Que música gostavas de ouvir num jantar a dois?"
+  },
+  {
+   "id": "ent-084",
+   "text": "Que personagem de série de adolescentes eras?"
+  },
+  {
+   "id": "ent-085",
+   "text": "Que remake achaste melhor do que o original?"
+  },
+  {
+   "id": "ent-086",
+   "text": "Que filme de ficção científica te deixou a pensar no futuro?"
+  },
+  {
+   "id": "ent-087",
+   "text": "Que cantor ou banda gostavas de conhecer pessoalmente?"
+  },
+  {
+   "id": "ent-088",
+   "text": "Que estrela de cinema poderia fazer de mim num filme?"
+  },
+  {
+   "id": "ent-089",
+   "text": "Que refrão cantas para te animares antes de um desafio?"
+  },
+  {
+   "id": "ent-090",
+   "text": "Que filme te lembra uma pessoa da família?"
+  },
+  {
+   "id": "ent-091",
+   "text": "Que série de comédia tem as personagens mais adoráveis?"
+  },
+  {
+   "id": "ent-092",
+   "text": "Que canção pedias numa rádio para me dedicar?"
+  },
+  {
+   "id": "ent-093",
+   "text": "Que história de amor de ficção achas mais realista?"
+  },
+  {
+   "id": "ent-094",
+   "text": "Que livro gostavas de ler em voz alta comigo?"
+  },
+  {
+   "id": "ent-095",
+   "text": "Que espetáculo ao vivo te arrepiou mais?"
+  },
+  {
+   "id": "ent-096",
+   "text": "Que jogo de cartas ou adivinhas te deixa competitivo(a)?"
+  },
+  {
+   "id": "ent-097",
+   "text": "Que filme gostavas de ver em maratona com pipocas?"
+  },
+  {
+   "id": "ent-098",
+   "text": "Que estilo de cinema gostavas que experimentássemos juntos?"
+  },
+  {
+   "id": "ent-099",
+   "text": "Que canção cantarias se fosses a um programa de talentos?"
+  },
+  {
+   "id": "ent-100",
+   "text": "Que ecrã escolhes para relaxar: livro, filme, série ou jogo?"
+  }
+ ]
+}

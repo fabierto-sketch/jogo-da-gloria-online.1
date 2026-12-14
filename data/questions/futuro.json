@@ -1,0 +1,408 @@
+{
+ "id": "futuro",
+ "name": "Futuro e planos",
+ "icon": "🏡",
+ "desc": "Planos, projetos e o que vem aí.",
+ "questions": [
+  {
+   "id": "fut-001",
+   "text": "Que cheiro gostavas que a nossa futura casa tivesse ao entrar?"
+  },
+  {
+   "id": "fut-002",
+   "text": "Que tradição queres que tenhamos todos os anos?"
+  },
+  {
+   "id": "fut-003",
+   "text": "Que objetivo queres cumprir até ao fim do próximo ano?"
+  },
+  {
+   "id": "fut-004",
+   "text": "Onde nos imaginas a passar um aniversário importante?"
+  },
+  {
+   "id": "fut-005",
+   "text": "Que inscrição, num curso ou num ginásio, andas a adiar?"
+  },
+  {
+   "id": "fut-006",
+   "text": "Como gostavas que fosse o nosso próximo grande passo?"
+  },
+  {
+   "id": "fut-007",
+   "text": "Que tipo de rotina gostavas de ter quando vivermos juntos?"
+  },
+  {
+   "id": "fut-008",
+   "text": "Que viagem queres que façamos primeiro quando for possível?"
+  },
+  {
+   "id": "fut-009",
+   "text": "Que mudança na tua vida estás a planear?"
+  },
+  {
+   "id": "fut-010",
+   "text": "Que coisa gostavas de comprar juntos um dia?"
+  },
+  {
+   "id": "fut-011",
+   "text": "Que tipo de bairro escolherias para vivermos?"
+  },
+  {
+   "id": "fut-012",
+   "text": "Que programa de domingo gostavas que se tornasse sagrado?"
+  },
+  {
+   "id": "fut-013",
+   "text": "Que projeto podíamos começar juntos?"
+  },
+  {
+   "id": "fut-014",
+   "text": "Que hábito queres que mantenhamos para sempre?"
+  },
+  {
+   "id": "fut-015",
+   "text": "Que conquista profissional esperas alcançar?"
+  },
+  {
+   "id": "fut-016",
+   "text": "Como imaginas as nossas férias de verão no futuro?"
+  },
+  {
+   "id": "fut-017",
+   "text": "Que tipo de animal de estimação teríamos lá em casa?"
+  },
+  {
+   "id": "fut-018",
+   "text": "Que coisa queres que ensinemos um ao outro?"
+  },
+  {
+   "id": "fut-019",
+   "text": "Que festa gostavas de organizar connosco como anfitriões?"
+  },
+  {
+   "id": "fut-020",
+   "text": "Que eletrodoméstico extravagante teríamos na nossa cozinha?"
+  },
+  {
+   "id": "fut-021",
+   "text": "Que cidade gostavas de experimentar viver um tempo?"
+  },
+  {
+   "id": "fut-022",
+   "text": "Que tipo de avós ou tios achas que seremos?"
+  },
+  {
+   "id": "fut-023",
+   "text": "Que plano de poupança gostavas de ter para um sonho comum?"
+  },
+  {
+   "id": "fut-024",
+   "text": "Que desafio gostavas de enfrentar a dois?"
+  },
+  {
+   "id": "fut-025",
+   "text": "Que tipo de jardim, varanda ou terraço queremos ter?"
+  },
+  {
+   "id": "fut-026",
+   "text": "Que coisa gostavas de mudar no mundo nos próximos anos?"
+  },
+  {
+   "id": "fut-027",
+   "text": "Que estilo de decoração imaginas para a nossa sala?"
+  },
+  {
+   "id": "fut-028",
+   "text": "Que hobby gostavas que partilhássemos no futuro?"
+  },
+  {
+   "id": "fut-029",
+   "text": "Que tipo de celebração gostavas para marcar um ano de namoro?"
+  },
+  {
+   "id": "fut-030",
+   "text": "Que hábito saudável queremos ganhar juntos?"
+  },
+  {
+   "id": "fut-031",
+   "text": "Que sítio gostavas de revisitar comigo daqui a muitos anos?"
+  },
+  {
+   "id": "fut-032",
+   "text": "Que coisa queres que nunca mude entre nós?"
+  },
+  {
+   "id": "fut-033",
+   "text": "Que livro, filme ou série queres ver comigo no próximo inverno?"
+  },
+  {
+   "id": "fut-034",
+   "text": "Que tipo de trabalho gostavas de ter aos cinquenta anos?"
+  },
+  {
+   "id": "fut-035",
+   "text": "Que lugar escolherias para festejar uma grande notícia?"
+  },
+  {
+   "id": "fut-036",
+   "text": "Que tradição da tua família queres levar para a nossa?"
+  },
+  {
+   "id": "fut-037",
+   "text": "Que tipo de vida social imaginas para nós?"
+  },
+  {
+   "id": "fut-038",
+   "text": "Que nome darias a um barco, uma casa ou um cão nosso?"
+  },
+  {
+   "id": "fut-039",
+   "text": "Que peça de mobiliário faríamos a quatro mãos?"
+  },
+  {
+   "id": "fut-040",
+   "text": "Quantos países gostavas de conhecermos juntos e quais?"
+  },
+  {
+   "id": "fut-041",
+   "text": "Como gostavas de passar a próxima passagem de ano?"
+  },
+  {
+   "id": "fut-042",
+   "text": "Que tipo de quarto de hóspedes teríamos para os amigos?"
+  },
+  {
+   "id": "fut-043",
+   "text": "Que coisa queres que celebremos todos os meses?"
+  },
+  {
+   "id": "fut-044",
+   "text": "Que tipo de carro ou transporte combinaria connosco?"
+  },
+  {
+   "id": "fut-045",
+   "text": "Que pequena aventura gostavas de marcar já para o próximo mês?"
+  },
+  {
+   "id": "fut-046",
+   "text": "Como imaginas a nossa velhice?"
+  },
+  {
+   "id": "fut-047",
+   "text": "Que tipo de vizinhos gostavas que fôssemos?"
+  },
+  {
+   "id": "fut-048",
+   "text": "Que coisa gostavas de deixar escrita para lermos daqui a dez anos?"
+  },
+  {
+   "id": "fut-049",
+   "text": "Que coisa gostavas que conseguíssemos juntos este ano?"
+  },
+  {
+   "id": "fut-050",
+   "text": "Que tipo de memórias queres colecionar comigo?"
+  },
+  {
+   "id": "fut-051",
+   "text": "Que estação do ano gostavas que fosse a nossa época de viagens?"
+  },
+  {
+   "id": "fut-052",
+   "text": "Que curso ou formação gostavas de fazer comigo?"
+  },
+  {
+   "id": "fut-053",
+   "text": "Que objeto queres que esteja sempre na nossa casa?"
+  },
+  {
+   "id": "fut-054",
+   "text": "Que tipo de jantar de família imaginas para nós?"
+  },
+  {
+   "id": "fut-055",
+   "text": "Que coisa gostavas que mudássemos na nossa rotina já?"
+  },
+  {
+   "id": "fut-056",
+   "text": "Que tipo de desporto ou atividade física faremos juntos?"
+  },
+  {
+   "id": "fut-057",
+   "text": "Que sítio escolherias para uma escapadinha anual só nossa?"
+  },
+  {
+   "id": "fut-058",
+   "text": "Que coisa te entusiasma mais no nosso futuro?"
+  },
+  {
+   "id": "fut-059",
+   "text": "Que medo sobre o futuro gostavas de partilhar comigo?"
+  },
+  {
+   "id": "fut-060",
+   "text": "Que tipo de casa de férias gostavas de ter um dia?"
+  },
+  {
+   "id": "fut-061",
+   "text": "Que coisa queres aprender a cozinhar para nós?"
+  },
+  {
+   "id": "fut-062",
+   "text": "Como gostavas que fossem as nossas manhãs no futuro?"
+  },
+  {
+   "id": "fut-063",
+   "text": "Que tipo de estante teríamos e o que estaria lá?"
+  },
+  {
+   "id": "fut-064",
+   "text": "Que plano maluco gostavas que fizéssemos um dia?"
+  },
+  {
+   "id": "fut-065",
+   "text": "Que coisa gostavas de mostrar-me no teu país, cidade ou terra?"
+  },
+  {
+   "id": "fut-066",
+   "text": "Que festa de aniversário gostavas de ter aos setenta anos?"
+  },
+  {
+   "id": "fut-067",
+   "text": "Que tipo de jogos jogaríamos numa noite de inverno em casa?"
+  },
+  {
+   "id": "fut-068",
+   "text": "Que projeto solidário gostavas de fazer a dois?"
+  },
+  {
+   "id": "fut-069",
+   "text": "Que lugar do mundo gostavas de chamar segunda casa?"
+  },
+  {
+   "id": "fut-070",
+   "text": "Que coisa queres conquistar antes de pensar no próximo grande passo?"
+  },
+  {
+   "id": "fut-071",
+   "text": "Que tipo de mensagens queres que continuemos a trocar daqui a anos?"
+  },
+  {
+   "id": "fut-072",
+   "text": "Que coisa gostavas que dissessem de nós como casal?"
+  },
+  {
+   "id": "fut-073",
+   "text": "Que coisa gostavas de ter conseguido daqui a um ano, olhando para trás?"
+  },
+  {
+   "id": "fut-074",
+   "text": "Que tipo de viagem gostavas de fazer num aniversário redondo?"
+  },
+  {
+   "id": "fut-075",
+   "text": "Que coisa queres que façamos quando nos reencontrarmos da próxima vez?"
+  },
+  {
+   "id": "fut-076",
+   "text": "Que espaço lá de casa seria só teu?"
+  },
+  {
+   "id": "fut-077",
+   "text": "Que festa gostavas de dar quando mudarmos de casa?"
+  },
+  {
+   "id": "fut-078",
+   "text": "Que tipo de lembrança queres guardar de cada ano juntos?"
+  },
+  {
+   "id": "fut-079",
+   "text": "Que costume gostavas de criar para o primeiro dia de cada ano?"
+  },
+  {
+   "id": "fut-080",
+   "text": "Que livro de receitas nosso gostavas de escrever ao longo dos anos?"
+  },
+  {
+   "id": "fut-081",
+   "text": "Que objetivo de saúde ou bem-estar queres atingir comigo?"
+  },
+  {
+   "id": "fut-082",
+   "text": "Que tipo de surpresa gostavas de planear para o meu futuro?"
+  },
+  {
+   "id": "fut-083",
+   "text": "Que lugar escolherias para plantarmos uma árvore?"
+  },
+  {
+   "id": "fut-084",
+   "text": "Que coisa gostavas de nunca deixarmos de fazer, mesmo ocupados?"
+  },
+  {
+   "id": "fut-085",
+   "text": "Que viagem de comboio ou trem planearias para nós?"
+  },
+  {
+   "id": "fut-086",
+   "text": "Que coisa gostavas que ensinássemos a alguém mais novo?"
+  },
+  {
+   "id": "fut-087",
+   "text": "Que marco nosso merece festa daqui a meia década?"
+  },
+  {
+   "id": "fut-088",
+   "text": "Como gostavas que fosse o nosso primeiro Natal ou festa de inverno juntos?"
+  },
+  {
+   "id": "fut-089",
+   "text": "Que tipo de mesa de jantar teríamos: grande para amigos ou pequena e íntima?"
+  },
+  {
+   "id": "fut-090",
+   "text": "Que plano tens para o próximo fim de semana que nos inclua?"
+  },
+  {
+   "id": "fut-091",
+   "text": "Que coisa queres arriscar nos próximos anos?"
+  },
+  {
+   "id": "fut-092",
+   "text": "Que tipo de memórias de viagem queres colecionar em mapas ou fotografias?"
+  },
+  {
+   "id": "fut-093",
+   "text": "Que hábito de casal queres que comecemos amanhã?"
+  },
+  {
+   "id": "fut-094",
+   "text": "Que tipo de vida tranquila sonhas comigo?"
+  },
+  {
+   "id": "fut-095",
+   "text": "Que coisa do presente queres guardar para sempre?"
+  },
+  {
+   "id": "fut-096",
+   "text": "Que coisa gostavas que eu prometesse para o futuro?"
+  },
+  {
+   "id": "fut-097",
+   "text": "Que plano simples nos faria felizes todas as semanas?"
+  },
+  {
+   "id": "fut-098",
+   "text": "Que tipo de aventura queremos ter aos sessenta anos?"
+  },
+  {
+   "id": "fut-099",
+   "text": "Que coisa gostavas de ver acontecer connosco ainda este ano?"
+  },
+  {
+   "id": "fut-100",
+   "text": "O que é que mais esperas dos próximos capítulos da nossa história?"
+  }
+ ]
+}

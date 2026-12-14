@@ -1,6 +1,3 @@
-# Blueprint do Render (Dashboard > New > Blueprint).
-# Cria o Web Service gratuito. A base de dados persistente é indicada em
-# DATABASE_URL (Neon gratuito recomendado — ver README.md).
 services:
   - type: web
     name: jogo-da-gloria-online
@@ -8,12 +5,8 @@ services:
     plan: free
     buildCommand: npm install
     startCommand: npm start
-    healthCheckPath: /healthz
+    healthCheckPath: /health
     envVars:
-      - key: NODE_ENV
-        value: production
-      - key: FORCE_HTTPS
-        value: "true"
       - key: ADMIN_PASSWORD
         sync: false
       - key: DATABASE_URL

@@ -1,0 +1,408 @@
+{
+ "id": "memorias",
+ "name": "Memórias e recordações",
+ "icon": "📸",
+ "desc": "Infância, histórias antigas e momentos vossos.",
+ "questions": [
+  {
+   "id": "mem-001",
+   "text": "Qual é a tua lembrança mais antiga?"
+  },
+  {
+   "id": "mem-002",
+   "text": "Que brinquedo da infância ainda recordas com carinho?"
+  },
+  {
+   "id": "mem-003",
+   "text": "Que bolo de anos ficou para a história?"
+  },
+  {
+   "id": "mem-004",
+   "text": "Que cheiro te leva de volta à casa dos teus avós?"
+  },
+  {
+   "id": "mem-005",
+   "text": "Que paisagem vista da janela de um carro ficou contigo?"
+  },
+  {
+   "id": "mem-006",
+   "text": "Que frase de um professor ainda repetes?"
+  },
+  {
+   "id": "mem-007",
+   "text": "Qual era a tua comida preferida em pequeno(a)?"
+  },
+  {
+   "id": "mem-008",
+   "text": "A que horas corrias para a televisão quando eras pequeno(a)?"
+  },
+  {
+   "id": "mem-009",
+   "text": "Que colega de carteira recordas com saudade?"
+  },
+  {
+   "id": "mem-010",
+   "text": "Que cartaz ou poster tinhas na parede do quarto?"
+  },
+  {
+   "id": "mem-011",
+   "text": "Que traquinice tua os adultos nunca descobriram?"
+  },
+  {
+   "id": "mem-012",
+   "text": "Que momento de família recordas com mais ternura?"
+  },
+  {
+   "id": "mem-013",
+   "text": "Como era o teu quarto quando eras criança?"
+  },
+  {
+   "id": "mem-014",
+   "text": "Com que mealheiro ou poupança sonhavas comprar algo grande?"
+  },
+  {
+   "id": "mem-015",
+   "text": "Que verão nunca vais esquecer?"
+  },
+  {
+   "id": "mem-016",
+   "text": "Qual é a recordação mais engraçada de uma festa de família?"
+  },
+  {
+   "id": "mem-017",
+   "text": "Que regra inventada havia nas brincadeiras do teu bairro?"
+  },
+  {
+   "id": "mem-018",
+   "text": "Qual foi o teu primeiro telemóvel ou celular e o que fazias com ele?"
+  },
+  {
+   "id": "mem-019",
+   "text": "Que viagem de escola te marcou?"
+  },
+  {
+   "id": "mem-020",
+   "text": "Que responsabilidade te fez crescer de repente?"
+  },
+  {
+   "id": "mem-021",
+   "text": "Que história os teus pais contam sempre sobre ti?"
+  },
+  {
+   "id": "mem-022",
+   "text": "Que palco, circo ou teatro te deixou de boca aberta?"
+  },
+  {
+   "id": "mem-023",
+   "text": "Que amigo imaginário ou companheiro de brincadeira tiveste?"
+  },
+  {
+   "id": "mem-024",
+   "text": "Qual foi a noite em que te riste mais na vida?"
+  },
+  {
+   "id": "mem-025",
+   "text": "Que lugar da tua infância gostavas de voltar a visitar?"
+  },
+  {
+   "id": "mem-026",
+   "text": "Que bicho de família tinha mais manias?"
+  },
+  {
+   "id": "mem-027",
+   "text": "Que fotografia tua de criança te faz sorrir?"
+  },
+  {
+   "id": "mem-028",
+   "text": "Que colega de trabalho antigo te fez rir todos os dias?"
+  },
+  {
+   "id": "mem-029",
+   "text": "Que tradição de Natal ou de festa a tua família tinha?"
+  },
+  {
+   "id": "mem-030",
+   "text": "Qual foi o dia em que tiveste mais medo?"
+  },
+  {
+   "id": "mem-031",
+   "text": "Que história de embalar pedias sempre?"
+  },
+  {
+   "id": "mem-032",
+   "text": "Que emoji usámos tanto no início que já perdeu a graça?"
+  },
+  {
+   "id": "mem-033",
+   "text": "Que dia nosso recordas com mais detalhe?"
+  },
+  {
+   "id": "mem-034",
+   "text": "Qual foi a nossa primeira fotografia juntos?"
+  },
+  {
+   "id": "mem-035",
+   "text": "Que conversa nossa ficou gravada na tua memória?"
+  },
+  {
+   "id": "mem-036",
+   "text": "Qual foi o primeiro presente que te dei?"
+  },
+  {
+   "id": "mem-037",
+   "text": "Que piada interna nossa nasceu de um momento inesperado?"
+  },
+  {
+   "id": "mem-038",
+   "text": "Qual foi o nosso primeiro desencontro engraçado?"
+  },
+  {
+   "id": "mem-039",
+   "text": "Que lugar onde estivemos juntos voltarias a visitar amanhã?"
+  },
+  {
+   "id": "mem-040",
+   "text": "Qual foi o primeiro filme que vimos juntos?"
+  },
+  {
+   "id": "mem-041",
+   "text": "Que pormenor do nosso primeiro encontro ainda recordas?"
+  },
+  {
+   "id": "mem-042",
+   "text": "Qual foi a primeira vez que dissemos boa noite por mensagem durante horas?"
+  },
+  {
+   "id": "mem-043",
+   "text": "Que dia nosso parecia normal mas acabou por ser especial?"
+  },
+  {
+   "id": "mem-044",
+   "text": "Qual foi a primeira refeição que partilhámos?"
+  },
+  {
+   "id": "mem-045",
+   "text": "Que momento nosso te fez sentir que era a sério?"
+  },
+  {
+   "id": "mem-046",
+   "text": "Que recordação de um feriado em família te enche o coração?"
+  },
+  {
+   "id": "mem-047",
+   "text": "Qual foi o teu momento mais vergonhoso na escola?"
+  },
+  {
+   "id": "mem-048",
+   "text": "Que cheiro de cozinha te lembra a infância?"
+  },
+  {
+   "id": "mem-049",
+   "text": "Qual foi a tua primeira paixão de criança?"
+  },
+  {
+   "id": "mem-050",
+   "text": "Que programa de televisão toda a família via junta?"
+  },
+  {
+   "id": "mem-051",
+   "text": "Que acampamento, colónia ou noite em casa de amigos te marcou?"
+  },
+  {
+   "id": "mem-052",
+   "text": "Que objeto antigo da tua família tem uma história bonita?"
+  },
+  {
+   "id": "mem-053",
+   "text": "Qual foi o maior susto que pregaste a alguém?"
+  },
+  {
+   "id": "mem-054",
+   "text": "Que avó, avô ou pessoa mais velha te ensinou algo especial?"
+  },
+  {
+   "id": "mem-055",
+   "text": "Que mochila ou estojo te enchia de vaidade?"
+  },
+  {
+   "id": "mem-056",
+   "text": "Que brincadeira inventavas quando estavas aborrecido(a)?"
+  },
+  {
+   "id": "mem-057",
+   "text": "Que ditado repetido em casa ainda te soa aos ouvidos?"
+  },
+  {
+   "id": "mem-058",
+   "text": "Que dia de neve, chuva forte ou calor extremo recordas?"
+  },
+  {
+   "id": "mem-059",
+   "text": "Que dança de casamento ou de festa ainda te faz rir?"
+  },
+  {
+   "id": "mem-060",
+   "text": "Que canção te lembra uma viagem de carro em família?"
+  },
+  {
+   "id": "mem-061",
+   "text": "Que receita de família viste fazer vezes sem conta?"
+  },
+  {
+   "id": "mem-062",
+   "text": "Que mania tinhas em criança que agora te faz rir?"
+  },
+  {
+   "id": "mem-063",
+   "text": "Qual foi o maior elogio que recebeste em criança?"
+  },
+  {
+   "id": "mem-064",
+   "text": "Que dia de praia ou de campo nunca esqueceste?"
+  },
+  {
+   "id": "mem-065",
+   "text": "Qual foi a tua primeira conquista desportiva?"
+  },
+  {
+   "id": "mem-066",
+   "text": "Que memória te faz sentir saudades da escola?"
+  },
+  {
+   "id": "mem-067",
+   "text": "Qual foi o momento mais emocionante que viveste ao vivo?"
+  },
+  {
+   "id": "mem-068",
+   "text": "Que bilhete de papel guardaste numa gaveta?"
+  },
+  {
+   "id": "mem-069",
+   "text": "Qual foi a primeira vez que choraste de alegria?"
+  },
+  {
+   "id": "mem-070",
+   "text": "Que pessoa desconhecida te ajudou num momento difícil?"
+  },
+  {
+   "id": "mem-071",
+   "text": "Qual foi o teu disfarce de Carnaval preferido?"
+  },
+  {
+   "id": "mem-072",
+   "text": "Que memória de um animal te aquece o coração?"
+  },
+  {
+   "id": "mem-073",
+   "text": "Qual foi a primeira vez que te sentiste orgulhoso(a) de ti?"
+  },
+  {
+   "id": "mem-074",
+   "text": "Que noite de conversa com amigos ficou na história?"
+  },
+  {
+   "id": "mem-075",
+   "text": "Qual foi o pior corte de cabelo da tua vida?"
+  },
+  {
+   "id": "mem-076",
+   "text": "Que mudança de casa ou de escola recordas bem?"
+  },
+  {
+   "id": "mem-077",
+   "text": "Qual foi a viagem que correu mal mas deu uma boa história?"
+  },
+  {
+   "id": "mem-078",
+   "text": "Que gargalhada nossa merecia ter ficado registada?"
+  },
+  {
+   "id": "mem-079",
+   "text": "Qual foi o primeiro apelido que me deste?"
+  },
+  {
+   "id": "mem-080",
+   "text": "Que pequeno acontecimento nosso parece ter sido ontem?"
+  },
+  {
+   "id": "mem-081",
+   "text": "Qual foi a vez em que nos rimos até doer a barriga?"
+  },
+  {
+   "id": "mem-082",
+   "text": "Que memória de um piquenique, lanche ou passeio guardas com carinho?"
+  },
+  {
+   "id": "mem-083",
+   "text": "Qual foi o teu primeiro sonho de profissão?"
+  },
+  {
+   "id": "mem-084",
+   "text": "Que memória de um irmão, primo ou vizinho te faz sorrir?"
+  },
+  {
+   "id": "mem-085",
+   "text": "Qual foi o dia em que aprendeste a andar de bicicleta ou a nadar?"
+  },
+  {
+   "id": "mem-086",
+   "text": "Que coleção tinhas quando eras mais novo(a)?"
+  },
+  {
+   "id": "mem-087",
+   "text": "Que perda de infância, como um brinquedo, te custou mais?"
+  },
+  {
+   "id": "mem-088",
+   "text": "Que memória de um aniversário surpresa recordas?"
+  },
+  {
+   "id": "mem-089",
+   "text": "Qual foi o primeiro sítio onde te sentiste independente?"
+  },
+  {
+   "id": "mem-090",
+   "text": "Que doce de festa nunca faltava na tua infância?"
+  },
+  {
+   "id": "mem-091",
+   "text": "Qual foi o momento mais calmo de que te lembras?"
+  },
+  {
+   "id": "mem-092",
+   "text": "Que memória de um mercado, feira ou romaria ainda tens?"
+  },
+  {
+   "id": "mem-093",
+   "text": "Qual foi a última vez que reviste fotografias antigas, e o que sentiste?"
+  },
+  {
+   "id": "mem-094",
+   "text": "Que memória tua gostavas que eu tivesse vivido contigo?"
+  },
+  {
+   "id": "mem-095",
+   "text": "Qual foi o momento em que mais te sentiste em família?"
+  },
+  {
+   "id": "mem-096",
+   "text": "Que palavra dita por alguém nunca mais esqueceste?"
+  },
+  {
+   "id": "mem-097",
+   "text": "Que memória de uma noite estrelada guardas?"
+  },
+  {
+   "id": "mem-098",
+   "text": "Qual foi o primeiro carro ou transporte de que te lembras na família?"
+  },
+  {
+   "id": "mem-099",
+   "text": "Que acontecimento da tua infância moldou quem és?"
+  },
+  {
+   "id": "mem-100",
+   "text": "Que momento das últimas semanas já é uma boa recordação?"
+  }
+ ]
+}

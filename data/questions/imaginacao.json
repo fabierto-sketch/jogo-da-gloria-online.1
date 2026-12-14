@@ -1,0 +1,408 @@
+{
+ "id": "imaginacao",
+ "name": "Imaginação e criatividade",
+ "icon": "🦄",
+ "desc": "Inventar, imaginar e criar histórias.",
+ "questions": [
+  {
+   "id": "ima-001",
+   "text": "Se pudesses criar uma nova cor, como seria e que nome lhe davas?"
+  },
+  {
+   "id": "ima-002",
+   "text": "Se fôssemos os únicos habitantes de um planeta novo, qual seria a primeira lei?"
+  },
+  {
+   "id": "ima-003",
+   "text": "Inventa uma criatura mágica que vive dentro da nossa casa. Como é?"
+  },
+  {
+   "id": "ima-004",
+   "text": "Se o teu quarto fosse a entrada para outro mundo, que mundo seria?"
+  },
+  {
+   "id": "ima-005",
+   "text": "Se pudesses dar vida a um objeto da tua secretária, qual escolhias?"
+  },
+  {
+   "id": "ima-006",
+   "text": "Inventa o nome e o enredo de um filme sobre nós os dois."
+  },
+  {
+   "id": "ima-007",
+   "text": "Se pudesses desenhar a casa mais estranha do mundo, como seria?"
+  },
+  {
+   "id": "ima-008",
+   "text": "Que desporto inventarias para jogarmos na sala?"
+  },
+  {
+   "id": "ima-009",
+   "text": "Se as estrelas fossem lâmpadas, quem as acendia e porquê?"
+  },
+  {
+   "id": "ima-010",
+   "text": "Inventa um feitiço que resolva um problema chato do dia a dia."
+  },
+  {
+   "id": "ima-011",
+   "text": "Se tivesses uma loja mágica, o que vendias?"
+  },
+  {
+   "id": "ima-012",
+   "text": "Que nome daríamos a uma ilha que descobríssemos juntos?"
+  },
+  {
+   "id": "ima-013",
+   "text": "Se Saturno tivesse um restaurante nos anéis, que prato era o mais pedido?"
+  },
+  {
+   "id": "ima-014",
+   "text": "Inventa um superpoder que só funciona quando estamos juntos."
+  },
+  {
+   "id": "ima-015",
+   "text": "Se as nuvens tivessem formas de propósito, que mensagem me deixarias?"
+  },
+  {
+   "id": "ima-016",
+   "text": "Que criatura do mar inventarias para guardar um tesouro?"
+  },
+  {
+   "id": "ima-017",
+   "text": "Se pudesses misturar dois animais, que animal novo criavas?"
+  },
+  {
+   "id": "ima-018",
+   "text": "Inventa uma festa que só existe na nossa cidade imaginária."
+  },
+  {
+   "id": "ima-019",
+   "text": "Se pudesses entrar numa pintura famosa, o que farias lá dentro?"
+  },
+  {
+   "id": "ima-020",
+   "text": "Que lenda contarias sobre o nosso primeiro encontro daqui a cem anos?"
+  },
+  {
+   "id": "ima-021",
+   "text": "Se a tua sombra ganhasse vida, o que faria enquanto dormes?"
+  },
+  {
+   "id": "ima-022",
+   "text": "Inventa uma bebida mágica e diz o que acontece a quem a prova."
+  },
+  {
+   "id": "ima-023",
+   "text": "Se tivéssemos um dragão de estimação, onde morava e o que comia?"
+  },
+  {
+   "id": "ima-024",
+   "text": "Que portal mágico gostavas de encontrar num armário?"
+  },
+  {
+   "id": "ima-025",
+   "text": "Se fosses um relógio, que horas mostravas quando estás feliz?"
+  },
+  {
+   "id": "ima-026",
+   "text": "Inventa uma palavra nova que descreva o que sentimos agora."
+  },
+  {
+   "id": "ima-027",
+   "text": "Se o vento pudesse trazer recados, que recado me mandavas?"
+  },
+  {
+   "id": "ima-028",
+   "text": "Que mundo inventarias dentro de uma bola de neve?"
+  },
+  {
+   "id": "ima-029",
+   "text": "Se tivesses de criar um país, como seria a bandeira?"
+  },
+  {
+   "id": "ima-030",
+   "text": "Inventa um jogo de tabuleiro com regras malucas."
+  },
+  {
+   "id": "ima-031",
+   "text": "Se os teus sapatos pudessem levar-te a qualquer lugar sozinhos, para onde iam?"
+  },
+  {
+   "id": "ima-032",
+   "text": "Que história de terror inventarias que acabasse a rir?"
+  },
+  {
+   "id": "ima-033",
+   "text": "Que montanha-russa impossível desenharias?"
+  },
+  {
+   "id": "ima-034",
+   "text": "Inventa um animal de estimação que só existe em sonhos."
+  },
+  {
+   "id": "ima-035",
+   "text": "Se as palavras tivessem sabor, qual seria a mais deliciosa?"
+  },
+  {
+   "id": "ima-036",
+   "text": "Que nome daríamos a uma estrela que descobríssemos?"
+  },
+  {
+   "id": "ima-037",
+   "text": "Se fosses um livro mágico, o que acontecia a quem te lesse?"
+  },
+  {
+   "id": "ima-038",
+   "text": "Inventa um ofício para quem trabalha a afinar arco-íris."
+  },
+  {
+   "id": "ima-039",
+   "text": "Se tivesses uma máquina de fazer chuva, de que cor seria a chuva?"
+  },
+  {
+   "id": "ima-040",
+   "text": "Que casa construirias se o material fosse chocolate?"
+  },
+  {
+   "id": "ima-041",
+   "text": "Se pudesses falar com o mar, o que lhe perguntavas?"
+  },
+  {
+   "id": "ima-042",
+   "text": "Inventa um conto de fadas onde a princesa salva o dragão."
+  },
+  {
+   "id": "ima-043",
+   "text": "Se os semáforos tivessem personalidade, qual seria o mais rabugento?"
+  },
+  {
+   "id": "ima-044",
+   "text": "Que festa organizarias para os teus brinquedos de infância?"
+  },
+  {
+   "id": "ima-045",
+   "text": "Se pudesses dar um passeio dentro de uma melodia, como seria?"
+  },
+  {
+   "id": "ima-046",
+   "text": "Inventa um país onde é proibido estar triste. Como se faz cumprir a lei?"
+  },
+  {
+   "id": "ima-047",
+   "text": "Se a tua cidade flutuasse no céu, o que mudava?"
+  },
+  {
+   "id": "ima-048",
+   "text": "Que poção inventarias para nunca chegares atrasado(a)?"
+  },
+  {
+   "id": "ima-049",
+   "text": "Se fosses o realizador de um desenho animado sobre nós, como seriam as personagens?"
+  },
+  {
+   "id": "ima-050",
+   "text": "Inventa uma regra para um planeta onde os dias duram uma semana."
+  },
+  {
+   "id": "ima-051",
+   "text": "Se as árvores falassem, que segredo contariam sobre a floresta?"
+  },
+  {
+   "id": "ima-052",
+   "text": "Que invenção maluca farias com uma colher, um elástico e um balão?"
+  },
+  {
+   "id": "ima-053",
+   "text": "Se tivesses um comboio ou trem mágico, quais eram as paragens?"
+  },
+  {
+   "id": "ima-054",
+   "text": "Inventa um ritual mágico para dar sorte antes de um exame ou entrevista."
+  },
+  {
+   "id": "ima-055",
+   "text": "Se pudesses guardar um som num frasco, qual escolhias?"
+  },
+  {
+   "id": "ima-056",
+   "text": "Que personagem inventada te acompanharia nas viagens?"
+  },
+  {
+   "id": "ima-057",
+   "text": "Se o teu coração fosse uma casa, como seriam as divisões?"
+  },
+  {
+   "id": "ima-058",
+   "text": "Inventa uma sobremesa impossível e descreve o sabor."
+  },
+  {
+   "id": "ima-059",
+   "text": "Se pudesses desenhar no céu com o dedo, o que desenhavas?"
+  },
+  {
+   "id": "ima-060",
+   "text": "Que reino inventarias no fundo do mar?"
+  },
+  {
+   "id": "ima-061",
+   "text": "Se tivesses um robô com sentimentos, como lhe ensinavas a amar?"
+  },
+  {
+   "id": "ima-062",
+   "text": "Inventa um cumprimento secreto para os habitantes de Marte."
+  },
+  {
+   "id": "ima-063",
+   "text": "Se fosses um ser mitológico, qual serias e que poderes terias?"
+  },
+  {
+   "id": "ima-064",
+   "text": "Que museu inventarias com as coisas mais estranhas do mundo?"
+  },
+  {
+   "id": "ima-065",
+   "text": "Se pudesses encolher e explorar o jardim como um inseto, o que fazias?"
+  },
+  {
+   "id": "ima-066",
+   "text": "Inventa um final alternativo para um conto clássico."
+  },
+  {
+   "id": "ima-067",
+   "text": "Se as tuas memórias fossem guardadas em garrafas, que rótulo tinha a mais bonita?"
+  },
+  {
+   "id": "ima-068",
+   "text": "Que mapa do tesouro desenharias para mim?"
+  },
+  {
+   "id": "ima-069",
+   "text": "Se a noite durasse três dias, o que farias?"
+  },
+  {
+   "id": "ima-070",
+   "text": "Inventa uma canção de embalar para um dragão bebé."
+  },
+  {
+   "id": "ima-071",
+   "text": "Se os pássaros escrevessem cartas, o que diriam aos humanos?"
+  },
+  {
+   "id": "ima-072",
+   "text": "Que veículo inventado usarias para atravessar o oceano?"
+  },
+  {
+   "id": "ima-073",
+   "text": "Se pudesses criar uma estação do ano nova, como seria?"
+  },
+  {
+   "id": "ima-074",
+   "text": "Inventa um desafio olímpico para gatos ou cães."
+  },
+  {
+   "id": "ima-075",
+   "text": "Se a tua voz pudesse mudar a cor das coisas, que cor punhas no mundo?"
+  },
+  {
+   "id": "ima-076",
+   "text": "Que nome e poderes teria a nossa dupla de super-heróis?"
+  },
+  {
+   "id": "ima-077",
+   "text": "Se acordasses dentro de um videojogo, qual seria a primeira missão?"
+  },
+  {
+   "id": "ima-078",
+   "text": "Inventa uma lenda para explicar porque existe o arco-íris."
+  },
+  {
+   "id": "ima-079",
+   "text": "Se pudesses passar um dia dentro de um aquário gigante, o que verias?"
+  },
+  {
+   "id": "ima-080",
+   "text": "Que regra mágica escrevias para um castelo encantado?"
+  },
+  {
+   "id": "ima-081",
+   "text": "Se fosses um planeta, que satélites e anéis terias?"
+  },
+  {
+   "id": "ima-082",
+   "text": "Inventa um sabor de gelado que mude conforme o humor."
+  },
+  {
+   "id": "ima-083",
+   "text": "Se pudesses falar com os teus antepassados num sonho, o que perguntavas?"
+  },
+  {
+   "id": "ima-084",
+   "text": "Que circo fantástico imaginas com artistas impossíveis?"
+  },
+  {
+   "id": "ima-085",
+   "text": "Se as cartas de amor pudessem voar, por onde passavam até chegar?"
+  },
+  {
+   "id": "ima-086",
+   "text": "Inventa um bicho que coleciona sorrisos."
+  },
+  {
+   "id": "ima-087",
+   "text": "Se tivesses uma biblioteca de sonhos, que prateleira visitavas primeiro?"
+  },
+  {
+   "id": "ima-088",
+   "text": "Que tesouro escondido no sótão inventarias para nós?"
+  },
+  {
+   "id": "ima-089",
+   "text": "Se pudesses fazer chover pétalas numa cidade, qual escolhias?"
+  },
+  {
+   "id": "ima-090",
+   "text": "Inventa uma aventura em que temos de atravessar uma floresta encantada."
+  },
+  {
+   "id": "ima-091",
+   "text": "Se as fotografias se mexessem como nos filmes de magia, qual escolhias para pendurar?"
+  },
+  {
+   "id": "ima-092",
+   "text": "Que criatura inventarias para proteger os sonhos das crianças?"
+  },
+  {
+   "id": "ima-093",
+   "text": "Se pudesses construir uma ponte entre dois lugares impossíveis, quais seriam?"
+  },
+  {
+   "id": "ima-094",
+   "text": "Inventa um diálogo entre a lua e o sol."
+  },
+  {
+   "id": "ima-095",
+   "text": "Se a nossa história de amor fosse uma lenda antiga, como começava?"
+  },
+  {
+   "id": "ima-096",
+   "text": "Que objeto mágico levarias numa missão perigosa?"
+  },
+  {
+   "id": "ima-097",
+   "text": "Se o tempo fosse moeda, em que o gastavas primeiro?"
+  },
+  {
+   "id": "ima-098",
+   "text": "Inventa uma nova constelação e conta a sua história."
+  },
+  {
+   "id": "ima-099",
+   "text": "Se pudesses dar um passeio dentro de um quadro de cores vivas, por onde ias?"
+  },
+  {
+   "id": "ima-100",
+   "text": "Que mundo inventarias onde todos os dias fosse sexta-feira?"
+  }
+ ]
+}
